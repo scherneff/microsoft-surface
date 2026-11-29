@@ -119,6 +119,15 @@ main > .section.hero-product-container {
   padding: 16px 16px 0;
 }
 
+/* promo row: its cell and paragraph only centre the pill (they keep a box, so an in-context
+   editor's focus outline sits where the pill is and nothing moves while it is edited) */
+.hero-product .hero-product-promo :is(div, p) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+
 .hero-product .hero-product-promo a:any-link {
   display: block;
   box-sizing: border-box;
@@ -402,8 +411,27 @@ main .hero-product .hero-product-cta a:hover {
   }
 }
 
-/* `sans` hero (e.g. Surface Laptop): the promo pill sizes to its text and only wraps when the
-   screen is too narrow to fit it (still clear of the video toggle) */
+/* `sans` hero (e.g. Surface Laptop): source message bar — a borderless frosted pill that sizes
+   to its text and uses the full width before it wraps (as on the source, the video toggle sits
+   over its end on narrow screens) */
 .hero-product.sans .hero-product-promo a:any-link {
-  max-width: calc(100% - 120px);
+  max-width: 100%;
+  padding: 16px;
+  border: 0;
+  background-color: rgb(56 60 86 / 40%);
+  backdrop-filter: blur(40px);
+  text-align: start;
+  text-wrap: balance;
+}
+
+.hero-product.sans .hero-product-promo a:hover {
+  background-color: var(--brand-color);
+}
+
+.hero-product.sans .hero-product-promo sup {
+  position: relative;
+  top: -6px;
+  font-size: 12px;
+  line-height: 0;
+  vertical-align: baseline;
 }

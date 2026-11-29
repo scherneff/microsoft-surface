@@ -11,7 +11,8 @@ Model: `standalone`
 | Row | Content |
 | --- | --- |
 | Media | Poster image (optional), then a link to the desktop video, optionally a second link to the mobile video |
-| Content | Optional promo link, heading(s), copy, product name, price and a **bold** call-to-action link |
+| Promo (optional) | One link, shown as a pill at the top of the hero (e.g. a trade-in offer; a footnote `*` can be superscript). In its own row it stays in place while it is edited |
+| Content | Heading(s), copy, product name, price and a **bold** call-to-action link. Older content may still start with the promo link here; it is shown the same way |
 
 Video links can be:
 
@@ -25,7 +26,7 @@ Video links can be:
 ## Supported variations
 
 - `sans`: the display headline is set in Segoe Sans instead of the mono display face; the promo
-  pill only wraps when the screen is too narrow. Its background video plays once and stops on
+  is a borderless frosted pill that only wraps when the screen is too narrow. Its background video plays once and stops on
   the last frame instead of looping; the play/pause button restarts it.
 
 ## Universal Editor fields

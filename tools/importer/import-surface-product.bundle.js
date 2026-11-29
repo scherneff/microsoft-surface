@@ -123,14 +123,25 @@ var CustomImportScript = (() => {
     const content = [];
     const buyBar = [...element.querySelectorAll("div.rounded-full")].find((d) => d.querySelector("a[href]") && d.querySelector("p"));
     const promoLink = [...element.querySelectorAll("a[href]")].find((a) => cleanText(a) && !(buyBar && buyBar.contains(a)) && !a.closest(".rich-text-content, sup"));
+    let promo = null;
     if (promoLink) {
-      const p = document2.createElement("p");
+      promo = document2.createElement("p");
       const a = document2.createElement("a");
       a.href = absUrl(promoLink.getAttribute("href"), document2);
       const rich = promoLink.querySelector(".rich-text-content p") || promoLink;
-      [...rich.childNodes].forEach((n) => a.append(n.cloneNode(true)));
-      p.append(a);
-      content.push(p);
+      [...rich.childNodes].forEach((n) => {
+        if (n.nodeType === 1 && n.tagName === "SUP") {
+          const sup = document2.createElement("sup");
+          sup.textContent = n.textContent.trim();
+          if (sup.textContent) a.append(sup);
+        } else if (n.textContent) {
+          a.append(document2.createTextNode(n.textContent));
+        }
+      });
+      a.normalize();
+      if (a.lastChild && a.lastChild.nodeType === 3) a.lastChild.textContent = a.lastChild.textContent.replace(/\s+$/, "");
+      if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = a.firstChild.textContent.replace(/^\s+/, "");
+      promo.append(a);
     }
     const eyebrow = element.querySelector("h1, h2");
     const headline = element.querySelector(".hero-6");
@@ -165,6 +176,7 @@ var CustomImportScript = (() => {
     }
     const cells = [];
     if (mediaCell.length) cells.push([mediaCell]);
+    if (promo) cells.push([[promo]]);
     if (content.length) cells.push([content]);
     const hasSansHeadline = content.some((el) => el.tagName === "H2");
     const name = hasSansHeadline ? "hero-product (sans)" : "hero-product";

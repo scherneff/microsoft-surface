@@ -166,6 +166,19 @@ function hasCta(el) {
   return [...el.querySelectorAll('a')].some((a) => !isFootnote(a));
 }
 
+/* a link-only paragraph (the link may hold a superscript, e.g. a footnote asterisk) */
+function isLinkOnly(el) {
+  const a = el.tagName === 'P' && el.querySelector('a');
+  return !!a && !isVideoLink(a) && el.textContent.trim() === a.textContent.trim();
+}
+
+function decoratePromo(promo) {
+  // the promo is a pill, not a CTA: drop the global button decoration
+  [promo, ...promo.querySelectorAll('.button-container')].forEach((p) => p.classList.remove('button-container'));
+  promo.querySelectorAll('a.button').forEach((a) => a.classList.remove('button'));
+  promo.classList.add('hero-product-promo');
+}
+
 function buildContent(block) {
   const content = document.createElement('div');
   content.className = 'hero-product-content';
@@ -179,14 +192,9 @@ function buildContent(block) {
 
   // promo pill: a link-only paragraph before the first heading
   if (firstHeading > 0) {
-    const promo = children.slice(0, firstHeading)
-      .find((el) => el.tagName === 'P' && el.querySelector('a') && el.textContent.trim() === el.querySelector('a').textContent.trim());
-    if (promo) {
-      // the promo is a pill, not a CTA: drop the global button decoration
-      promo.classList.remove('button-container');
-      promo.querySelectorAll('a.button').forEach((a) => a.classList.remove('button'));
-      promo.classList.add('hero-product-promo');
-    }
+    // (older content: the promo's own row is preferred, see findPromoRow)
+    const promo = children.slice(0, firstHeading).find(isLinkOnly);
+    if (promo) decoratePromo(promo);
   }
 
   // headings group: everything from the first heading to the last heading
@@ -226,13 +234,31 @@ function buildContent(block) {
   return content;
 }
 
+/**
+ * Promo row: a row holding nothing but one link (a single-line cell may come with or without
+ * its <p>). The row and its cell are kept as they are (not rebuilt) so an in-context editor
+ * edits them in place without a layout shift.
+ */
+function findPromoRow(block) {
+  return [...block.children].find((row) => {
+    if (row.querySelector('picture, h1, h2, h3, h4, h5, h6')) return false;
+    const cells = [...row.children].filter((cell) => cell.textContent.trim());
+    const links = row.querySelectorAll('a');
+    return cells.length === 1 && links.length === 1 && !isVideoLink(links[0])
+      && cells[0].textContent.trim() === links[0].textContent.trim();
+  });
+}
+
 export default function decorate(block) {
+  const promo = findPromoRow(block);
+  promo?.remove();
   const media = buildMedia(block);
   const content = buildContent(block);
+  if (promo) decoratePromo(promo);
   // the toggle sits above the content layer: inside the media layer (z-index -1) it can't be
   // clicked, as the content covers it
   const toggle = media.querySelector('.hero-product-toggle');
-  block.replaceChildren(media, content, ...(toggle ? [toggle] : []));
+  block.replaceChildren(media, content, ...[promo, toggle].filter(Boolean));
   // no product name (h1) and no CTA: a full-bleed media + heading/copy "image description"
   if (!content.querySelector('h1') && !content.querySelector('.hero-product-cta')) {
     block.classList.add('image-description');

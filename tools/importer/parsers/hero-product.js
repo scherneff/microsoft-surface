@@ -6,9 +6,11 @@
  *
  * Block model (mirrors content/en-us/surface/devices/surface-laptop-ultra.plain.html):
  *   row 1 (media):   poster <picture> + <p><a>desktop.mp4</a></p> + <p><a>mobile.mp4</a></p>
- *   row 2 (content): [promo <p><a>] [h1 product] [h2 headline] [p lead] [p name] [p price]
+ *   row 2 (promo):   <p><a>offer text<sup>*</sup></a></p> — its own row, so editing it in
+ *                    place doesn't reflow the content row; omitted when the hero has no promo
+ *   row 3 (content): [h1 product] [h2 headline] [p lead] [p name] [p price]
  *                    [<p><strong><a>CTA</a></strong></p>]
- * Every part of row 2 is optional (instance 2 only has an h3 + copy).
+ * Every part of the content row is optional (instance 2 only has an h3 + copy).
  */
 
 function cleanText(el) {
@@ -90,14 +92,26 @@ export default function parse(element, { document }) {
   // promo pill: offer link outside the buy bar and outside rich-text copy (footnote refs)
   const promoLink = [...element.querySelectorAll('a[href]')]
     .find((a) => cleanText(a) && !(buyBar && buyBar.contains(a)) && !a.closest('.rich-text-content, sup'));
+  let promo = null;
   if (promoLink) {
-    const p = document.createElement('p');
+    promo = document.createElement('p');
     const a = document.createElement('a');
     a.href = absUrl(promoLink.getAttribute('href'), document);
     const rich = promoLink.querySelector('.rich-text-content p') || promoLink;
-    [...rich.childNodes].forEach((n) => a.append(n.cloneNode(true)));
-    p.append(a);
-    content.push(p);
+    // text plus the footnote superscript (e.g. "device.<sup>*</sup>"); other markup is dropped
+    [...rich.childNodes].forEach((n) => {
+      if (n.nodeType === 1 && n.tagName === 'SUP') {
+        const sup = document.createElement('sup');
+        sup.textContent = n.textContent.trim();
+        if (sup.textContent) a.append(sup);
+      } else if (n.textContent) {
+        a.append(document.createTextNode(n.textContent));
+      }
+    });
+    a.normalize();
+    if (a.lastChild && a.lastChild.nodeType === 3) a.lastChild.textContent = a.lastChild.textContent.replace(/\s+$/, '');
+    if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = a.firstChild.textContent.replace(/^\s+/, '');
+    promo.append(a);
   }
 
   // headings: product eyebrow (h1/h2) -> h1, big headline (.hero-6) -> h2, section h3 kept as h3
@@ -142,6 +156,7 @@ export default function parse(element, { document }) {
 
   const cells = [];
   if (mediaCell.length) cells.push([mediaCell]);
+  if (promo) cells.push([[promo]]);
   if (content.length) cells.push([content]);
 
   // The product hero's display headline is set in Segoe Sans on this source (Ultra's is the
