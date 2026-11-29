@@ -1,12 +1,8 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { addVideoSources, isVideoLink } from '../../scripts/video.js';
 
-const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktopMQ = window.matchMedia('(min-width: 900px)');
-
-function isVideoLink(a) {
-  return VIDEO_RE.test(a.href) || VIDEO_RE.test(a.textContent.trim());
-}
 
 function removeLink(a) {
   const parent = a.parentElement;
@@ -24,10 +20,8 @@ function buildVideo(src) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  const source = document.createElement('source');
-  source.src = src;
-  source.type = `video/${src.split('?')[0].split('.').pop()}`;
-  video.append(source);
+  // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
+  addVideoSources(video, src);
   return video;
 }
 

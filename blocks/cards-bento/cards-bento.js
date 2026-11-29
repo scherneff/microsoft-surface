@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { animate, observe } from '../../scripts/inview.js';
 
 const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,6 +103,8 @@ function buildMedia(li) {
     trackRatio(li, video, '--cards-bento-video-ratio');
     media.append(video, buildToggle(video));
     media.classList.add('has-video');
+    // like the source, the poster stays over the video and fades out once it is playing
+    video.addEventListener('playing', () => media.classList.add('is-video-ready'), { once: true });
     if (!reducedMotion.matches) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -117,6 +120,7 @@ function buildMedia(li) {
 
 export default function decorate(block) {
   const ul = document.createElement('ul');
+  ul.className = 'cards-bento-grid';
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
     li.className = 'cards-bento-card';
@@ -141,4 +145,8 @@ export default function decorate(block) {
     ul.firstElementChild.classList.add('is-media-only');
   }
   block.replaceChildren(ul);
+
+  // source scroll-in motion: the grid rises 20px and fades in (0.45s) as it comes into view
+  animate(ul, 'fade-up');
+  observe(block);
 }

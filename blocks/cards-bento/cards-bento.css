@@ -1,5 +1,5 @@
 /* cards-bento: rounded tiles in a 4-column bento grid (values from source computed styles) */
-.cards-bento > ul {
+.cards-bento .cards-bento-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
@@ -90,6 +90,29 @@
   flex: 1 1 0;
 }
 
+/* video tiles: the poster sits over the video and fades out (0.7s) once the video plays, so
+   the video fades in instead of popping on; without a poster the video itself fades in */
+.cards-bento .cards-bento-card-media.has-video :is(picture, video) {
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cards-bento .cards-bento-card-media.has-video picture {
+  z-index: 1;
+}
+
+.cards-bento .cards-bento-card-media.has-video.is-video-ready picture {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cards-bento .cards-bento-card-media.has-video:not(:has(picture)) video {
+  opacity: 0;
+}
+
+.cards-bento .cards-bento-card-media.has-video.is-video-ready video {
+  opacity: 1;
+}
+
 .cards-bento .cards-bento-card:last-child:nth-child(odd):not(:first-child) .cards-bento-card-media {
   flex: 0 0 auto;
   width: 50%;
@@ -161,7 +184,7 @@
 }
 
 @media (width >= 640px) {
-  .cards-bento > ul {
+  .cards-bento .cards-bento-grid {
     gap: 16px;
   }
 
@@ -180,7 +203,7 @@
 
 /* bento: 4 columns, every tile spans 2; a 3-tile set is tall-left + stacked-right */
 @media (width >= 1024px) {
-  .cards-bento > ul {
+  .cards-bento .cards-bento-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: minmax(211px, auto);
   }
@@ -201,11 +224,11 @@
 /* single media-only tile (e.g. Surface Laptop camera / security): one large looping video,
    no card chrome; sized by the video's own ratio (desktop 3:2, mobile rendition below landscape).
    56px from the copy above, and from copy that follows it (collapses with text margins) */
-.cards-bento:has(> ul > .is-media-only) {
+.cards-bento:has(.cards-bento-card.is-media-only) {
   margin-top: 56px;
 }
 
-.cards-bento-wrapper:not(:last-child) > .cards-bento:has(> ul > .is-media-only) {
+.cards-bento-wrapper:not(:last-child) > .cards-bento:has(.cards-bento-card.is-media-only) {
   margin-bottom: 56px;
 }
 
