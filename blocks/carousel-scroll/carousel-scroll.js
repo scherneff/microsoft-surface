@@ -1,5 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { addVideoSources, isVideoLink } from '../../scripts/video.js';
+import {
+  addVideoSources, dynamicMediaVideo, isVideoLink, videoUrl,
+} from '../../scripts/video.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktopMQ = window.matchMedia('(min-width: 900px)');
@@ -22,6 +24,13 @@ function buildVideo(src) {
   video.setAttribute('aria-hidden', 'true');
   // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
   addVideoSources(video, src);
+  const dm = dynamicMediaVideo(src);
+  if (dm) {
+    // like the hero: a Dynamic Media stream fetches its (small) manifest up front, so it is ready
+    // when its slide comes in, and shows the asset's thumbnail until it plays
+    video.setAttribute('preload', 'metadata');
+    video.poster = desktopMQ.matches ? dm.poster(1920, 1080) : dm.poster(1080, 1920);
+  }
   return video;
 }
 
@@ -55,7 +64,7 @@ function buildSlide(row, index) {
   }
   const links = [...row.querySelectorAll('a[href]')].filter(isVideoLink);
   if (links.length) {
-    const [desktop, mobile] = links.map((a) => a.href);
+    const [desktop, mobile] = links.map(videoUrl);
     links.forEach(removeLink);
     media.append(buildVideo(!desktopMQ.matches && mobile ? mobile : desktop));
   }
@@ -107,7 +116,9 @@ function setActive(block, index) {
     const video = slide.querySelector('video');
     if (!video) return;
     if (active && !reducedMotion.matches && block.dataset.paused !== 'true') {
-      video.currentTime = 0;
+      // restart from the beginning, but only once something has loaded: seeking a stream that
+      // has nothing yet can leave it stalled on a blank frame
+      if (video.readyState > 0 && video.currentTime > 0) video.currentTime = 0;
       video.play().catch(() => {});
     } else {
       video.pause();

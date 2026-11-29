@@ -1,6 +1,8 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { animate, observe } from '../../scripts/inview.js';
-import { addVideoSources, dynamicMediaVideo, isVideoLink } from '../../scripts/video.js';
+import {
+  addVideoSources, dynamicMediaVideo, isVideoLink, videoUrl,
+} from '../../scripts/video.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -80,7 +82,7 @@ function buildMedia(block) {
   const links = [...block.querySelectorAll('a[href]')].filter(isVideoLink);
   if (!links.length) return media;
 
-  const [desktop, mobile] = links.map((a) => a.href);
+  const [desktop, mobile] = links.map(videoUrl);
   links.forEach(removeLink);
   const isDesktop = window.matchMedia('(min-width: 900px)').matches;
   const src = !isDesktop && mobile ? mobile : desktop;

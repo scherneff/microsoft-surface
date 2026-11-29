@@ -21,7 +21,14 @@ export function dynamicMediaVideo(href) {
   } catch (e) {
     return null;
   }
-  const match = url.pathname.match(DM_VIDEO_RE);
+  // an editor or link checker may hand the address over percent-encoded (urn%3Aaaid%3Aaem…)
+  let { pathname } = url;
+  try {
+    pathname = decodeURIComponent(pathname);
+  } catch (e) {
+    // keep the raw path
+  }
+  const match = pathname.match(DM_VIDEO_RE);
   if (!match) return null;
   const base = `${url.origin}${match[1]}`;
   const auth = new URLSearchParams();
@@ -37,10 +44,20 @@ export function dynamicMediaVideo(href) {
   };
 }
 
+const isVideoUrl = (url) => VIDEO_RE.test(url) || !!dynamicMediaVideo(url);
+
+/**
+ * The video a link points to: its address, or else its text when that is a video URL (authors
+ * paste the URL as the link text; an editor may rewrite the address but leaves the text).
+ * @param {HTMLAnchorElement} a The link
+ * @returns {string|null} The video URL, or null when the link is not a video
+ */
+export function videoUrl(a) {
+  return [a.href, a.textContent.trim()].find((url) => url && isVideoUrl(url)) || null;
+}
+
 export function isVideoLink(a) {
-  return VIDEO_RE.test(a.href)
-    || VIDEO_RE.test(a.textContent.trim())
-    || !!dynamicMediaVideo(a.href);
+  return !!videoUrl(a);
 }
 
 /**
