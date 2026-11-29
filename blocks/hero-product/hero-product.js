@@ -229,7 +229,10 @@ function buildContent(block) {
 export default function decorate(block) {
   const media = buildMedia(block);
   const content = buildContent(block);
-  block.replaceChildren(media, content);
+  // the toggle sits above the content layer: inside the media layer (z-index -1) it can't be
+  // clicked, as the content covers it
+  const toggle = media.querySelector('.hero-product-toggle');
+  block.replaceChildren(media, content, ...(toggle ? [toggle] : []));
   // no product name (h1) and no CTA: a full-bleed media + heading/copy "image description"
   if (!content.querySelector('h1') && !content.querySelector('.hero-product-cta')) {
     block.classList.add('image-description');
