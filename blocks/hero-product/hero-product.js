@@ -49,10 +49,10 @@ function removeLink(a) {
   }
 }
 
-function buildVideo(src) {
+function buildVideo(src, loop) {
   const video = document.createElement('video');
   video.muted = true;
-  video.loop = true;
+  video.loop = loop;
   video.playsInline = true;
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
@@ -85,11 +85,13 @@ function buildToggle(video) {
     button.dataset.state = paused ? 'paused' : 'playing';
   };
   button.addEventListener('click', () => {
-    if (video.paused) video.play().catch(() => {});
+    // play() on an ended video restarts it from the beginning
+    if (video.paused || video.ended) video.play().catch(() => {});
     else video.pause();
   });
   video.addEventListener('play', sync);
   video.addEventListener('pause', sync);
+  video.addEventListener('ended', sync);
   sync();
   return button;
 }
@@ -132,7 +134,8 @@ function buildMedia(block) {
   links.forEach(removeLink);
   const isDesktop = window.matchMedia('(min-width: 900px)').matches;
   const src = !isDesktop && mobile ? mobile : desktop;
-  const video = buildVideo(src);
+  // the `sans` hero plays once and holds its last frame; the toggle restarts it
+  const video = buildVideo(src, !block.classList.contains('sans'));
   // a Dynamic Media video without an authored poster uses the asset's thumbnail
   const dm = dynamicMediaVideo(src);
   if (dm && !picture) {
@@ -143,7 +146,8 @@ function buildMedia(block) {
   if (!reducedMotion.matches) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
+        // a play-once video that has finished stays on its last frame until the user restarts it
+        if (entry.isIntersecting && !video.ended) video.play().catch(() => {});
         else video.pause();
       });
     });

@@ -25,7 +25,8 @@ Video links can be:
 ## Supported variations
 
 - `sans`: the display headline is set in Segoe Sans instead of the mono display face; the promo
-  pill only wraps when the screen is too narrow.
+  pill only wraps when the screen is too narrow. Its background video plays once and stops on
+  the last frame instead of looping; the play/pause button restarts it.
 
 ## Universal Editor fields
 
