@@ -331,6 +331,10 @@ main > .section.light.carousel-scroll-container {
   --carousel-scroll-frame-h: min(100cqw * 724 / 374, 100svh - 120px);
 
   margin-top: 120px;
+
+  /* like the source, what follows starts 60px below the card: the space kept under the card
+     (for the un-stick timing) is pulled back, and the section adds no bottom padding */
+  margin-bottom: calc(60px - (100svh - var(--carousel-scroll-frame-h)) / 2);
 }
 
 .section.light .carousel-scroll .carousel-scroll-stage {

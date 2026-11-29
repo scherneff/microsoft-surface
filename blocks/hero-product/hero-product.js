@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { animate, observe } from '../../scripts/inview.js';
 
 const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 // Dynamic Media (OpenAPI) video delivery URL, with or without the /play player suffix, e.g.
@@ -227,6 +228,13 @@ function buildContent(block) {
         if (hasCta(el)) el.classList.add('hero-product-cta');
         bar.append(el);
       });
+      // a leading non-CTA item is the product name (desktop only), the next one the price;
+      // named here so the layout doesn't depend on position (the editor boxes each paragraph)
+      const [name, price] = bar.children;
+      if (name && !name.classList.contains('hero-product-cta')) {
+        name.classList.add('hero-product-name');
+        if (price && !price.classList.contains('hero-product-cta')) price.classList.add('hero-product-price');
+      }
       body.append(bar);
     }
     content.append(body);
@@ -249,6 +257,25 @@ function findPromoRow(block) {
   });
 }
 
+/**
+ * Source scroll-in motion: on the product hero the promo and product name fade in, the headline
+ * fades up word by word (50ms apart), then the copy and buy bar fade in; an image-description
+ * hero's heading fades up word by word and its copy rises in 0.28s later.
+ */
+function animateText(block, content, promo) {
+  const product = content.querySelector('.hero-product-heading h1');
+  animate(promo, 'fade');
+  animate(product, 'fade', { delay: 0.1 });
+  content.querySelectorAll('.hero-product-heading :is(h2, h3, h4, h5, h6)').forEach((h) => {
+    animate(h, 'words-fade-up', product ? { stagger: 0.05 } : {});
+  });
+  const lead = content.querySelector('.hero-product-lead');
+  if (block.classList.contains('image-description')) animate(lead, 'fade-up', { delay: 0.28 });
+  else animate(lead, 'fade', { delay: 0.2 });
+  animate(content.querySelector('.hero-product-buybar'), 'fade', { delay: 0.2 });
+  observe(block);
+}
+
 export default function decorate(block) {
   const promo = findPromoRow(block);
   promo?.remove();
@@ -263,4 +290,5 @@ export default function decorate(block) {
   if (!content.querySelector('h1') && !content.querySelector('.hero-product-cta')) {
     block.classList.add('image-description');
   }
+  animateText(block, content, promo);
 }

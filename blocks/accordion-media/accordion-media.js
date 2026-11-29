@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { animate, observe } from '../../scripts/inview.js';
 
 const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const PLUS_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13" focusable="false"><path fill="currentColor" d="M6.33 0c.28 0 .5.22.5.5v5.33h5.34a.5.5 0 0 1 0 1H6.83v5.34a.5.5 0 0 1-1 0V6.83H.5a.5.5 0 0 1 0-1h5.33V.5c0-.28.23-.5.5-.5"/></svg>';
@@ -277,6 +278,9 @@ export default function decorate(block) {
   if (intro) {
     block.classList.add('has-intro');
     block.append(intro);
+    // source scroll-in motion: the intro title fades up word by word
+    animate(intro.querySelector('.accordion-media-intro-title'), 'words-fade-up');
+    observe(intro);
     // the wrapper is the scroll track the pinned block travels through (see CSS)
     const track = block.parentElement;
     let focused = false;

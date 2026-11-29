@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { animate, observe } from '../../scripts/inview.js';
 
 const hasText = (el) => !!el.textContent.trim();
 const isHeading = (el) => /^H[1-6]$/.test(el.tagName);
@@ -185,4 +186,12 @@ export default function decorate(block) {
 
   if (!media.childElementCount) block.classList.add('no-media');
   block.replaceChildren(...(media.childElementCount ? [media] : []), content);
+
+  // source scroll-in motion: the background settles from 108%, the heading fades up word by
+  // word and the cards rise 40px over 1.2s
+  if (media.childElementCount) animate(media, 'scale-down');
+  content.querySelectorAll('.quote-spotlight-heading :is(h1, h2, h3, h4, h5, h6)')
+    .forEach((h) => animate(h, 'words-fade-up'));
+  if (cards.childElementCount) animate(cards, 'slide-up', { duration: 1.2 });
+  observe(block);
 }

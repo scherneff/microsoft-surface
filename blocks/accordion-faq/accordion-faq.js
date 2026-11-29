@@ -1,3 +1,5 @@
+import { animate, observe } from '../../scripts/inview.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PLUS_PATH = 'M6.33 0c.28 0 .5.22.5.5v5.33h5.34a.5.5 0 0 1 0 1H6.83v5.34a.5.5 0 0 1-1 0V6.83H.5a.5.5 0 0 1 0-1h5.33V.5c0-.28.23-.5.5-.5';
 const MINUS_PATH = 'M12.17 0a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1z';
@@ -168,4 +170,11 @@ export default function decorate(block) {
   syncControls();
 
   block.replaceChildren(header, list);
+
+  // source scroll-in motion: the title fades up word by word, the controls rise in 0.2s later
+  // and the questions rise in 20ms apart
+  animate(header.querySelector('.accordion-faq-title :is(h1, h2, h3, h4, h5, h6)'), 'words-fade-up');
+  animate(controls, 'fade-up', { delay: 0.2 });
+  items().forEach((item, i) => animate(item, 'fade-up', { delay: i * 0.02, duration: 0.5 }));
+  observe(block);
 }

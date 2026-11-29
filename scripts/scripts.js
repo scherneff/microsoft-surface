@@ -15,6 +15,7 @@ import {
   toCamelCase,
   toClassName,
 } from './aem.js';
+import { decorateDefaultContent as decorateInview } from './inview.js';
 
 const CHROME_VARIANTS = ['www', 'bing', 'support'];
 
@@ -256,6 +257,9 @@ async function loadEager(doc) {
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
     decorateMain(main);
+    // section headings and copy animate in as they scroll into view (set up before the first
+    // paint, so nothing shows and then hides)
+    if (document.body.classList.contains('surface-product')) decorateInview(main);
     const firstSection = loadSection(main.querySelector('.section'), waitForFirstImage);
     await surfaceProductStyles;
     document.body.classList.add('appear');

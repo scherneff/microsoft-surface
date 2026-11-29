@@ -507,7 +507,15 @@ body.surface-product main {
   :where(body.surface-product) main > .section.light.centered {
     padding: 120px 0;
   }
+}
 
+/* a section ending with the scroll story has no bottom padding: the next section starts 60px
+   below the story's card (see carousel-scroll.css) */
+:where(body.surface-product) main > .section.light:has(> .carousel-scroll-wrapper:last-child) {
+  padding-bottom: 0;
+}
+
+@media (width >= 1024px) {
   :where(body.surface-product) main .section.light.centered .default-content-wrapper p:not(:has(picture)) {
     font-size: var(--heading-font-size-m);
   }
@@ -552,9 +560,11 @@ body.surface-product main {
   }
 }
 
-/* centred light intros, sized per breakpoint like the source */
-:where(body.surface-product) main .section.light.centered .default-content-wrapper h3 + p:not(:has(picture)) {
-  margin-top: 19px;
+/* centred light intros, sized per breakpoint like the source: the headline sits 19px above its
+   copy (the space is the headline's, so it holds when the editor boxes each element; a picture
+   paragraph's own 64px top margin still wins) */
+:where(body.surface-product) main .section.light.centered .default-content-wrapper:has(p) h3 {
+  margin-bottom: 19px;
 }
 
 @media (width < 1024px) {
@@ -577,13 +587,9 @@ body.surface-product main {
 }
 
 @media (width >= 1024px) {
-  :where(body.surface-product) main .section.light.centered .default-content-wrapper h3 + p:not(:has(picture)) {
-    margin-top: 18px;
+  :where(body.surface-product) main .section.light.centered .default-content-wrapper:has(p) h3 {
+    margin-bottom: 18px;
   }
-}
-
-:where(body.surface-product) main .section.light.centered .default-content-wrapper h3:has(+ p) {
-  margin-bottom: 0;
 }
 
 /* size-tabs intro headline ("Good things come in threes"): larger, balanced on phones and a
@@ -648,7 +654,7 @@ body.surface-product main {
 }
 
 /* stylelint-disable-next-line no-descending-specificity */
-:where(body.surface-product) main .section .table-compare-wrapper + .default-content-wrapper h4 + :is(p, .button-container, .button-wrapper) {
+:where(body.surface-product) main .section .table-compare-wrapper + .default-content-wrapper:has(h4) :is(p, .button-container, .button-wrapper) {
   display: block;
   margin: 20px 0 0;
 }
@@ -697,4 +703,73 @@ body.surface-product main {
 /* anything above the list in the footnotes card sits 8px above it (the source card's gap) */
 :where(body.surface-product) main .section.footnotes > .default-content-wrapper > :not(ol, ul):has(+ :is(ol, ul)) {
   margin-bottom: 8px;
+}
+
+/*
+ * Scroll-in animations (scripts/inview.js), timed like the source: a scope ([data-inview]) plays
+ * its elements once it comes into view. Headings settle from 105% in 0.45s while their words
+ * rise 28px and fade in over 0.7s, 40ms apart; copy fades (or rises 20px and fades) in 0.45s.
+ * Only transforms and opacity change, so the layout never moves. No motion when reduced.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  body.surface-product [data-inview-anim] {
+    transition-delay: var(--inview-delay, 0s);
+    transition-duration: var(--inview-duration, 0.45s);
+    transition-timing-function: ease;
+  }
+
+  body.surface-product [data-inview-anim='fade'] {
+    transition-property: opacity;
+  }
+
+  body.surface-product [data-inview-anim='fade-up'] {
+    transition-property: opacity, translate;
+  }
+
+  body.surface-product [data-inview-anim='slide-up'] {
+    transition-property: translate;
+  }
+
+  body.surface-product [data-inview-anim='scale-down'] {
+    transition-duration: var(--inview-duration, 1.4s);
+    transition-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    transition-property: scale;
+  }
+
+  body.surface-product [data-inview-anim='words-fade-up'] {
+    transition-property: scale;
+  }
+
+  body.surface-product [data-inview-anim='words-fade-up'] .inview-word {
+    --inview-word-delay: calc(var(--inview-delay, 0s) + var(--inview-word-index, 0) * var(--inview-stagger, 0.04s));
+
+    display: inline-block;
+    transition: opacity var(--inview-duration, 0.7s) ease var(--inview-word-delay), translate var(--inview-duration, 0.7s) ease var(--inview-word-delay);
+  }
+
+  /* before the scope is in view */
+  body.surface-product [data-inview]:not([data-inview-visible]) :is([data-inview-anim='fade'], [data-inview-anim='fade-up']),
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='words-fade-up'] .inview-word {
+    opacity: 0;
+  }
+
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='fade-up'] {
+    translate: 0 20px;
+  }
+
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='slide-up'] {
+    translate: 0 40px;
+  }
+
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='words-fade-up'] .inview-word {
+    translate: 0 28px;
+  }
+
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='words-fade-up'] {
+    scale: 1.05;
+  }
+
+  body.surface-product [data-inview]:not([data-inview-visible]) [data-inview-anim='scale-down'] {
+    scale: 1.08;
+  }
 }

@@ -198,23 +198,32 @@ main > .section.hero-product-container {
   backdrop-filter: blur(24px);
 }
 
-.hero-product .hero-product-buybar > p {
+.hero-product .hero-product-buybar p {
   padding: 14px 20px;
   font-size: 16px;
   line-height: 1.4;
   white-space: nowrap;
 }
 
-/* product name repeats the h1: desktop only */
-.hero-product .hero-product-buybar > p:first-child:not(.hero-product-cta) {
+/* product name repeats the h1: desktop only. In the editor each paragraph sits in its own box,
+   which is then the flex item: those boxes get the item rules too */
+.hero-product .hero-product-buybar .hero-product-name,
+.hero-product .hero-product-buybar .prosemirror-editor:has(.hero-product-name) {
   display: none;
+}
+
+.hero-product .hero-product-buybar .hero-product-name {
   padding: 14px 32px;
 }
 
-.hero-product .hero-product-buybar > .hero-product-cta {
+.hero-product .hero-product-buybar .hero-product-cta {
   display: block;
-  margin-left: auto;
   padding: 0;
+}
+
+.hero-product .hero-product-buybar > .hero-product-cta,
+.hero-product .hero-product-buybar > .prosemirror-editor:has(.hero-product-cta) {
+  margin-left: auto;
 }
 
 /* Pre-order: white pill (overrides the global blue primary) */
@@ -293,15 +302,19 @@ main .hero-product .hero-product-cta a:hover {
     width: min(100%, 500px);
   }
 
-  .hero-product .hero-product-buybar > p:first-child:not(.hero-product-cta) {
+  .hero-product .hero-product-buybar .hero-product-name,
+  .hero-product .hero-product-buybar .prosemirror-editor:has(.hero-product-name) {
     display: block;
   }
 
-  .hero-product .hero-product-buybar > p:first-child:not(.hero-product-cta) + p {
+  /* name left; price and CTA right */
+  .hero-product .hero-product-buybar > .hero-product-price,
+  .hero-product .hero-product-buybar > .prosemirror-editor:has(.hero-product-price) {
     margin-left: auto;
   }
 
-  .hero-product .hero-product-buybar > p:first-child:not(.hero-product-cta) + p + .hero-product-cta {
+  .hero-product .hero-product-buybar:has(.hero-product-price) > .hero-product-cta,
+  .hero-product .hero-product-buybar:has(.hero-product-price) > .prosemirror-editor:has(.hero-product-cta) {
     margin-left: 0;
   }
 }
