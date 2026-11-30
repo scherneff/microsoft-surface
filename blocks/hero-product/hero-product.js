@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { animate, observe } from '../../scripts/inview.js';
 import {
-  addVideoSources, dynamicMediaVideo, isVideoLink, videoUrl,
+  addVideoSources, dynamicMediaVideo, isVideoLink, pickVideoUrl, videoLinks,
 } from '../../scripts/video.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,13 +79,13 @@ function buildMedia(block) {
     media.append(optimized);
   }
 
-  const links = [...block.querySelectorAll('a[href]')].filter(isVideoLink);
+  const { links, urls } = videoLinks(block);
   if (!links.length) return media;
 
-  const [desktop, mobile] = links.map(videoUrl);
   links.forEach(removeLink);
   const isDesktop = window.matchMedia('(min-width: 900px)').matches;
-  const src = !isDesktop && mobile ? mobile : desktop;
+  // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+  const src = pickVideoUrl(urls, !isDesktop);
   // the `sans` hero plays once and holds its last frame; the toggle restarts it
   const video = buildVideo(src, !block.classList.contains('sans'));
   // a Dynamic Media video without an authored poster uses the asset's thumbnail

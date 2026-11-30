@@ -14,8 +14,10 @@
  * @variants block: reversed | sixtyforty | gray | lightblue | features | compact
  * @variants options: rounded | rounded-block | yellow
  * @ew-exempt options cell — per-row style keywords (image frame radius, yellow tag), never shown
- * @ew-exempt video source link — the .mp4 link becomes the <video> source (code origin)
+ * @ew-exempt video source link — the video link(s) become the <video> source (code origin):
+ *   a second link is the mobile video, otherwise a delivery URL is smart-cropped on mobile
  */
+import { addVideoSources, pickVideoUrl, videoLinks } from '../../scripts/video.js';
 
 const ARROW_PREV = '<svg width="1.33em" height="1.33em" viewBox="0 0 100 100" aria-hidden="true">'
   + '<path d="M19 50c0-1.708.61-3.172 1.83-4.392L64.608 1.83C65.828.61 67.292 0 69 0c.878 0 '
@@ -77,8 +79,8 @@ function isLinkOnly(p) {
 
 function buildMedia(cell, options, eager) {
   const media = el('div', { class: 'side-media', 'data-reveal-stagger': '0' });
-  const video = [...cell.querySelectorAll('a[href]')].find((a) => /\.mp4(\?|#|$)/i.test(a.href));
-  if (video) {
+  const { links, urls } = videoLinks(cell);
+  if (links.length) {
     const v = el('video', {
       class: 'media-video-player',
       muted: true,
@@ -88,7 +90,9 @@ function buildMedia(cell, options, eager) {
       preload: 'metadata',
       'aria-hidden': 'true',
       disablepictureinpicture: true,
-    }, el('source', { src: video.getAttribute('href'), type: 'video/mp4' }));
+    });
+    // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+    addVideoSources(v, pickVideoUrl(urls));
     v.muted = true;
     v.defaultMuted = true;
     media.append(el('div', { class: 'media-video' }, v));

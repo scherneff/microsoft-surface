@@ -7,8 +7,10 @@
  *     head authored right before the block in the same section is reabsorbed (EW8)
  *   - one row per feature: image(s) + heading, body copy, CTA paragraphs.
  *     Two images = art direction: first the wide crop (>= 860px), second the narrow crop.
- *   - a CTA linking to a video file (.mp4 / Dynamic Media /is/content/) becomes a
- *     "watch" trigger that opens the video in a modal player (MWF modal timings)
+ *   - a CTA linking to a video file (.mp4, a Dynamic Media delivery URL, Scene7 /is/content/)
+ *     becomes a "watch" trigger that opens the video in a modal player (MWF modal timings); a
+ *     second video link is its mobile version, otherwise a delivery URL is smart-cropped
+ *     on mobile
  *
  * @variants block class: (none) single horizontal card (about); `grid` 3-column card grid
  *   (index); static siblings: `surface` (dark rounded card), `reversed` (copy first),
@@ -17,7 +19,13 @@
  *   heading is the item's eyebrow (badge).
  */
 
-const VIDEO_RE = /\.(mp4|webm)(\?|#|$)|\/is\/content\//i;
+import {
+  addVideoSources, dynamicMediaVideo, isVideoLink, pickVideoUrl, videoUrl,
+} from '../../scripts/video.js';
+
+// Scene7 video content (/is/content/) as well as files and Dynamic Media delivery URLs
+const S7_VIDEO_RE = /\/is\/content\//i;
+const isBandVideo = (a) => isVideoLink(a) || S7_VIDEO_RE.test(a.getAttribute('href') || '');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function wrapNode(node, className) {
@@ -62,7 +70,9 @@ function buildDialog(src, labelledBy) {
       <div class="feature-band-dialog-body"><video controls playsinline preload="none"></video></div>
     </div></div>`;
   dlg.querySelector('button').setAttribute('aria-label', 'Close dialog window');
-  dlg.querySelector('video').src = src;
+  const video = dlg.querySelector('video');
+  if (dynamicMediaVideo(src)) addVideoSources(video, src);
+  else video.src = src;
   return dlg;
 }
 
@@ -135,12 +145,21 @@ function buildItem(row) {
   const actions = document.createElement('div');
   actions.className = 'link-group';
   let dialog = null;
+  // the first video CTA opens the player; a second one is that video's mobile version
+  const videoCtas = flow.filter((el) => el.tagName === 'P' && linkOnly(el)
+    && isBandVideo(el.querySelector('a'))).slice(0, 2);
+  const videoUrls = videoCtas.map((p) => {
+    const a = p.querySelector('a');
+    return videoUrl(a) || a.href;
+  });
   flow.forEach((el) => {
+    if (el === videoCtas[1]) return;
     if (el.tagName === 'P' && linkOnly(el)) {
       const a = el.querySelector('a');
-      if (!dialog && VIDEO_RE.test(a.getAttribute('href') || '')) {
+      if (!dialog && el === videoCtas[0]) {
         if (heading && !heading.id) heading.id = `feature-band-heading-${dialogCount + 1}`;
-        dialog = buildDialog(a.href, heading ? heading.id : '');
+        // second link on mobile; one delivery URL is smart-cropped there instead
+        dialog = buildDialog(pickVideoUrl(videoUrls), heading ? heading.id : '');
         const cta = document.createElement('div');
         cta.className = 'feature-band-video-cta';
         cta.append(svg('0 0 16 16', [['path', {

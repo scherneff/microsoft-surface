@@ -8,7 +8,8 @@
  *   - background: a row holding only an image (before the heading row)
  *   - intro: logo image + h2 + tagline paragraphs + CTA paragraphs
  *     (primary CTA = bold link → .button.primary)
- *   - video: a link to the video file (+ optional poster image)
+ *   - video: a link to the video file (+ optional poster image); a second link is the
+ *     mobile video, otherwise a delivery URL is smart-cropped on mobile
  *   - sub-heading: a row holding only a heading (h3)
  *   - story card: image + heading + copy + CTA paragraph (one row per card)
  *   - closing strip: a row holding only CTA paragraphs
@@ -17,7 +18,13 @@
  *   becomes the player's accessible name
  */
 
-const VIDEO_RE = /\.(mp4|webm)(\?|#|$)|\/is\/content\//i;
+import {
+  addVideoSources, dynamicMediaVideo, isVideoLink, pickVideoUrl, videoUrl,
+} from '../../scripts/video.js';
+
+// Scene7 video content (/is/content/) as well as files and Dynamic Media delivery URLs
+const S7_VIDEO_RE = /\/is\/content\//i;
+const isShowcaseVideo = (a) => isVideoLink(a) || S7_VIDEO_RE.test(a.getAttribute('href') || '');
 
 const isCta = (el) => {
   const a = el.tagName === 'P' && el.querySelector('a');
@@ -44,12 +51,13 @@ function linkGroup(ctas) {
   return group;
 }
 
-function videoLink(row) {
-  return [...row.querySelectorAll('a[href]')]
-    .find((a) => VIDEO_RE.test(a.getAttribute('href')));
+/* the row's video links: the first is the video, a second one its mobile version */
+function videoLinksOf(row) {
+  return [...row.querySelectorAll('a[href]')].filter(isShowcaseVideo);
 }
 
-function buildVideo(row, link) {
+function buildVideo(row, links) {
+  const [link] = links;
   const box = document.createElement('div');
   box.className = 'showcase-video';
   box.setAttribute('role', 'group');
@@ -70,8 +78,11 @@ function buildVideo(row, link) {
     if (img) video.poster = img.src.replace(/width=\d+/, 'width=2000');
     box.append(wrapNode(pic, 'showcase-poster'));
   }
-  video.src = link.href;
-  (link.closest('p') || link).remove();
+  // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+  const src = pickVideoUrl(links.slice(0, 2).map((a) => videoUrl(a) || a.href));
+  if (dynamicMediaVideo(src)) addVideoSources(video, src);
+  else video.src = src;
+  links.forEach((a) => (a.closest('p') || a).remove());
   box.append(video);
   const play = () => {
     const p = video.play();
@@ -146,10 +157,10 @@ export default function decorate(block) {
   rows.forEach((row) => {
     const flow = flowOf(row);
     const pics = row.querySelectorAll('picture');
-    const vlink = videoLink(row);
+    const vlinks = videoLinksOf(row);
     const headings = flow.filter((el) => /^H[1-6]$/.test(el.tagName));
-    if (vlink) {
-      container.append(buildVideo(row, vlink));
+    if (vlinks.length) {
+      container.append(buildVideo(row, vlinks));
     } else if (!seenIntro && !bg && pics.length === 1 && !flow.length) {
       bg = wrapNode(pics[0], 'showcase-bg');
     } else if (!seenIntro && row.querySelector('h1, h2')) {

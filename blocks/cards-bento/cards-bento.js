@@ -1,12 +1,8 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { animate, observe } from '../../scripts/inview.js';
+import { addVideoSources, mobileVideoUrl, videoLinks } from '../../scripts/video.js';
 
-const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function isVideoLink(a) {
-  return VIDEO_RE.test(a.href) || VIDEO_RE.test(a.textContent.trim());
-}
 
 function removeLink(a) {
   const parent = a.parentElement;
@@ -16,16 +12,13 @@ function removeLink(a) {
   }
 }
 
-function buildSource(src, media) {
-  const source = document.createElement('source');
-  source.src = src;
-  source.type = `video/${src.split('?')[0].split('.').pop().toLowerCase()}`;
-  if (media) source.media = media;
-  return source;
-}
-
-/* one link: a single video; two links: landscape (desktop) then portrait (mobile) rendition */
-function buildVideo([landscape, portrait]) {
+/*
+ * two links: landscape (desktop) then portrait (mobile) rendition; one link: the same video in
+ * both orientations, smart-cropped in portrait when it is a delivery URL (scripts/video.js)
+ */
+function buildVideo(urls) {
+  const [landscape] = urls;
+  const portrait = mobileVideoUrl(urls);
   const video = document.createElement('video');
   video.muted = true;
   video.loop = true;
@@ -34,13 +27,11 @@ function buildVideo([landscape, portrait]) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  if (portrait) {
-    video.append(
-      buildSource(landscape, '(orientation: landscape)'),
-      buildSource(portrait, 'not (orientation: landscape)'),
-    );
+  if (portrait !== landscape) {
+    addVideoSources(video, landscape, '(orientation: landscape)');
+    addVideoSources(video, portrait, 'not (orientation: landscape)');
   } else {
-    video.append(buildSource(landscape));
+    addVideoSources(video, landscape);
   }
   return video;
 }
@@ -96,9 +87,9 @@ function buildMedia(li) {
   const poster = media.querySelector('img');
   if (poster) trackRatio(li, poster, '--cards-bento-poster-ratio');
 
-  const links = [...li.querySelectorAll('a[href]')].filter(isVideoLink);
+  const { links, urls } = videoLinks(li);
   if (links.length) {
-    const video = buildVideo(links.slice(0, 2).map((a) => a.href));
+    const video = buildVideo(urls);
     links.forEach(removeLink);
     trackRatio(li, video, '--cards-bento-video-ratio');
     media.append(video, buildToggle(video));

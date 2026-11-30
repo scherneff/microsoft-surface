@@ -1,11 +1,7 @@
 import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
+import { addVideoSources, pickVideoUrl, videoLinks } from '../../scripts/video.js';
 
-const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function isVideoLink(a) {
-  return VIDEO_RE.test(a.href) || VIDEO_RE.test(a.textContent.trim());
-}
 
 function removeLink(a) {
   const parent = a.parentElement;
@@ -24,10 +20,8 @@ function buildVideo(src) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  const source = document.createElement('source');
-  source.src = src;
-  source.type = `video/${src.split('?')[0].split('.').pop()}`;
-  video.append(source);
+  // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
+  addVideoSources(video, src);
   return video;
 }
 
@@ -217,10 +211,11 @@ export default function decorate(block) {
         if (colour) p.textContent = `Shown in ${colour.name}`;
       });
     }
-    const link = [...row.querySelectorAll('a[href]')].find(isVideoLink);
-    if (link) {
-      media.append(buildVideo(link.href));
-      removeLink(link);
+    const { links, urls } = videoLinks(row);
+    if (links.length) {
+      // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+      media.append(buildVideo(pickVideoUrl(urls)));
+      links.forEach(removeLink);
     }
     panel.append(media);
 

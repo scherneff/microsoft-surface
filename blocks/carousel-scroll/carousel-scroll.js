@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import {
-  addVideoSources, dynamicMediaVideo, isVideoLink, videoUrl,
+  addVideoSources, dynamicMediaVideo, pickVideoUrl, videoLinks,
 } from '../../scripts/video.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,11 +62,11 @@ function buildSlide(row, index) {
       media.append(picture);
     }
   }
-  const links = [...row.querySelectorAll('a[href]')].filter(isVideoLink);
+  const { links, urls } = videoLinks(row);
   if (links.length) {
-    const [desktop, mobile] = links.map(videoUrl);
     links.forEach(removeLink);
-    media.append(buildVideo(!desktopMQ.matches && mobile ? mobile : desktop));
+    // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+    media.append(buildVideo(pickVideoUrl(urls, !desktopMQ.matches)));
   }
 
   contentCell.className = 'carousel-scroll-slide-content';

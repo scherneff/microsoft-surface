@@ -1,11 +1,14 @@
 /* global VideoDecoder, EncodedVideoChunk */
+import { dynamicMediaVideo, mobileVideoUrl, progressiveVideoUrl } from '../../scripts/video.js';
 
 /**
  * scroll-video: a full-screen video that plays forward and backward with the page scroll.
  *
  * Content model (one row; cells are optional and order-tolerant):
  *   pictures: poster (first = landscape/desktop, second = portrait/mobile crop)
- *   links:    video sources (first = landscape/desktop, second = portrait/mobile)
+ *   links:    video sources (first = landscape/desktop, second = portrait/mobile); with one
+ *             link, a delivery URL is smart-cropped in portrait (scripts/video.js). A Dynamic
+ *             Media delivery URL is scrubbed through its MP4.
  *
  * Sources can be `.fsv` frame sequences (H.264 chunks + JSON frame index, decoded on demand
  * with WebCodecs and drawn to a canvas) or regular `.mp4`/`.webm` files (scrubbed through
@@ -151,7 +154,8 @@ export default function decorate(block) {
   const pictures = [...block.querySelectorAll('picture')];
   const sources = [...block.querySelectorAll('a[href]')]
     .map((a) => a.href)
-    .filter((href) => VIDEO_LINK.test(href));
+    .filter((href) => VIDEO_LINK.test(href) || dynamicMediaVideo(href))
+    .slice(0, 2);
 
   const track = document.createElement('div');
   track.className = 'scroll-video-track';
@@ -170,7 +174,9 @@ export default function decorate(block) {
   }
 
   const portrait = window.matchMedia('(orientation: portrait)').matches;
-  const src = (portrait && sources[1]) || sources[0];
+  // second link in portrait; one delivery URL is smart-cropped there instead; scrubbing needs
+  // a single file, so a Dynamic Media video plays its MP4
+  const src = progressiveVideoUrl(portrait ? mobileVideoUrl(sources) : sources[0]);
 
   let player = null;
   let ticking = false;

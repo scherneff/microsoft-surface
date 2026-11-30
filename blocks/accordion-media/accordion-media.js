@@ -1,13 +1,11 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { animate, observe } from '../../scripts/inview.js';
+import {
+  addVideoSources, isVideoLink, pickVideoUrl, videoLinks,
+} from '../../scripts/video.js';
 
-const VIDEO_RE = /\.(mp4|webm|mov)(\?|#|$)/i;
 const PLUS_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13" focusable="false"><path fill="currentColor" d="M6.33 0c.28 0 .5.22.5.5v5.33h5.34a.5.5 0 0 1 0 1H6.83v5.34a.5.5 0 0 1-1 0V6.83H.5a.5.5 0 0 1 0-1h5.33V.5c0-.28.23-.5.5-.5"/></svg>';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function isVideoLink(a) {
-  return VIDEO_RE.test(a.href) || VIDEO_RE.test(a.textContent.trim());
-}
 
 function removeLink(a) {
   const parent = a.parentElement;
@@ -25,10 +23,8 @@ function buildVideo(src) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  const source = document.createElement('source');
-  source.src = src;
-  source.type = `video/${src.split('?')[0].split('.').pop()}`;
-  video.append(source);
+  // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
+  addVideoSources(video, src);
   return video;
 }
 
@@ -98,13 +94,14 @@ export default function decorate(block) {
       if (sameOrigin) picture.remove();
       if (parent && parent.tagName === 'P' && !parent.textContent.trim()) parent.remove();
     }
-    const link = [...row.querySelectorAll('a[href]')].find(isVideoLink);
+    const { links, urls } = videoLinks(row);
     let video = null;
-    if (link) {
-      video = buildVideo(link.href);
+    if (links.length) {
+      // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
+      video = buildVideo(pickVideoUrl(urls));
       // no authored poster: load metadata so the first frame stands in for one
       if (!picture) video.setAttribute('preload', 'metadata');
-      removeLink(link);
+      links.forEach(removeLink);
       media.append(video);
     }
     stage.append(media);
