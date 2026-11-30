@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-sony-wh1000xm6-le-audio",
+  "path": "en-us/surface/do-more-with-surface/surface-sony-wh1000xm6-le-audio",
+  "timestamp": "2026-11-27T19:39:57.262Z",
+  "title": "Surface + Sony WH-1000XM6: The LE Audio Duo | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -16,10 +16,12 @@
         "url": "https://www.microsoft.com/en-us/surface/devices/surface-laptop-ultra",
         "screenshot": "migration-work/screenshot.png"
       },
-      "/en-us/surface/devices/surface-laptop"
+      "/en-us/surface/devices/surface-laptop",
+      "/en-us/surface/do-more-with-surface/difference-between-surface-laptop-vs-surface-pro",
+      "/en-us/windows/shop-pcs/gaming-pcs"
     ],
-    "reuseCount": 2,
-    "lastUsed": "2026-11-25T01:46:34.000Z"
+    "reuseCount": 4,
+    "lastUsed": "2026-11-27T20:23:21.137Z"
   },
   "options": [],
   "memberVariantIds": [

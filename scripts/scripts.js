@@ -73,6 +73,9 @@ async function loadFonts() {
   if (document.body.classList.contains('surface-product')) {
     sheets.push(loadCSS(`${window.hlx.codeBasePath}/styles/fonts-surface-product.css`));
   }
+  if (document.body.classList.contains('windows')) {
+    sheets.push(loadCSS(`${window.hlx.codeBasePath}/styles/fonts-windows.css`));
+  }
   await Promise.all(sheets);
   try {
     if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
@@ -242,6 +245,26 @@ async function loadSurfaceProductStyles(main) {
 }
 
 /**
+ * "Do more with Surface" articles (page metadata pagetype=article): flags body.pagetype-article
+ * and loads the article stylesheet (840px article column, MWF article typography).
+ */
+async function loadArticleStyles() {
+  if (getMetadata('pagetype').toLowerCase() !== 'article') return;
+  document.body.classList.add('pagetype-article');
+  await loadCSS(`${window.hlx.codeBasePath}/styles/article.css`);
+}
+
+/**
+ * Windows site pages (www.microsoft.com/en-us/windows/*, page metadata Theme: windows; the
+ * body class comes from decorateTemplateAndTheme): loads the Windows design stylesheet, which
+ * is scoped to body.windows so no other page is affected.
+ */
+async function loadWindowsStyles() {
+  if (!document.body.classList.contains('windows')) return;
+  await loadCSS(`${window.hlx.codeBasePath}/styles/windows.css`);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
@@ -255,9 +278,13 @@ async function loadEager(doc) {
     // fetch the Surface product sheet alongside the first section's blocks, and only
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
+    const articleStyles = loadArticleStyles();
+    const windowsStyles = loadWindowsStyles();
     decorateMain(main);
     const firstSection = loadSection(main.querySelector('.section'), waitForFirstImage);
-    await surfaceProductStyles;
+    // a page-scoped sheet that fails to load must never keep the page hidden
+    await Promise.all([surfaceProductStyles, articleStyles, windowsStyles]
+      .map((p) => p.catch(() => {})));
     document.body.classList.add('appear');
     await firstSection;
   }

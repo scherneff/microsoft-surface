@@ -1,0 +1,25 @@
+{
+  "variantName": "filter-bar",
+  "baseBlock": "filter-bar",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "compact",
+    "purpose": "product-filtering",
+    "structure": "Sticky (top 32px) centered frosted navy pill (radius 24px, 4px padding) with one 47px trigger per filter plus a borderless Sort By trigger; one shared dropdown panel merges with the bar. Active filter = white pill with count and clear button. Below 1024px: a single Filter trigger whose panel lists the filters as an accordion."
+  },
+  "contentPattern": "One row per filter: cell 1 = filter label (e.g. Primary use, Brand, Features, PC type); cell 2 = list of options (footnote links <a href=\"#footnote-N\"><sup>N</sup></a> stay next to the option). A row whose label starts with \"Sort\" is the single-choice sort (Default / Price Low To High / Price High to Low). <strong> marks a pre-selected option. Filters the cards-shop-pc block in the same section (fallback: the next cards-shop-pc on the page), which carries the per-product values in a 4th cell (\"Brand: Acer\" lines).",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+        "screenshot": "migration-work/reference/gaming/filter-bar-1440.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  },
+  "reuseGuidance": "Use only together with cards-shop-pc on Windows Shop PCs listings. Filter row labels must match the labels in the cards' filter-values cell. OR within a filter, AND across filters; any active filter or non-default sort hides the promo card. State syncs to the URL query (camel-cased label keys, sort=priceLowToHigh/priceHighToLow)."
+}

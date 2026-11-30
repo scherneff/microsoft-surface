@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/improve-presentations-using-ai",
+  "path": "en-us/surface/do-more-with-surface/improve-presentations-using-ai",
+  "timestamp": "2026-11-27T19:52:26.654Z",
+  "title": "How to Improve Presentations with AI | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

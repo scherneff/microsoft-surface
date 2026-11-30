@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-in-the-box-surface-laptop-5",
+  "path": "en-us/surface/do-more-with-surface/whats-in-the-box-surface-laptop-5",
+  "timestamp": "2026-11-27T19:41:44.822Z",
+  "title": "What's in the Box? Surface Laptop 5 – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

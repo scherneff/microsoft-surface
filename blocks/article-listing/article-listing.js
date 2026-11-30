@@ -47,19 +47,22 @@ function buildHead(row) {
     head.append(heading);
   }
   const labelP = [...row.querySelectorAll('p')].find((p) => p.textContent.trim());
+  // category listings have no search: the field is only built when its label is authored
+  if (!labelP) {
+    head.classList.add('no-search');
+    return head;
+  }
   const search = el('div', 'article-listing-search');
   const form = el('form', 'article-listing-search-form', { role: 'search' });
   const inputId = 'article-listing-search-input';
   const input = el('input', 'article-listing-search-input', { type: 'search', id: inputId });
   const button = el('button', 'article-listing-search-btn', { type: 'submit' });
-  if (labelP) {
-    // the authored paragraph stays the field's (visually hidden) label (EW1)
-    labelP.classList.add('article-listing-search-label');
-    labelP.id = `${inputId}-label`;
-    input.setAttribute('aria-labelledby', labelP.id);
-    button.setAttribute('aria-labelledby', labelP.id);
-    form.append(labelP);
-  }
+  // the authored paragraph stays the field's (visually hidden) label (EW1)
+  labelP.classList.add('article-listing-search-label');
+  labelP.id = `${inputId}-label`;
+  input.setAttribute('aria-labelledby', labelP.id);
+  button.setAttribute('aria-labelledby', labelP.id);
+  form.append(labelP);
   button.append(svg(SEARCH_GLYPH));
   form.append(input, button);
   search.append(form);
@@ -90,7 +93,8 @@ function buildTabs(row) {
     const link = li.querySelector('a[href]');
     const tab = link || li;
     tab.classList.add('article-listing-tab');
-    tab.setAttribute('role', 'button');
+    // tabs navigate to the category pages: keep link semantics (no role="button")
+    if (!link) tab.setAttribute('role', 'button');
     if (strong) {
       tab.classList.add('is-active');
       tab.setAttribute('aria-current', 'page');
@@ -194,6 +198,8 @@ export default function decorate(block) {
   let head = null;
   let tabs = null;
   let pagination = null;
+  let footer = null;
+  const extra = el('div', 'article-listing-extra');
 
   [...block.children].forEach((row) => {
     if (row.querySelector('picture, img')) {
@@ -204,16 +210,24 @@ export default function decorate(block) {
       pagination = buildPagination(row);
     } else if (row.querySelector('ul')) {
       tabs = buildTabs(row);
+    } else if (row.querySelector('a[href]') && !footer
+      && row.textContent.trim() === row.querySelector('a[href]').textContent.trim()) {
+      // a row holding only a link: the "All articles" button under the cards
+      footer = el('div', 'article-listing-all');
+      const link = row.querySelector('a[href]');
+      link.classList.add('article-listing-all-link');
+      footer.append(link);
     } else {
-      // unknown authored row: keep it visible inside the listing
-      container.append(...[...row.children].flatMap((cell) => [...cell.childNodes]));
+      // unknown authored row: keep it visible inside the listing (after the cards)
+      extra.append(...[...row.children].flatMap((cell) => [...cell.childNodes]));
     }
     row.remove();
   });
 
   const heading = head && head.querySelector(HEADINGS);
   if (heading) section.setAttribute('aria-label', `${heading.textContent.trim()} articles`);
-  [head, tabs, cards.children.length ? cards : null, pagination]
+  [head, tabs, cards.children.length ? cards : null, pagination, footer,
+    extra.childNodes.length ? extra : null]
     .filter(Boolean)
     .forEach((part) => container.append(part));
   container.append(el('div', 'article-listing-announce', { role: 'status' }));

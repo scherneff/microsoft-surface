@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-artists-designers",
+  "path": "en-us/surface/do-more-with-surface/best-surface-features-artists-designers",
+  "timestamp": "2026-11-27T19:33:28.317Z",
+  "title": "The Best Surface Features for Artists and Designers – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

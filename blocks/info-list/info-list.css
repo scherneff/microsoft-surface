@@ -1,0 +1,66 @@
+/*
+ * info-list — "In this article:" callout.
+ * Values from www.microsoft.com MLSD infolist (computed styles):
+ *   box: 2px solid #d2d2d2, radius 12px, padding-top 16px, inline padding 12px (<1084)
+ *        and 5% of the inner box width (>=1084, MWF .container)
+ *   heading (h5): 600, line-height 1.2, 18px / 19px (>=1084) / 21px (>=1400), margin-bottom 8px
+ *   list: .bullet-list padding 16px 0 + ul margin-bottom 16px, ul padding-left 20px, li 16px/24px
+ *   next article paragraph starts 16px below the box (mt-3)
+ */
+.info-list {
+  margin-bottom: 16px;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.info-list .info-list-body {
+  box-sizing: border-box;
+  border: 2px solid var(--ms-border, #d2d2d2);
+  border-radius: 12px;
+  padding: 16px 12px 0;
+}
+
+.info-list .info-list-heading {
+  margin: 0 0 8px;
+  color: #000;
+  font-family: var(--ms-font);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.info-list .info-list-body ul {
+  margin: 0;
+  padding: 16px 0 32px 20px;
+  list-style-type: disc;
+}
+
+.info-list .info-list-body li {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.info-list .info-list-body a:any-link {
+  color: var(--ms-link, #0067b8);
+  text-decoration: underline;
+}
+
+@media (width >= 1084px) {
+  .info-list .info-list-body {
+    /* MWF .container: 5% padding of the area inside the 2px border */
+    padding-right: calc((100% - 4px) * 0.05);
+    padding-left: calc((100% - 4px) * 0.05);
+  }
+
+  .info-list .info-list-heading {
+    font-size: 19px;
+  }
+}
+
+@media (width >= 1400px) {
+  .info-list .info-list-heading {
+    font-size: 21px;
+  }
+}

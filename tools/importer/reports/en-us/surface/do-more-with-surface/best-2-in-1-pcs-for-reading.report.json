@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-2-in-1-pcs-for-reading",
+  "path": "en-us/surface/do-more-with-surface/best-2-in-1-pcs-for-reading",
+  "timestamp": "2026-11-27T20:00:17.724Z",
+  "title": "The Best 2-in-1 PCs for Reading at Home or on the Go – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

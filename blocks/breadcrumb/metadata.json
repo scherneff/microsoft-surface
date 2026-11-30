@@ -1,0 +1,42 @@
+{
+  "variantName": "breadcrumb",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "breadcrumb navigation",
+    "imagePattern": "none",
+    "structure": "inline trail of links with separators"
+  },
+  "contentPattern": "One row, one cell: the trail links in order (paragraphs, a list, or inline); the last item is the current page and may be plain text.",
+  "options": [],
+  "memberVariantIds": [
+    "breadcrumb"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "breadcrumb trails above article titles (Do more with Surface > category > title)"
+    ],
+    "notSuitableFor": [
+      "in-page anchor navigation (use ds-anchor-nav)",
+      "general link lists"
+    ]
+  }
+}

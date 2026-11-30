@@ -1,0 +1,28 @@
+{
+  "variantName": "hero-split-video",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "page-hero",
+    "imagePattern": "contained-ambient-video",
+    "structure": "centered eyebrow + H1 + subtitle above a contained product video with play/pause"
+  },
+  "contentPattern": "Row 1: poster picture + link to the .mp4. Row 2: eyebrow paragraph, H1, subtitle paragraph. The block builds a muted, looping, playsinline video over the poster with a play/pause button; it autoplays only on screen and never under prefers-reduced-motion. Without JS only the poster shows.",
+  "options": [],
+  "memberVariantIds": [
+    "hero-split-video"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T20:30:15.474Z"
+  },
+  "reuseGuidance": "Use for a centered page title stack above an ambient product video (no CTA). For a full-bleed background video with promo/price/CTA use hero-product."
+}

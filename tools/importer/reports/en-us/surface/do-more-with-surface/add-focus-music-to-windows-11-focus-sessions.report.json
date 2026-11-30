@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/add-focus-music-to-windows-11-focus-sessions",
+  "path": "en-us/surface/do-more-with-surface/add-focus-music-to-windows-11-focus-sessions",
+  "timestamp": "2026-11-27T19:53:31.015Z",
+  "title": "Focus Music to Windows 11 Focus Sessions | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

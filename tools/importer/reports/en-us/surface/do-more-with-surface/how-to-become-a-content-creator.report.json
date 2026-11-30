@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-become-a-content-creator",
+  "path": "en-us/surface/do-more-with-surface/how-to-become-a-content-creator",
+  "timestamp": "2026-11-27T19:58:13.842Z",
+  "title": "Become a Content Creator with Surface laptop | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

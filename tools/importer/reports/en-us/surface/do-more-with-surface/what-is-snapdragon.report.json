@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-snapdragon",
+  "path": "en-us/surface/do-more-with-surface/what-is-snapdragon",
+  "timestamp": "2026-11-27T19:42:39.155Z",
+  "title": "What is Snapdragon®? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -45,7 +45,14 @@ export async function loadFragment(path) {
 export default async function decorate(block) {
   const link = block.querySelector('a');
   const path = link ? link.getAttribute('href') : block.textContent.trim();
-  const fragment = await loadFragment(path);
+  // the local preview serves workspace content under /content/: prefer that copy there
+  // (same as blocks/modal); published pages are unaffected
+  let fragment = null;
+  if (window.location.pathname.startsWith('/content/') && path && path.startsWith('/')
+    && !path.startsWith('//') && !path.startsWith('/content/')) {
+    fragment = await loadFragment(`/content${path}`);
+  }
+  if (!fragment) fragment = await loadFragment(path);
   if (!fragment) return;
 
   const wrapper = block.closest('.fragment-wrapper');

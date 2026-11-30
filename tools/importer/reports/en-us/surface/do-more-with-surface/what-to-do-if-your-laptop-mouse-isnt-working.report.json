@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-do-if-your-laptop-mouse-isnt-working",
+  "path": "en-us/surface/do-more-with-surface/what-to-do-if-your-laptop-mouse-isnt-working",
+  "timestamp": "2026-11-27T19:41:12.609Z",
+  "title": "What to Do if Your Mouse Isn't Working | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-get-a-2-in-1-laptop-with-5g",
+  "path": "en-us/surface/do-more-with-surface/why-get-a-2-in-1-laptop-with-5g",
+  "timestamp": "2026-11-27T19:54:07.832Z",
+  "title": "Why Get a 2-in-1 Laptop with 5G? – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

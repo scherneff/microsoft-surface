@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-watch-movies-with-friends-online",
+  "path": "en-us/surface/do-more-with-surface/how-to-watch-movies-with-friends-online",
+  "timestamp": "2026-11-27T19:59:54.754Z",
+  "title": "How to Watch Movies with Friends Online – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

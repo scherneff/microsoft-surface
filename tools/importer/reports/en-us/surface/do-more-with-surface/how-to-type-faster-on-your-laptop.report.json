@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-type-faster-on-your-laptop",
+  "path": "en-us/surface/do-more-with-surface/how-to-type-faster-on-your-laptop",
+  "timestamp": "2026-11-27T19:53:15.579Z",
+  "title": "How to Type Faster on Your Laptop | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

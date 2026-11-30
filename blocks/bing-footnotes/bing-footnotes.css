@@ -40,3 +40,161 @@
     padding: 2.5em 0;
   }
 }
+
+/*
+ * Article pages (pagetype=article): MWF footnotes component on
+ * www.microsoft.com/en-us/surface/do-more-with-surface/* — light, in the article column.
+ * DISCLAIMER line + list-unstyled footnotes with [N] link-coloured markers, 14px / 21px,
+ * mt-5 / mb-5 (48px). Same values at every width. The 48px top is padding so the preceding
+ * paragraph's 16px bottom margin adds to it (64px) as on the source instead of collapsing.
+ */
+body.pagetype-article .bing-footnotes {
+  margin: 0 0 48px;
+  padding: 48px 0 0;
+  color: var(--ms-text);
+  background-color: transparent;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* DISCLAIMER line (.small.py-2) */
+body.pagetype-article .bing-footnotes .footnotes-list > p {
+  margin: 0;
+  padding: 8px 0;
+}
+
+/* disclaimer-only variant: inline .small inside a 16px / 24px section, no padding */
+body.pagetype-article .bing-footnotes .footnotes-list > p:only-child {
+  padding: 0;
+  line-height: 24px;
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list li {
+  max-width: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list a:any-link {
+  color: var(--ms-link);
+  text-decoration: underline;
+}
+
+/* footnote number rendered as the source's inline "[N]" marker */
+body.pagetype-article .bing-footnotes .footnotes-list sup {
+  position: static;
+  display: inline;
+  margin: 0;
+  color: var(--ms-link);
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  vertical-align: baseline;
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list sup::before {
+  content: "[";
+}
+
+body.pagetype-article .bing-footnotes .footnotes-list sup::after {
+  content: "]";
+}
+
+/*
+ * Windows pages (body.windows, www.microsoft.com/en-us/windows/*): WrapperFootnoteList
+ * (#disclaimers). The block is the source <section> (160px top/bottom at every width,
+ * 16px side gutter, 48px from 768px); the list is the rounded navy card
+ * (min(100%, 890px), 1px white/10% border, 24px radius, 32px padding, 8px gap) holding the
+ * intro line and a two-column [N] marker grid (auto / 1fr, 8px gap), 15px / 18px text,
+ * #9ad0fa markers.
+ */
+body.windows .bing-footnotes {
+  padding: 160px 16px;
+  color: var(--win-text);
+  background-color: transparent;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+body.windows .bing-footnotes .footnotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(100%, 890px);
+  max-width: none;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background-color: rgb(56 60 86 / 60%);
+  backdrop-filter: blur(40px);
+}
+
+body.windows .bing-footnotes .footnotes-list > p:first-child {
+  margin: 0;
+}
+
+body.windows .bing-footnotes .footnotes-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* source grid is auto (widest "[NN]" marker, 26px) / 1fr with an 8px column gap */
+body.windows .bing-footnotes .footnotes-list li {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 0 34px;
+}
+
+/* marker column: the leading <sup> rendered as the source's "[N]" */
+body.windows .bing-footnotes .footnotes-list sup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 26px;
+  margin: 0;
+  color: #9ad0fa;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+body.windows .bing-footnotes .footnotes-list sup::before {
+  content: "[";
+}
+
+body.windows .bing-footnotes .footnotes-list sup::after {
+  content: "]";
+}
+
+body.windows .bing-footnotes .footnotes-list a:any-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (width >= 768px) {
+  body.windows .bing-footnotes {
+    padding: 160px 48px;
+  }
+}

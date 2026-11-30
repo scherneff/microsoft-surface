@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-travel-laptops",
+  "path": "en-us/surface/do-more-with-surface/best-travel-laptops",
+  "timestamp": "2026-11-27T19:50:05.691Z",
+  "title": "Best Travel Laptops: Tips For on the Go | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

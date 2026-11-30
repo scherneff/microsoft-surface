@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-for-cybersecurity-students",
+  "path": "en-us/surface/do-more-with-surface/surface-laptop-for-cybersecurity-students",
+  "timestamp": "2026-11-27T19:39:02.724Z",
+  "title": "Best Surface Laptops for Cybersecurity Students | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

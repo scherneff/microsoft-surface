@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/usbc-powerful-wired-connections",
+  "path": "en-us/surface/do-more-with-surface/usbc-powerful-wired-connections",
+  "timestamp": "2026-11-27T19:40:39.231Z",
+  "title": "USB-C and Other Powerful Wired Connections | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

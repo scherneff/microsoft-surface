@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-maximize-your-pcs-storage",
+  "path": "en-us/surface/do-more-with-surface/how-to-maximize-your-pcs-storage",
+  "timestamp": "2026-11-27T19:46:06.568Z",
+  "title": "How to Maximize Your PC's Storage | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/microsoft-pluton-the-heart-of-surface-security",
+  "path": "en-us/surface/do-more-with-surface/microsoft-pluton-the-heart-of-surface-security",
+  "timestamp": "2026-11-27T19:55:23.145Z",
+  "title": "Microsoft Pluton: The Heart of Security | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

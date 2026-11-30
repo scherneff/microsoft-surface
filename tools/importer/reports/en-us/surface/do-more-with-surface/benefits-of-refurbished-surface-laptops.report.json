@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-refurbished-surface-laptops",
+  "path": "en-us/surface/do-more-with-surface/benefits-of-refurbished-surface-laptops",
+  "timestamp": "2026-11-27T19:31:51.514Z",
+  "title": "Benefits of a Refurbished Surface | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

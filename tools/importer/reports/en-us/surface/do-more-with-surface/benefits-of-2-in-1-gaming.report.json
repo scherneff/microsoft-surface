@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-2-in-1-gaming",
+  "path": "en-us/surface/do-more-with-surface/benefits-of-2-in-1-gaming",
+  "timestamp": "2026-11-27T19:59:32.591Z",
+  "title": "The Benefits of Gaming with a 2-in-1 Laptop | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

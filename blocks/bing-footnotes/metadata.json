@@ -31,9 +31,11 @@
   },
   "usage": {
     "pagesUsing": [
-      "/bing"
+      "/bing",
+      "/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+      "/en-us/windows/shop-pcs/gaming-pcs"
     ],
-    "reuseCount": 1,
-    "lastUsed": "2026-11-10T15:50:16.632Z"
+    "reuseCount": 3,
+    "lastUsed": "2026-11-27T20:23:21.235Z"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-a-laptop-can-boost-online-learning",
+  "path": "en-us/surface/do-more-with-surface/how-a-laptop-can-boost-online-learning",
+  "timestamp": "2026-11-27T19:51:04.457Z",
+  "title": "How a Laptop Can Boost Online Learning | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

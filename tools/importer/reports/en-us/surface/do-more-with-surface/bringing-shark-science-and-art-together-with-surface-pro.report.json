@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/bringing-shark-science-and-art-together-with-surface-pro",
+  "path": "en-us/surface/do-more-with-surface/bringing-shark-science-and-art-together-with-surface-pro",
+  "timestamp": "2026-11-27T20:01:12.112Z",
+  "title": "Surface Pro: Bringing Shark Science and Art Together | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "newsletter-banner",
+    "cards-profile",
+    "bing-footnotes",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

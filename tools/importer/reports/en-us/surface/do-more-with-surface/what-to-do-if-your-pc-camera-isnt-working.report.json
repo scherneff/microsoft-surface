@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-do-if-your-pc-camera-isnt-working",
+  "path": "en-us/surface/do-more-with-surface/what-to-do-if-your-pc-camera-isnt-working",
+  "timestamp": "2026-11-27T19:41:18.972Z",
+  "title": "What if Your PC’s Camera Isn't Working? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

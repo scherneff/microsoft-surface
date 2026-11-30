@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-leverage-ai-virtual-meetings",
+  "path": "en-us/surface/do-more-with-surface/how-to-leverage-ai-virtual-meetings",
+  "timestamp": "2026-11-27T19:44:56.749Z",
+  "title": "How to Leverage AI in Virtual Meetings | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

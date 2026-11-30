@@ -1,0 +1,142 @@
+/*
+ * cards-mentioned — MWF content-card (2-up, icon): "Mentioned in this article".
+ * Values from www.microsoft.com/en-us/surface/do-more-with-surface/* computed styles:
+ *   - row-cols-1 row-cols-md-2: one card per row (24px apart, mb-4) below 860px,
+ *     two 50% columns with 24px gutters from 860px
+ *   - inner row: col-2 logo (16.6667% of the card + gutter, image fills it) + col body, 24px gutter
+ *   - h4 19/22.8 mb 8 (<1084), 21/25.2 mb 8 (1084-1399), 24/28.8 mb 12 (>=1400), weight 600
+ *   - link-group (-8px margins) + cta (16px margins) => 8px above and below the 24px link
+ *   - consecutive content-cards are 48px apart (mt-5 mb-5); 48px after the last one
+ */
+
+.cards-mentioned {
+  margin: 0 0 48px;
+}
+
+/* at the end of its section the next section's own top spacing applies instead */
+.cards-mentioned-wrapper:last-child > .cards-mentioned {
+  margin-bottom: 0;
+}
+
+.cards-mentioned > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.cards-mentioned .cards-mentioned-card {
+  display: grid;
+  grid-template-columns: calc((100% + 24px) / 6 - 24px) minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+/* no logo: the body still starts in the second column, like the source col-2 + col row */
+.cards-mentioned .cards-mentioned-card.no-media > * {
+  grid-column: 2;
+}
+
+.cards-mentioned .cards-mentioned-media {
+  min-width: 0;
+  line-height: 0;
+}
+
+.cards-mentioned .cards-mentioned-media picture {
+  display: block;
+}
+
+.cards-mentioned .cards-mentioned-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards-mentioned .cards-mentioned-body {
+  min-width: 0;
+}
+
+.cards-mentioned .cards-mentioned-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #000;
+  word-break: keep-all;
+}
+
+.cards-mentioned .cards-mentioned-body p {
+  margin: 0;
+}
+
+/* padding, not margin: the source spacing does not collapse with the heading margin */
+.cards-mentioned .cards-mentioned-cta p {
+  margin: 0;
+  padding: 8px 0;
+}
+
+main .cards-mentioned .cards-mentioned-cta a:any-link {
+  position: relative;
+  display: inline-block;
+  padding: 0 27px 0 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--ms-link, #0067b8);
+  text-decoration: none;
+  word-break: keep-all;
+}
+
+main .cards-mentioned .cards-mentioned-cta a:any-link:hover,
+main .cards-mentioned .cards-mentioned-cta a:any-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* MWF-FLUENT-ICONS chevron-right (glyph), drawn; slides 4px on hover */
+main .cards-mentioned .cards-mentioned-cta a:any-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin-top: -3px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+main .cards-mentioned .cards-mentioned-cta a:any-link:hover::after,
+main .cards-mentioned .cards-mentioned-cta a:any-link:focus-visible::after {
+  transform: translateX(4px) rotate(45deg);
+}
+
+@media (width >= 860px) {
+  .cards-mentioned > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1084px) {
+  .cards-mentioned .cards-mentioned-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 21px;
+  }
+}
+
+@media (width >= 1400px) {
+  .cards-mentioned .cards-mentioned-body :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+}

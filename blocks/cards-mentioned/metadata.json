@@ -1,0 +1,41 @@
+{
+  "variantName": "cards-mentioned",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/laptops-for-nursing-students"
+  },
+  "visualCharacteristics": {
+    "layout": "2-up grid at >=768px, 1 column on mobile",
+    "card": "48px logo on the left, heading (24px semibold) + blue CTA link with chevron on the right",
+    "surface": "no border, no background, no shadow",
+    "context": "preceded by a default-content h2 \"Mentioned in this article\""
+  },
+  "contentPattern": {
+    "structure": "one row per card: cell 1 small logo picture (optional); cell 2 heading (any level) + CTA paragraph link (optional)",
+    "buttonCount": 1,
+    "imageCount": 1,
+    "usage": "MWF content-card (2-up, icon) used 1-5 times per article after the footnotes; product/app links"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "small logo/icon + product name + single link lists (\"Mentioned in this article\", related products)"
+    ],
+    "notSuitableFor": [
+      "large image cards (use material-cards or cards)",
+      "text-only cards with copy (use text-cards)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en-us/surface/do-more-with-surface/laptops-for-nursing-students"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  }
+}

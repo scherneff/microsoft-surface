@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-attach-and-use-your-surface-keyboard",
+  "path": "en-us/surface/do-more-with-surface/how-to-attach-and-use-your-surface-keyboard",
+  "timestamp": "2026-11-27T19:47:19.990Z",
+  "title": "Attach and Use Your Surface Pro Keyboard - Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

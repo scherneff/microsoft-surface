@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/seven-things-to-look-for-in-a-versatile-PC",
+  "path": "en-us/surface/do-more-with-surface/seven-things-to-look-for-in-a-versatile-pc",
+  "timestamp": "2026-11-27T19:38:08.799Z",
+  "title": "Seven Things to Look for in a Versatile PC | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}
