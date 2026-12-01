@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-8-vs-surface-pro-9",
+  "path": "en-us/surface/do-more-with-surface/surface-pro-8-vs-surface-pro-9",
+  "timestamp": "2026-11-27T19:39:33.882Z",
+  "title": "Surface Pro 8 vs Surface Pro 9 – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

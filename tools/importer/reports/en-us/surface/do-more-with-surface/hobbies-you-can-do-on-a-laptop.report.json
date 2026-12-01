@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/hobbies-you-can-do-on-a-laptop",
+  "path": "en-us/surface/do-more-with-surface/hobbies-you-can-do-on-a-laptop",
+  "timestamp": "2026-11-27T19:52:21.258Z",
+  "title": "What New Hobbies Can You Start on Your Laptop? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

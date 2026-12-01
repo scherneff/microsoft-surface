@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-consider-when-choosing-an-all-in-one-computer",
+  "path": "en-us/surface/do-more-with-surface/what-to-consider-when-choosing-an-all-in-one-computer",
+  "timestamp": "2026-11-27T19:41:04.594Z",
+  "title": "What to Consider When Choosing an All-In-One Computer | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

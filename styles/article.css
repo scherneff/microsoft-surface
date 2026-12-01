@@ -1,0 +1,225 @@
+/*
+ * "Do more with Surface" articles (pagetype=article). Loaded by scripts.js only on article
+ * pages and scoped to body.pagetype-article, so other pages are untouched.
+ * Values measured on www.microsoft.com/en-us/surface/do-more-with-surface/* (MWF):
+ *   - article column = col-md-8 offset-md-2 of the MWF container, minus 12px gutters
+ *     (<860: full width with 24px side padding; 860-1083: container padding 12px;
+ *     >=1084: container 90% wide, max 1600px including its 5% padding)
+ *   - heading scale h1 / h2 / h3: 24 / 24 / 21 (<1084), 29 / 29 / 24 (>=1084), 37 / 37 / 29 (>=1400)
+ */
+
+body.pagetype-article {
+  /* width of the MWF container the article column sits in */
+  --article-container: 100%;
+  --article-column: calc(var(--article-container) - 48px);
+  --article-h1: 24px;
+  --article-h1-mb: 12px;
+  --article-h2: 24px;
+  --article-h3: 21px;
+}
+
+@media (width >= 860px) {
+  body.pagetype-article {
+    --article-container: calc(100% - 24px);
+    --article-column: calc(var(--article-container) * 2 / 3 - 24px);
+  }
+}
+
+@media (width >= 1084px) {
+  body.pagetype-article {
+    /* MWF .container: max 1600px including its 5% side padding */
+    --article-container: calc(min(100%, 1600px) - 10%);
+    --article-h1: 29px;
+    --article-h1-mb: 16px;
+    --article-h2: 29px;
+    --article-h3: 24px;
+  }
+}
+
+@media (width >= 1400px) {
+  body.pagetype-article {
+    --article-h1: 37px;
+    --article-h1-mb: 20px;
+    --article-h2: 37px;
+    --article-h3: 29px;
+  }
+}
+
+/* ---------- article column: every wrapper of the article section ----------
+   (except the back-to-top band, full width as in the grey section) */
+body.pagetype-article main > .section:not(.light-grey) > div:not(.social-follow-wrapper, .cards-profile-wrapper) {
+  box-sizing: border-box;
+  width: var(--article-column);
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* contributor cards: the MWF adaptable grid sits in nested containers 60px inside the
+   column (< 860px); from 860px its cards spill past the column to 1.4x its width */
+body.pagetype-article main > .section:not(.light-grey) > .cards-profile-wrapper {
+  box-sizing: border-box;
+  width: calc(var(--article-column) - 120px);
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+@media (width >= 860px) {
+  body.pagetype-article main > .section:not(.light-grey) > .cards-profile-wrapper {
+    width: calc(var(--article-column) * 1.4);
+  }
+}
+
+/* the hero image (or video) opens the article 48px below the header */
+body.pagetype-article main > .section:first-child {
+  padding-top: 48px;
+}
+
+/* ---------- default content ---------- */
+body.pagetype-article main .default-content-wrapper {
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+body.pagetype-article main .default-content-wrapper p {
+  margin: 0 0 16px;
+}
+
+body.pagetype-article main .default-content-wrapper h1 {
+  margin: 0 0 var(--article-h1-mb);
+  font-size: var(--article-h1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.pagetype-article main .default-content-wrapper h2 {
+  margin: 0;
+  font-size: var(--article-h2);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.pagetype-article main .default-content-wrapper h3 {
+  margin: 0;
+  font-size: var(--article-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.pagetype-article main .default-content-wrapper h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* the body copy (MWF richtext mt-3) starts 16px below the H1 */
+body.pagetype-article main .default-content-wrapper h1 + p {
+  margin-top: 16px;
+}
+
+/* in the body copy the source authors sub-headings as their own paragraph, flush with the text */
+body.pagetype-article main .default-content-wrapper :is(h2, h3, h4) + p {
+  margin-top: 0;
+}
+
+body.pagetype-article main .default-content-wrapper ul,
+body.pagetype-article main .default-content-wrapper ol {
+  margin: 0 0 16px;
+  padding-left: 40px;
+}
+
+body.pagetype-article main .default-content-wrapper li {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* body links (MWF ms-rte-link): blue and underlined at rest and on hover */
+body.pagetype-article main .default-content-wrapper a:any-link {
+  color: var(--ms-link, #0067b8);
+  text-decoration: underline;
+}
+
+/* footnote references */
+body.pagetype-article main .default-content-wrapper sup {
+  font-size: 75%;
+  line-height: 0;
+}
+
+/* images: rounded (border-radius-img / border-radius-8px) and full column width */
+body.pagetype-article main .default-content-wrapper picture {
+  display: block;
+}
+
+body.pagetype-article main .default-content-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* a paragraph holding only an image: MWF image component (mt-3 mb-3) */
+body.pagetype-article main .default-content-wrapper p:has(> picture:only-child) {
+  margin: 16px 0;
+}
+
+/* the hero image leads the article */
+body.pagetype-article main > .section:first-child > .default-content-wrapper:first-child > p:first-child:has(> picture) {
+  margin: 0;
+}
+
+/* section headings above the product cards ("Mentioned in this article") */
+
+/* (h2 margin 8 / 12 / 16px + the heading component's mb-4 24px) */
+body.pagetype-article main .default-content-wrapper:has(+ .cards-mentioned-wrapper) > h2:last-child {
+  margin: 0 0 32px;
+  font-size: var(--article-h3);
+}
+
+@media (width >= 1084px) {
+  body.pagetype-article main .default-content-wrapper:has(+ .cards-mentioned-wrapper) > h2:last-child {
+    margin-bottom: 36px;
+  }
+}
+
+@media (width >= 1400px) {
+  body.pagetype-article main .default-content-wrapper:has(+ .cards-mentioned-wrapper) > h2:last-child {
+    margin-bottom: 40px;
+  }
+}
+
+/* ---------- related articles band (section style: light-grey) ---------- */
+body.pagetype-article main > .section.light-grey {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-radius: 8px;
+  background-color: var(--ms-surface, #f2f2f2);
+}
+
+body.pagetype-article main > .section.light-grey > div:not(.social-follow-wrapper) {
+  box-sizing: border-box;
+  width: calc(var(--article-column) + 24px);
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* below 860px the band content keeps the col-8 (centered 8 of 12 columns) width */
+@media (width < 860px) {
+  body.pagetype-article main > .section.light-grey > div:not(.social-follow-wrapper) {
+    width: calc(100% * 2 / 3 - 24px);
+  }
+}
+
+body.pagetype-article main > .section.light-grey .default-content-wrapper h2 {
+  margin: 0 0 16px;
+  font-size: var(--article-h3);
+}

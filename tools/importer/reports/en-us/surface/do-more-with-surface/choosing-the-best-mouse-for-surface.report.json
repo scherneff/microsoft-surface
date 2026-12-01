@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/choosing-the-best-mouse-for-surface",
+  "path": "en-us/surface/do-more-with-surface/choosing-the-best-mouse-for-surface",
+  "timestamp": "2026-11-27T19:34:35.723Z",
+  "title": "Choosing the Best Mouse for Surface | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

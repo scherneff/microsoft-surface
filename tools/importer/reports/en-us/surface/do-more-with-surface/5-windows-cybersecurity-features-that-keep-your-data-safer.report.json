@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-windows-cybersecurity-features-that-keep-your-data-safer",
+  "path": "en-us/surface/do-more-with-surface/5-windows-cybersecurity-features-that-keep-your-data-safer",
+  "timestamp": "2026-11-27T19:56:09.617Z",
+  "title": "5 Windows Cybersecurity Features for Data Safety | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

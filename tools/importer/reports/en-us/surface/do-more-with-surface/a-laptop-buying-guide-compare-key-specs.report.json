@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/a-laptop-buying-guide-compare-key-specs",
+  "path": "en-us/surface/do-more-with-surface/a-laptop-buying-guide-compare-key-specs",
+  "timestamp": "2026-11-27T19:42:54.900Z",
+  "title": "A Laptop Buying Guide: Compare Key Specs | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+  "path": "en-us/windows/shop-pcs/gaming-pcs",
+  "timestamp": "2026-11-28T00:54:42.551Z",
+  "title": "Shop Power Gaming PCs, Computers, and Laptops | Microsoft Windows",
+  "template": "windows-shop-pcs",
+  "blocks": [
+    "hero-split-video",
+    "filter-bar",
+    "cards-shop-pc",
+    "carousel-video",
+    "cards-collection",
+    "accordion-faq",
+    "bing-footnotes"
+  ],
+  "fragments": [
+    "en-us/windows/fragments/why-windows-carousel"
+  ],
+  "importScript": "d0d8817a3eb5"
+}

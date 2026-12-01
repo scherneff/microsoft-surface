@@ -1,0 +1,434 @@
+/*
+ * Windows "Shop PCs" filter / sort bar. Values measured on
+ * www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs (#productlisting form):
+ * sticky (top 32px, 88px below the hero) frosted navy pill, radius 24px,
+ * 4px inset; triggers 49px tall, radius 20px; the dropdown panel merges with
+ * the bar into one shape (max 358px tall, scrolls beyond).
+ */
+
+/*
+ * The bar must stick for the whole section (over the product grid), so the
+ * block's own wrapper and the block box step out of the layout.
+ */
+.filter-bar-wrapper:has(> .filter-bar),
+.filter-bar {
+  display: contents;
+}
+
+.filter-bar {
+  --filter-bar-surface: rgb(56 60 86 / 60%);
+  --filter-bar-border: rgb(255 255 255 / 10%);
+  --filter-bar-trigger-border: rgb(255 255 255 / 20%);
+  --filter-bar-fg: #fff;
+  --filter-bar-ink: #020202;
+  --filter-bar-muted: rgb(255 255 255 / 50%);
+  --filter-bar-option: rgb(255 255 255 / 70%);
+  --filter-bar-ease: cubic-bezier(0.6, 0, 0, 1);
+  --filter-bar-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill-rule='evenodd' d='M7.62 1.09 4.7 3.99l2.9 2.92-.7.7L4 4.72 1.09 7.6l-.7-.7L3.28 4 .4 1.09l.7-.7L4 3.29 6.92.4l.7.7Z'/%3E%3C/svg%3E");
+}
+
+.filter-bar .filter-bar-sticky {
+  position: sticky;
+  top: 32px;
+  z-index: 20;
+  box-sizing: border-box;
+  height: 57px;
+  margin: 88px auto 0;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+/* 1px border + 3px padding = the source's 4px inset around the triggers */
+.filter-bar .filter-bar-bar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
+  padding: 3px;
+  border: 1px solid var(--filter-bar-border);
+  border-radius: 24px;
+  background-color: var(--filter-bar-surface);
+  backdrop-filter: blur(40px);
+  color: var(--filter-bar-fg);
+  font-size: 15px;
+  line-height: 15px;
+  letter-spacing: normal;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.filter-bar .filter-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- triggers ---------- */
+.filter-bar .filter-bar-filter {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: 49px;
+  border: 1px solid var(--filter-bar-trigger-border);
+  border-radius: 20px;
+  transition: color 0.3s var(--filter-bar-ease), background-color 0.3s var(--filter-bar-ease),
+    border-color 0.3s var(--filter-bar-ease);
+}
+
+.filter-bar .filter-bar-filter:hover,
+.filter-bar .filter-bar-filter.is-open {
+  border-color: var(--filter-bar-fg);
+}
+
+.filter-bar .filter-bar-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.filter-bar .filter-bar-trigger svg,
+.filter-bar .filter-bar-group-toggle svg {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s var(--filter-bar-ease);
+}
+
+.filter-bar .filter-bar-trigger svg {
+  margin-top: 2px;
+}
+
+.filter-bar .filter-bar-trigger[aria-expanded='true'] svg,
+.filter-bar .filter-bar-group-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* label, 4px, "(n)", 8px, chevron (the source keeps the 4px gap when empty) */
+.filter-bar .filter-bar-trigger-label {
+  margin-inline-end: 4px;
+}
+
+.filter-bar .filter-bar-count:empty {
+  display: none;
+}
+
+.filter-bar .filter-bar-trigger-label + .filter-bar-count {
+  min-width: 3ch;
+  margin-inline-start: -8px;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+/* mobile "Filter" trigger: no gap before the chevron */
+.filter-bar .filter-bar-mobile-trigger {
+  gap: 0;
+}
+
+.filter-bar .filter-bar-mobile-trigger .filter-bar-trigger-label + .filter-bar-count {
+  margin-inline-start: 0;
+}
+
+/* active filter: white pill, clear (x) button on the left */
+.filter-bar .filter-bar-filter.is-active {
+  border-color: transparent;
+  background-color: var(--filter-bar-fg);
+  color: var(--filter-bar-ink);
+}
+
+.filter-bar .filter-bar-filter.is-active .filter-bar-trigger {
+  padding-inline-start: 48px;
+}
+
+.filter-bar .filter-bar-clear {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  line-height: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.filter-bar .filter-bar-clear[hidden] {
+  display: none;
+}
+
+/* sort trigger: no border, muted label + chevron, white value */
+.filter-bar .filter-bar-sort-trigger {
+  flex: none;
+  height: 47px;
+  color: var(--filter-bar-muted);
+}
+
+.filter-bar .filter-bar-sort-value {
+  color: var(--filter-bar-fg);
+}
+
+/* ---------- panel ---------- */
+.filter-bar .filter-bar-panel {
+  /* never widens the bar: the panel takes the triggers' width (+ the bar padding) */
+  box-sizing: border-box;
+  width: 0;
+  min-width: calc(100% + 6px);
+  max-height: min(358px, calc(100vh - 120px));
+  margin: 0 -3px;
+  padding: 16px 3px 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(15 19 44 / 50%) transparent;
+  scrollbar-width: thin;
+}
+
+.filter-bar .filter-bar-panel[data-view='accordion'] {
+  padding: 24px 3px 14px;
+}
+
+.filter-bar .filter-bar-panel[hidden],
+.filter-bar .filter-bar-group[hidden],
+.filter-bar .filter-bar-group-body[hidden],
+.filter-bar .filter-bar-group-toggle[hidden] {
+  display: none;
+}
+
+.filter-bar .filter-bar-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-bar .filter-bar-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.filter-bar .filter-bar-option {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 19.2px;
+}
+
+.filter-bar .filter-bar-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.filter-bar .filter-bar-option-label {
+  position: relative;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--filter-bar-option);
+  cursor: pointer;
+  transition: color 0.2s var(--filter-bar-ease), padding 0.2s var(--filter-bar-ease);
+}
+
+.filter-bar .filter-bar-option-label:hover,
+.filter-bar .filter-bar-input:checked + .filter-bar-option-label,
+.filter-bar .filter-bar-input:focus-visible + .filter-bar-option-label {
+  color: var(--filter-bar-fg);
+}
+
+.filter-bar .filter-bar-input:focus-visible + .filter-bar-option-label {
+  outline: 1px dashed currentcolor;
+  outline-offset: 2px;
+}
+
+/* checked filter option: x icon slides in on the left, text moves 24px right */
+.filter-bar .filter-bar-input[type='checkbox'] + .filter-bar-option-label::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 36px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background-color: currentcolor;
+  opacity: 0;
+  mask: var(--filter-bar-close-icon) center / 8px 8px no-repeat;
+  transition: opacity 0.2s var(--filter-bar-ease), left 0.2s var(--filter-bar-ease);
+}
+
+.filter-bar .filter-bar-input[type='checkbox']:checked + .filter-bar-option-label {
+  padding-left: 36px;
+}
+
+.filter-bar .filter-bar-input[type='checkbox']:checked + .filter-bar-option-label::before {
+  left: 12px;
+  opacity: 1;
+}
+
+/* footnote references kept next to an option */
+.filter-bar .filter-bar-option a {
+  color: #9ad0fa;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.filter-bar .filter-bar-option sup {
+  vertical-align: super;
+}
+
+/* mobile accordion groups: header, rule (16px in, 34px short of the end), options */
+.filter-bar .filter-bar-group-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 11px;
+  padding: 16px 12px 10px;
+  border: 0;
+  background: none;
+  color: var(--filter-bar-fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-bar .filter-bar-group-toggle::after {
+  content: '';
+  position: absolute;
+  right: 30px;
+  bottom: -1px;
+  left: 12px;
+  height: 1px;
+  background-color: var(--filter-bar-border);
+}
+
+/* ---------- empty state + live region ---------- */
+.filter-bar .filter-bar-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.filter-bar .filter-bar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 88px auto 0;
+  padding: 0 16px;
+  color: var(--filter-bar-fg);
+  text-align: center;
+}
+
+.filter-bar .filter-bar-empty[hidden] {
+  display: none;
+}
+
+.filter-bar .filter-bar-empty-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.filter-bar .filter-bar-reset {
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 32px;
+  border: 1px solid var(--filter-bar-fg);
+  border-radius: 24px;
+  background-color: var(--filter-bar-fg);
+  color: var(--filter-bar-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.filter-bar .filter-bar-reset:hover {
+  background-color: rgb(255 255 255 / 85%);
+}
+
+/* ---------- focus: 1px dashed ring, as on the source ---------- */
+.filter-bar .filter-bar-sort-trigger:focus-visible,
+.filter-bar .filter-bar-group-toggle:focus-visible,
+.filter-bar .filter-bar-reset:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: 2px;
+}
+
+/* inside the bordered pill (the source clips its ring there; kept visible) */
+.filter-bar .filter-bar-filter-trigger:focus-visible,
+.filter-bar .filter-bar-mobile-trigger:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: -4px;
+}
+
+.filter-bar .filter-bar-clear:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: 0;
+}
+
+/* ---------- breakpoints: one "Filter" trigger below 1024px ---------- */
+@media (width < 1024px) {
+  .filter-bar .filter-bar-filter:not(.filter-bar-mobile) {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  .filter-bar .filter-bar-mobile {
+    display: none;
+  }
+}
+
+/* an option that would leave no product (source: opacity 0.2, not-allowed) */
+.filter-bar .filter-bar-option.is-disabled {
+  opacity: 0.2;
+}
+
+.filter-bar .filter-bar-option.is-disabled,
+.filter-bar .filter-bar-option.is-disabled * {
+  cursor: not-allowed;
+}

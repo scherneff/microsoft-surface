@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-the-best-laptop-for-graphic-design",
+  "path": "en-us/surface/do-more-with-surface/how-to-choose-the-best-laptop-for-graphic-design",
+  "timestamp": "2026-11-27T19:49:50.300Z",
+  "title": "Choose the best laptops for designers | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

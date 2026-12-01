@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/copilot-plus-pcs-unleash-the-power-of-ai",
+  "path": "en-us/surface/do-more-with-surface/copilot-plus-pcs-unleash-the-power-of-ai",
+  "timestamp": "2026-11-27T19:34:52.542Z",
+  "title": "Copilot+ PCs Unleash the Power of AI | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

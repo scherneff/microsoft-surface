@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-are-surface-copilot-plus-pcs-so-lightweight",
+  "path": "en-us/surface/do-more-with-surface/why-are-surface-copilot-plus-pcs-so-lightweight",
+  "timestamp": "2026-11-27T19:42:11.624Z",
+  "title": "Why are Surface PCs So Lightweight? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

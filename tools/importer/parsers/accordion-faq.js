@@ -2,7 +2,9 @@
 /* global WebImporter */
 
 /**
- * accordion-faq parser (Surface product pages).
+ * accordion-faq parser (Surface product pages + "Do more with Surface" articles).
+ * Article markup (.accordion-component, answers in .accordion-body) is handled by the same code
+ * path; it is detected only when the element has no .rich-text-content (product markup).
  *
  * Block model (mirrors content/en-us/surface/devices/surface-laptop-ultra.plain.html):
  *   one row per Q&A, 2 cells:
@@ -85,18 +87,26 @@ function copyAnswer(rich, document) {
 }
 
 export default function parse(element, { document }) {
+  // Article markup (.accordion-component > ul.accordion > li > h3 > button + .collapse > .accordion-body):
+  // answers live in .accordion-body instead of .rich-text-content. Only used when the element has
+  // no .rich-text-content at all, so product-page markup takes exactly the original path.
+  const isArticle = !element.querySelector('.rich-text-content')
+    && (element.matches('.accordion-component') || !!element.querySelector('ul.accordion .accordion-body'));
   const accordion = element.querySelector('[id$="-accordion"]') || element;
-  const items = [...accordion.querySelectorAll('h3')]
-    .filter((h) => h.querySelector('button'))
+  // product markup: h3 headers; article markup: .accordion-header at any level (h3 or h4)
+  const headerSel = isArticle ? '.accordion-header, h2, h3, h4, h5, h6' : 'h3';
+  const items = [...accordion.querySelectorAll(headerSel)]
+    .filter((h, i, all) => h.querySelector('button') && !all.some((o) => o !== h && o.contains(h)))
     .map((h) => h.parentElement);
 
   const cells = items.map((item) => {
     const question = document.createElement('p');
-    const button = item.querySelector('h3 button');
+    const button = item.querySelector(isArticle ? '.accordion-header button, h2 button, h3 button, h4 button, h5 button, h6 button' : 'h3 button');
     const label = button.querySelector('span') || button;
     question.textContent = cleanText(label) || cleanText(button);
 
-    const rich = item.querySelector('.rich-text-content');
+    const rich = item.querySelector('.rich-text-content')
+      || (isArticle ? item.querySelector('.accordion-body') : null);
     const answer = rich ? copyAnswer(rich, document) : [];
     return [question, answer.length ? answer : ''];
   });

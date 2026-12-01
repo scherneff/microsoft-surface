@@ -1,0 +1,177 @@
+/*
+ * Windows split-content module, stacked layout (shop-pcs/gaming-pcs #shop-pc-splitHero).
+ * Values measured from the source; breakpoint is the source's Tailwind lg (1024px).
+ * Mobile: text above a 456px-high cover video, 48px gap, 48/8/8 padding.
+ * Desktop: 792px-high cover video, 80px gap, 64/16/16 padding, 1440px max.
+ */
+.hero-split-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 8px 8px;
+  color: #fff;
+  text-align: center;
+}
+
+/* ---------- text column ---------- */
+.hero-split-video .hero-split-video-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-split-video .hero-split-video-content > * {
+  margin: 0;
+}
+
+.hero-split-video .hero-split-video-eyebrow {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.6px;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.hero-split-video .hero-split-video-title {
+  margin: 0;
+  font-family: var(--win-font, inherit);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  color: #fff;
+}
+
+.hero-split-video .hero-split-video-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--win-text-muted, rgb(255 255 255 / 70%));
+}
+
+/* ---------- media: poster underneath, video on top once it has started playing ---------- */
+.hero-split-video .hero-split-video-media {
+  position: relative;
+  width: 100%;
+  height: 456px;
+  max-height: 100vh;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.hero-split-video .hero-split-video-media picture,
+.hero-split-video .hero-split-video-media img,
+.hero-split-video .hero-split-video-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.hero-split-video .hero-split-video-media video {
+  opacity: 0;
+  transition: opacity 700ms;
+}
+
+.hero-split-video .hero-split-video-media.is-ready video {
+  opacity: 1;
+}
+
+/* ---------- play / pause: 32px blurred round button ---------- */
+.hero-split-video .hero-split-video-toggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 9999px;
+  background-color: rgb(56 60 86 / 60%);
+  backdrop-filter: blur(24px);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-split-video .hero-split-video-toggle:hover {
+  background-color: rgb(82 90 115 / 20%);
+}
+
+.hero-split-video .hero-split-video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.hero-split-video .hero-split-video-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-split-video .hero-split-video-media video,
+  .hero-split-video .hero-split-video-toggle {
+    transition: none;
+  }
+}
+
+/* ---------- desktop (source lg) ---------- */
+@media (width >= 1024px) {
+  .hero-split-video {
+    gap: 80px;
+    padding: 64px 16px 16px;
+  }
+
+  .hero-split-video .hero-split-video-content {
+    max-width: 896px;
+    padding: 0;
+  }
+
+  .hero-split-video .hero-split-video-eyebrow {
+    max-width: 664px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .hero-split-video .hero-split-video-title {
+    max-width: 664px;
+    font-size: 56px;
+    line-height: 56px;
+  }
+
+  .hero-split-video .hero-split-video-subtitle {
+    max-width: 438px;
+  }
+
+  .hero-split-video .hero-split-video-media {
+    height: 792px;
+  }
+
+  .hero-split-video .hero-split-video-toggle {
+    top: 40px;
+    left: 40px;
+  }
+}

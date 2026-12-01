@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/difference-between-surface-laptop-vs-surface-pro",
+  "path": "en-us/surface/do-more-with-surface/difference-between-surface-laptop-vs-surface-pro",
+  "timestamp": "2026-11-27T19:35:01.361Z",
+  "title": "Surface Laptop vs. Surface Pro | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "accordion-faq",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

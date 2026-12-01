@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/sports-movies-more-pc-viewing-tips",
+  "path": "en-us/surface/do-more-with-surface/sports-movies-more-pc-viewing-tips",
+  "timestamp": "2026-11-27T19:57:08.638Z",
+  "title": "Sports, Movies & More: PC Viewing Tips | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

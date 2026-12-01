@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-create-digital-art",
+  "path": "en-us/surface/do-more-with-surface/how-to-create-digital-art",
+  "timestamp": "2026-11-27T19:53:37.297Z",
+  "title": "How to Create Digital Art – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

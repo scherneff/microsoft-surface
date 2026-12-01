@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-reasons-to-upgrade-to-copilot-plus-pc",
+  "path": "en-us/surface/do-more-with-surface/5-reasons-to-upgrade-to-copilot-plus-pc",
+  "timestamp": "2026-11-27T19:31:24.586Z",
+  "title": "5 Reasons to Upgrade to a Copilot+ PC | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,42 @@
+{
+  "variantName": "cards-profile",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/surface-pro-unlocks-secrets-of-spanish-caves"
+  },
+  "visualCharacteristics": {
+    "layout": "4-up grid at >=1084px, 2-up at >=540px, 1-up on mobile; spans the wide (~1176px) container rather than the article column",
+    "card": "white, 1px #d2d2d2 border, 4px radius, all content centered",
+    "media": "100px circular portrait on top",
+    "typography": "name in link blue ~20px semibold, bio 16px dark text",
+    "links": "blue semibold links with chevron, inline and centered"
+  },
+  "contentPattern": {
+    "structure": "one row per person: cell 1 portrait picture (optional); cell 2 name heading (any level) + bio paragraph(s) + optional link paragraph(s) (LinkedIn, Website)",
+    "buttonCount": 0,
+    "imageCount": 1,
+    "usage": "story contributors / featured people at the end of long-form articles (3-5 people)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "people / contributor / author bios with a round headshot and profile links"
+    ],
+    "notSuitableFor": [
+      "product or article cards with large images (use cards or material-cards)",
+      "logo + single link lists (use cards-mentioned)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en-us/surface/do-more-with-surface/surface-pro-unlocks-secrets-of-spanish-caves"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  }
+}

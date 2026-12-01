@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-a-comprehensive-guide",
+  "path": "en-us/surface/do-more-with-surface/surface-pro-a-comprehensive-guide",
+  "timestamp": "2026-11-27T19:39:42.837Z",
+  "title": "Surface Pro: A Comprehensive Guide | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

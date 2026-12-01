@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptops-a-buying-guide",
+  "path": "en-us/surface/do-more-with-surface/best-laptops-a-buying-guide",
+  "timestamp": "2026-11-27T19:32:42.622Z",
+  "title": "Best Laptops: A Buying Guide for the Holidays 2025 | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

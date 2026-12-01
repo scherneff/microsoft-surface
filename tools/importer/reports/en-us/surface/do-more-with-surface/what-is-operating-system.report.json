@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-operating-system",
+  "path": "en-us/surface/do-more-with-surface/what-is-operating-system",
+  "timestamp": "2026-11-27T19:46:47.579Z",
+  "title": "What Is an Operating System (OS)? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

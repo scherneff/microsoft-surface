@@ -1,0 +1,43 @@
+{
+  "variantName": "video-poster",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "article hero video",
+    "imagePattern": "16:9 poster with centred play button",
+    "structure": "inline click-to-play video"
+  },
+  "contentPattern": "One row: poster <picture> + link to the video file (.mp4 preferred; .webm/.m3u8 accepted), in one cell or two. Without a link the poster renders as a still image.",
+  "options": [],
+  "memberVariantIds": [
+    "video-poster"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "inline 16:9 click-to-play video with a poster (article hero video)"
+    ],
+    "notSuitableFor": [
+      "scroll-scrubbed product reveals (use scroll-video)",
+      "autoplaying background loops (use hero-product or cards-bento)",
+      "a static hero image (use default content)"
+    ]
+  }
+}

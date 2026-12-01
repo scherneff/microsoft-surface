@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-customize-the-windows-experience",
+  "path": "en-us/surface/do-more-with-surface/how-to-customize-the-windows-experience",
+  "timestamp": "2026-11-27T19:44:00.829Z",
+  "title": "How to Customize the Windows Experience | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

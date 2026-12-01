@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-microsoft-surface-is-the-best-windows-device-experience",
+  "path": "en-us/surface/do-more-with-surface/why-microsoft-surface-is-the-best-windows-device-experience",
+  "timestamp": "2026-11-27T19:42:20.215Z",
+  "title": "Surface: The Best Windows Device Experience | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

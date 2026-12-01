@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-record-a-podcast",
+  "path": "en-us/surface/do-more-with-surface/how-to-record-a-podcast",
+  "timestamp": "2026-11-27T19:53:23.696Z",
+  "title": "How to Record a Podcast with Windows 11 | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

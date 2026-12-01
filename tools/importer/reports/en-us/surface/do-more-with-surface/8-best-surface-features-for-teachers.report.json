@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/8-best-surface-features-for-teachers",
+  "path": "en-us/surface/do-more-with-surface/8-best-surface-features-for-teachers",
+  "timestamp": "2026-11-27T19:31:34.904Z",
+  "title": "8 Features of the Best Laptops for Teachers | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

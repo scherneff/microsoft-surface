@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-laptop-in-a-bright-environment",
+  "path": "en-us/surface/do-more-with-surface/how-to-use-a-laptop-in-a-bright-environment",
+  "timestamp": "2026-11-27T19:52:41.919Z",
+  "title": "How to Use a Laptop in a Bright Environment | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

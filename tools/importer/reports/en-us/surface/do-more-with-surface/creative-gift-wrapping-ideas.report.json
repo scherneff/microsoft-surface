@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/creative-gift-wrapping-ideas",
+  "path": "en-us/surface/do-more-with-surface/creative-gift-wrapping-ideas",
+  "timestamp": "2026-11-27T19:59:39.036Z",
+  "title": "Creative Ways to Wrap Gifts | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

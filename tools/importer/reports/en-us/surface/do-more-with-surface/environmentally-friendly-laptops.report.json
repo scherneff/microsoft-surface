@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/environmentally-friendly-laptops",
+  "path": "en-us/surface/do-more-with-surface/environmentally-friendly-laptops",
+  "timestamp": "2026-11-27T19:35:32.053Z",
+  "title": "Eco-Friendly Laptops and Features | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

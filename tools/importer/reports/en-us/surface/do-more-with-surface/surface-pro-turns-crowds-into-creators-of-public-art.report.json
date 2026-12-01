@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-turns-crowds-into-creators-of-public-art",
+  "path": "en-us/surface/do-more-with-surface/surface-pro-turns-crowds-into-creators-of-public-art",
+  "timestamp": "2026-11-27T20:01:03.820Z",
+  "title": "Light Shows and Public Art With Surface Pro | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "video-poster",
+    "video-poster",
+    "video-poster",
+    "video-poster",
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "newsletter-banner",
+    "bing-footnotes",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

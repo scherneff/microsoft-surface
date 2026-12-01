@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/does-windows-11-need-antivirus-on-laptops",
+  "path": "en-us/surface/do-more-with-surface/does-windows-11-need-antivirus-on-laptops",
+  "timestamp": "2026-11-27T19:56:31.343Z",
+  "title": "Does Windows 11 Need Antivirus on Laptops? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pc-features-for-home-cooks",
+  "path": "en-us/surface/do-more-with-surface/surface-pc-features-for-home-cooks",
+  "timestamp": "2026-11-27T20:00:25.443Z",
+  "title": "The Best Windows Laptop for Chefs and Entrepreneurs – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

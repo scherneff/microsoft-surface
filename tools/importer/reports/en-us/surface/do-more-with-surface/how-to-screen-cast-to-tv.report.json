@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-screen-cast-to-tv",
+  "path": "en-us/surface/do-more-with-surface/how-to-screen-cast-to-tv",
+  "timestamp": "2026-11-27T19:57:39.185Z",
+  "title": "How to Screen Cast to Your TV | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

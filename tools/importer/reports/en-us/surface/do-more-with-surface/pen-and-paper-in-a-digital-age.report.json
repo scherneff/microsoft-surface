@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/pen-and-paper-in-a-digital-age",
+  "path": "en-us/surface/do-more-with-surface/pen-and-paper-in-a-digital-age",
+  "timestamp": "2026-11-27T19:53:46.100Z",
+  "title": "Pen & Paper in a Digital Age – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

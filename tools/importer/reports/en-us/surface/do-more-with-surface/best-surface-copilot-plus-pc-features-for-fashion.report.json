@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-copilot-plus-pc-features-for-fashion",
+  "path": "en-us/surface/do-more-with-surface/best-surface-copilot-plus-pc-features-for-fashion",
+  "timestamp": "2026-11-27T19:33:20.736Z",
+  "title": "Best Laptop Features for Fashion | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

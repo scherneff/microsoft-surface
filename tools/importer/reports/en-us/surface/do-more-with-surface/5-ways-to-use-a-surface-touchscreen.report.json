@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-ways-to-use-a-surface-touchscreen",
+  "path": "en-us/surface/do-more-with-surface/5-ways-to-use-a-surface-touchscreen",
+  "timestamp": "2026-11-27T19:49:00.936Z",
+  "title": "5 Things You Didn’t Know You Could Do with a Surface Touchscreen – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

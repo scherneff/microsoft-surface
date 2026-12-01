@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-personalize-invitations-using-surface-pro-11th-edition",
+  "path": "en-us/surface/do-more-with-surface/how-to-personalize-invitations-using-surface-pro-11th-edition",
+  "timestamp": "2026-11-27T19:58:00.854Z",
+  "title": "How to Personalize Invitations Using Surface Pro 11ᵗʰ Edition | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

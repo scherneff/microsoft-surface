@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-tablet-computers-in-2026",
+  "path": "en-us/surface/do-more-with-surface/how-to-use-tablet-computers-in-2026",
+  "timestamp": "2026-11-27T19:49:36.196Z",
+  "title": "How to Use Tablet Computers in 2026 | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}
