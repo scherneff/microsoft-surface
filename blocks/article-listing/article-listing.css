@@ -273,8 +273,12 @@
   padding-left: 23px;
 }
 
+.article-listing a.article-listing-page-link,
 .article-listing a.article-listing-page-next-link {
   color: #0067b8;
+}
+
+.article-listing a.article-listing-page-next-link {
   padding-right: 23px;
 }
 
@@ -315,6 +319,11 @@
 
 .article-listing .article-listing-page.is-disabled .article-listing-page-link {
   color: #757575;
+}
+
+.article-listing .article-listing-page.is-active .article-listing-page-link,
+.article-listing .article-listing-page.article-listing-page-ellipsis .article-listing-page-link {
+  color: #000;
 }
 
 .article-listing .article-listing-page-last-xs {
@@ -387,11 +396,6 @@
   .article-listing .article-listing-item {
     flex-basis: 100%;
     max-width: 100%;
-  }
-
-  /* live serves 11 per page at xs (paginated hub only; category listings show every card) */
-  .article-listing .article-listing-cards:has(~ .article-listing-pagination) .article-listing-item:nth-child(12) {
-    display: none;
   }
 
   .article-listing .article-listing-card-body {
