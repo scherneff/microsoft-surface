@@ -55,7 +55,8 @@ async function createFsvPlayer(url, canvas) {
 
   canvas.width = fsv.width;
   canvas.height = fsv.height;
-  const ctx = canvas.getContext('2d');
+  // opaque: the frame covers the canvas, so the compositor can skip blending it
+  const ctx = canvas.getContext('2d', { alpha: false });
   let wanted = -1;
   const decoder = new VideoDecoder({
     output: (frame) => {
@@ -68,15 +69,22 @@ async function createFsvPlayer(url, canvas) {
   let busy = false;
   let pending = null;
   let shown = -1;
+  let decoded = -1; // last frame fed to the decoder since its last reset
 
   async function show(index) {
     if (index === shown) return;
     let key = index;
     while (key > 0 && !fsv.frames[key].key) key -= 1;
     wanted = fsv.frames[index].timestamp;
-    decoder.reset();
-    decoder.configure(fsv.config);
-    for (let i = key; i <= index; i += 1) {
+    // scrolling forward (the usual case, every frame while gliding): keep decoding from the
+    // last decoded frame; otherwise restart the decoder at the nearest keyframe
+    let from = decoded + 1;
+    if (decoded < 0 || index <= decoded || index - decoded > index - key + 1) {
+      decoder.reset();
+      decoder.configure(fsv.config);
+      from = key;
+    }
+    for (let i = from; i <= index; i += 1) {
       const f = fsv.frames[i];
       decoder.decode(new EncodedVideoChunk({
         type: f.key ? 'key' : 'delta',
@@ -84,6 +92,7 @@ async function createFsvPlayer(url, canvas) {
         data: new Uint8Array(fsv.buffer, f.offset, f.size),
       }));
     }
+    decoded = index;
     await decoder.flush();
     shown = index;
   }
@@ -100,7 +109,8 @@ async function createFsvPlayer(url, canvas) {
         await show(next);
       }
     } catch (e) {
-      // a decode error leaves the last good frame on screen
+      // a decode error leaves the last good frame on screen; the next frame starts afresh
+      decoded = -1;
     } finally {
       busy = false;
     }
