@@ -111,7 +111,11 @@ function mediaPicture(picture) {
 function buildColours(row, media) {
   const pairs = [];
   [...row.querySelectorAll('picture')].forEach((picture) => {
-    const holder = picture.closest('p') || picture;
+    // a picture in its own paragraph (as delivered), or bare; when the cell starts with a bare
+    // picture the block loader wraps the whole cell in one <p>, which is not the picture's own
+    const parent = picture.parentElement;
+    const ownP = parent && parent.tagName === 'P' && parent.children.length === 1;
+    const holder = ownP ? parent : picture;
     let next = holder.nextElementSibling;
     while (next && !next.textContent.trim() && !next.querySelector('picture')) next = next.nextElementSibling;
     const colour = next && next.tagName === 'P' && !next.querySelector('picture') ? parseShownIn(next) : null;
@@ -148,7 +152,12 @@ function buildColours(row, media) {
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
     shown.textContent = `Shown in ${pairs[index].name}`;
   };
-  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    select(i);
+    // like the source, picking a colour brings the product image back into view, its top 80px
+    // below the top of the screen (scroll-margin-top in the CSS)
+    media.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  }));
   select(0);
   media.classList.add('has-colours');
   return [swatches, shown];
@@ -189,6 +198,14 @@ export default function decorate(block) {
   const buttons = [];
   [...block.children].forEach((row, i) => {
     const [labelCell, ...contentCells] = [...row.children];
+    // a cell that starts with a bare picture is wrapped whole in one <p> by the block loader:
+    // unwrap it, so its pictures, "Shown in" lines and spec list are read as authored
+    contentCells.forEach((cell) => {
+      const only = cell.children.length === 1 ? cell.firstElementChild : null;
+      if (only && only.tagName === 'P' && only.querySelector(':scope > :is(p, ul, ol, div)')) {
+        only.replaceWith(...only.childNodes);
+      }
+    });
     const label = labelCell ? labelCell.textContent.trim() : `${i + 1}`;
     const id = `${uid}-${toClassName(label) || i}`;
 
@@ -282,7 +299,11 @@ export default function decorate(block) {
   });
   stage.append(toggle);
 
-  block.replaceChildren(tablist, stage);
+  // the tab bar sits in a full-width strip (sticky on light sections, see the CSS)
+  const bar = document.createElement('div');
+  bar.className = 'tabs-media-bar';
+  bar.append(tablist);
+  block.replaceChildren(bar, stage);
 
   // sliding "selected" pill under the tabs (shown in light sections, like the source):
   // it takes the selected tab's box and glides there when another tab is picked
