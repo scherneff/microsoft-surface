@@ -409,6 +409,12 @@ main .hero-product .hero-product-cta a:hover {
   }
 }
 
+/* `sans` hero (e.g. Surface Laptop): a lighter scrim over the video, 20% black like the source
+   (Surface Laptop Ultra's hero keeps the default 50%) */
+.hero-product.sans .hero-product-media::after {
+  background-color: rgb(0 0 0 / 20%);
+}
+
 /* `sans` option (e.g. Surface Laptop): the display line is set in Segoe Sans, not the mono face */
 .hero-product.sans .hero-product-heading h2 {
   font-family: var(--body-font-family);
