@@ -237,6 +237,42 @@ function buildWww(roles) {
     );
     ctxList.append(el('li', { class: 'uhf-dropdown' }, trigger, panel));
   });
+  // "More": like the live header, items that don't fit the bar move into this dropdown (it holds
+  // a copy of every item; bindWww shows the ones hidden from the bar)
+  const moreList = el('ul', { class: 'uhf-more-list' });
+  [...ctxList.children].forEach((li, i) => {
+    if (li.classList.contains('uhf-ctx-home')) return;
+    const copy = stripInstrumentation(li.cloneNode(true));
+    copy.dataset.moreIndex = i;
+    copy.hidden = true;
+    // rows of the "More" list, not bar items
+    copy.querySelectorAll('.uhf-nav-item').forEach((n) => n.classList.remove('uhf-nav-item', 'uhf-nav-link', 'uhf-nav-button'));
+    const trigger = copy.querySelector('.uhf-dropdown-trigger');
+    if (trigger) {
+      const id = `${trigger.getAttribute('aria-controls')}-more`;
+      trigger.setAttribute('aria-controls', id);
+      trigger.classList.add('uhf-dropdown-link');
+      copy.querySelector('.uhf-dropdown-menu').id = id;
+    } else {
+      copy.querySelectorAll('a').forEach((a) => a.classList.add('uhf-dropdown-link'));
+    }
+    li.dataset.moreIndex = i;
+    moreList.append(copy);
+  });
+  if (moreList.children.length) {
+    ctxList.append(el(
+      'li',
+      { class: 'uhf-dropdown uhf-more', hidden: true },
+      el('button', {
+        class: 'uhf-nav-item uhf-nav-button uhf-dropdown-trigger uhf-more-trigger',
+        type: 'button',
+        'aria-expanded': 'false',
+        'aria-controls': 'uhf-more-menu',
+      }, 'More', chevron()),
+      el('div', { class: 'uhf-dropdown-menu uhf-more-menu', id: 'uhf-more-menu', hidden: true }, moreList),
+    ));
+  }
+
   const ctxWrap = el('nav', {
     class: `uhf-contextual-nav-wrap${home ? ' hp-ctx' : ''}`,
     'aria-label': 'Contextual menu',
@@ -405,7 +441,9 @@ function bindWww(header) {
   }
   function closeAllDropdowns(except) {
     triggers.forEach((t) => {
-      if (t !== except && isOpen(t)) setDropdown(t, false);
+      // a dropdown inside "More" keeps "More" open
+      const holdsExcept = except && panelOf(t)?.contains(except);
+      if (t !== except && !holdsExcept && isOpen(t)) setDropdown(t, false);
     });
   }
   function setCtx(open) {
@@ -512,6 +550,47 @@ function bindWww(header) {
     setCtx(false);
     setSearch(false);
   });
+
+  // priority+ bar (live header): on desktop, items show left to right while they fit; the rest
+  // move into "More", which only shows when it holds something. Phones list every item.
+  const ctxWrap = header.querySelector('.uhf-contextual-nav-wrap');
+  const moreItem = ctxList && ctxList.querySelector('.uhf-more');
+  if (ctxWrap && moreItem) {
+    const barItems = [...ctxList.children].filter((li) => li.dataset.moreIndex !== undefined);
+    const moreCopies = [...moreItem.querySelectorAll('.uhf-more-list > li')];
+    const fits = () => ctxList.scrollWidth <= ctxWrap.clientWidth + 1;
+    const show = (count) => {
+      barItems.forEach((li, i) => { li.hidden = i >= count; });
+      moreCopies.forEach((li, i) => { li.hidden = i < count; });
+      moreItem.hidden = count >= barItems.length;
+    };
+    const layout = () => {
+      if (mobile.matches) {
+        barItems.forEach((li) => { li.hidden = false; });
+        moreItem.hidden = true;
+        return;
+      }
+      let count = barItems.length;
+      show(count);
+      while (count > 0 && !fits()) {
+        count -= 1;
+        show(count);
+      }
+      // a dropdown whose trigger was just hidden closes
+      triggers.forEach((t) => {
+        if (isOpen(t) && t.closest('[hidden]')) setDropdown(t, false);
+      });
+    };
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    };
+    new ResizeObserver(schedule).observe(header.querySelector('.uhf-header-container') || header);
+    mobile.addEventListener('change', schedule);
+    if (document.fonts) document.fonts.ready.then(schedule);
+    layout();
+  }
 }
 
 /* ======================================================================

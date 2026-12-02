@@ -527,6 +527,67 @@
   display: flex;
 }
 
+/* priority+ bar (header.js): the menu takes the space left between the brand and the actions and
+   never pushes them out; items that don't fit move into "More" */
+.chrome-www .uhf-brand,
+.chrome-www .uhf-actions {
+  flex: none;
+}
+
+.chrome-www .uhf-contextual-nav-wrap {
+  min-width: 0;
+}
+
+.chrome-www .uhf-contextual-nav,
+.chrome-www .uhf-contextual-nav > li {
+  flex: none;
+}
+
+.chrome-www .uhf-contextual-nav .uhf-nav-item {
+  white-space: nowrap;
+}
+
+.chrome-www .uhf-contextual-nav > li[hidden],
+.chrome-www .uhf-more-list > li[hidden] {
+  display: none;
+}
+
+/* "More": the hidden items as 53px rows, a dropdown among them opens in place below its row */
+.chrome-www .uhf-more-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chrome-www .uhf-more-list > li > .uhf-dropdown-link {
+  min-height: 53px;
+  padding-block: 0;
+}
+
+.chrome-www .uhf-more-list .uhf-dropdown-trigger {
+  gap: 8px;
+  min-height: 53px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.chrome-www .uhf-more-list .uhf-dropdown-trigger .uhf-icon {
+  margin-inline-start: auto;
+}
+
+.chrome-www .uhf-more-list .uhf-dropdown-menu {
+  position: static;
+  width: 100%;
+  border: 0;
+}
+
+.chrome-www .uhf-more-list .uhf-dropdown-menu .uhf-dropdown-link {
+  padding-inline-start: 36px;
+}
+
 .chrome-www .uhf-global-trigger.uhf-mobile-only,
 .chrome-www .uhf-contextual-nav > .uhf-ctx-home,
 .chrome-www .uhf-hamburger-icon,
