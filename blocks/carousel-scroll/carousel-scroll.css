@@ -57,7 +57,9 @@
   inset: 0;
   z-index: 0;
   opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* the source cross-fades the videos over ~0.85s, easing in and out (quad) */
+  transition: opacity 0.85s cubic-bezier(0.455, 0.03, 0.515, 0.955);
 }
 
 .carousel-scroll .carousel-scroll-slide-media picture,
@@ -358,7 +360,7 @@ main > .section.light.carousel-scroll-container {
 }
 
 /*
- * Motion, like the source: slides stay laid out; their video cross-fades (0.7s) while the card
+ * Motion, like the source: slides stay laid out; their video cross-fades (0.85s) while the card
  * keeps its full size and edges; the outgoing text hides quickly; the incoming heading settles
  * from 105% and its copy rises 20px and fades in 0.28s later.
  */
