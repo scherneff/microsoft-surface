@@ -231,11 +231,19 @@ export function decorateMain(main) {
   decorateButtons(main);
 }
 
+/** Surface blocks: their library pages (docs/library/blocks/<block>) show the Surface design */
+const SURFACE_LIBRARY_BLOCKS = [
+  'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
+  'carousel-scroll', 'hero-product', 'quote-spotlight', 'scroll-video', 'table-compare', 'tabs-media',
+];
+
 /**
- * Folders whose pages always get the Surface design, with no metadata needed. The optional
- * /content prefix is the local preview's path for the same pages.
+ * Pages that always get the Surface design, with no metadata needed: everything in the
+ * /en-us/surface/devices/ and /en-us/hol/ folders, and the Surface blocks' library pages. The
+ * optional /content prefix is the local preview's path for the same pages.
  */
-const SURFACE_PRODUCT_FOLDERS = /^(?:\/content)?\/en-us\/(?:surface\/devices|hol)\//;
+const SURFACE_PRODUCT_FOLDERS = new RegExp('^(?:/content)?(?:/en-us/(?:surface/devices|hol)/'
+  + `|/docs/library/blocks/(?:${SURFACE_LIBRARY_BLOCKS.join('|')})$)`);
 
 /**
  * Surface product pages keep the Surface design they were migrated with: flags
