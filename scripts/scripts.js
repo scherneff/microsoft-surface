@@ -232,14 +232,22 @@ export function decorateMain(main) {
 }
 
 /**
+ * Folders whose pages always get the Surface design, with no metadata needed. The optional
+ * /content prefix is the local preview's path for the same pages.
+ */
+const SURFACE_PRODUCT_FOLDERS = /^(?:\/content)?\/en-us\/(?:surface\/devices|hol)\//;
+
+/**
  * Surface product pages keep the Surface design they were migrated with: flags
- * body.surface-product and loads its page-scoped stylesheet. A page opts in with a
- * hero-product block, or with "template: surface-product" in its metadata (pages without a hero).
+ * body.surface-product and loads its page-scoped stylesheet. A page gets it when it lives in
+ * one of the SURFACE_PRODUCT_FOLDERS, has a hero-product block, or has
+ * "template: surface-product" in its metadata.
  * @param {Element} main The main element
  */
 async function loadSurfaceProductStyles(main) {
   const byTemplate = document.body.classList.contains('surface-product');
-  if (!byTemplate && !main.querySelector(':scope > div > .hero-product')) return;
+  const byFolder = SURFACE_PRODUCT_FOLDERS.test(window.location.pathname);
+  if (!byTemplate && !byFolder && !main.querySelector(':scope > div > .hero-product')) return;
   document.body.classList.add('surface-product');
   await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
 }
