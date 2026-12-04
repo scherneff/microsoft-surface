@@ -233,7 +233,7 @@ export function decorateMain(main) {
 
 /** Surface blocks: their library pages (docs/library/blocks/<block>) show the Surface design */
 const SURFACE_LIBRARY_BLOCKS = [
-  'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
+  'accordion-faq', 'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
   'carousel-scroll', 'hero-product', 'quote-spotlight', 'scroll-video', 'table-compare', 'tabs-media',
 ];
 
