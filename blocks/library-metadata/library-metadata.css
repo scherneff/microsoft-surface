@@ -1,0 +1,5 @@
+/* name and description of a block library sample: read by the Document Authoring Library
+   panel, never shown on the page */
+.library-metadata {
+  display: none;
+}

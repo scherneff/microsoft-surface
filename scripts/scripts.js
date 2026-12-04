@@ -244,6 +244,36 @@ async function loadSurfaceProductStyles(main) {
   await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
 }
 
+const SURFACE_LIGHT_STYLES = ['light', 'dune', 'light-grey'];
+
+/** The first "light" or "dark" in a theme value ("dark, light" is dark), else ''. */
+function readSurfaceTheme(value) {
+  return String(value || '').toLowerCase().split(',').map((t) => t.trim())
+    .find((t) => t === 'light' || t === 'dark') || '';
+}
+
+/**
+ * Themes for Surface product pages. A page theme ("theme: light" or "theme: dark" in the page
+ * metadata) applies to every section, whatever the section's own metadata says. Without one,
+ * each section follows its Section Metadata: a "theme" row (light / dark), else its "style".
+ * Light-tinted sections (dune, light-grey) keep their tint under a light theme. Runs before
+ * the blocks are decorated, since some blocks lay out differently in light sections.
+ * @param {Element} main The main element (after section metadata is applied)
+ */
+function applySurfaceTheme(main) {
+  const pageTheme = readSurfaceTheme(getMetadata('theme'));
+  main.querySelectorAll(':scope > .section').forEach((section) => {
+    const theme = pageTheme || readSurfaceTheme(section.dataset.theme);
+    if (theme === 'light') {
+      section.classList.remove('dark');
+      section.classList.add('light');
+    } else if (theme === 'dark') {
+      section.classList.remove(...SURFACE_LIGHT_STYLES);
+      section.classList.add('dark');
+    }
+  });
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -259,9 +289,12 @@ async function loadEager(doc) {
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
     decorateMain(main);
-    // section headings and copy animate in as they scroll into view (set up before the first
-    // paint, so nothing shows and then hides)
-    if (document.body.classList.contains('surface-product')) decorateInview(main);
+    if (document.body.classList.contains('surface-product')) {
+      applySurfaceTheme(main);
+      // section headings and copy animate in as they scroll into view (set up before the
+      // first paint, so nothing shows and then hides)
+      decorateInview(main);
+    }
     const firstSection = loadSection(main.querySelector('.section'), waitForFirstImage);
     await surfaceProductStyles;
     document.body.classList.add('appear');
