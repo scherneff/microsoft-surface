@@ -268,17 +268,39 @@ function readSurfaceTheme(value) {
     .find((t) => t === 'light' || t === 'dark') || '';
 }
 
+/** The section style a Surface section gets when its Section Metadata sets no style or theme */
+const SURFACE_DEFAULT_STYLES = ['light', 'dune', 'centered'];
+
+/**
+ * The sections whose Section Metadata sets a style or a theme, read before decoration: Edge
+ * Delivery serves those as classes / a data-theme attribute on the section, while the local
+ * preview still has the section-metadata table.
+ * @param {Element} main The main element (undecorated)
+ * @returns {Set<Element>} the styled sections
+ */
+function findStyledSections(main) {
+  return new Set([...main.querySelectorAll(':scope > div')].filter((section) => section.classList.length
+    || section.dataset.theme
+    || [...section.querySelectorAll(':scope > div.section-metadata')].some((table) => {
+      const meta = readBlockConfig(table);
+      return meta.style || meta.theme;
+    })));
+}
+
 /**
  * Themes for Surface product pages. A page theme ("theme: light" or "theme: dark" in the page
  * metadata) applies to every section, whatever the section's own metadata says. Without one,
- * each section follows its Section Metadata: a "theme" row (light / dark), else its "style".
+ * each section follows its Section Metadata: a "theme" row (light / dark), else its "style",
+ * and a section that sets neither gets SURFACE_DEFAULT_STYLES (light, dune, centered).
  * Light-tinted sections (dune, light-grey) keep their tint under a light theme. Runs before
  * the blocks are decorated, since some blocks lay out differently in light sections.
  * @param {Element} main The main element (after section metadata is applied)
+ * @param {Set<Element>} styled The sections whose metadata sets a style or theme
  */
-function applySurfaceTheme(main) {
+function applySurfaceTheme(main, styled) {
   const pageTheme = readSurfaceTheme(getMetadata('theme'));
   main.querySelectorAll(':scope > .section').forEach((section) => {
+    if (!styled.has(section)) section.classList.add(...SURFACE_DEFAULT_STYLES);
     const theme = pageTheme || readSurfaceTheme(section.dataset.theme);
     if (theme === 'light') {
       section.classList.remove('dark');
@@ -304,9 +326,10 @@ async function loadEager(doc) {
     // fetch the Surface product sheet alongside the first section's blocks, and only
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
+    const styledSections = findStyledSections(main);
     decorateMain(main);
     if (document.body.classList.contains('surface-product')) {
-      applySurfaceTheme(main);
+      applySurfaceTheme(main, styledSections);
       // section headings and copy animate in as they scroll into view (set up before the
       // first paint, so nothing shows and then hides)
       decorateInview(main);
