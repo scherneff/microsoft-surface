@@ -216,50 +216,6 @@ function decorateFootnotes(main) {
   });
 }
 
-/**
- * Decorates the main element.
- * @param {Element} main The main element
- */
-// eslint-disable-next-line import/prefer-default-export
-export function decorateMain(main) {
-  decorateIcons(main);
-  buildAutoBlocks(main);
-  decorateSections(main);
-  decorateSectionMetadata(main);
-  decorateFootnotes(main);
-  decorateBlocks(main);
-  decorateButtons(main);
-}
-
-/** Surface blocks: their library pages (docs/library/blocks/<block>) show the Surface design */
-const SURFACE_LIBRARY_BLOCKS = [
-  'accordion-faq', 'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
-  'carousel-scroll', 'hero-product', 'quote-spotlight', 'scroll-video', 'table-compare', 'tabs-media',
-];
-
-/**
- * Pages that always get the Surface design, with no metadata needed: everything in the
- * /en-us/surface/devices/ and /en-us/hol/ folders, and the Surface blocks' library pages. The
- * optional /content prefix is the local preview's path for the same pages.
- */
-const SURFACE_PRODUCT_FOLDERS = new RegExp('^(?:/content)?(?:/en-us/(?:surface/devices|hol)/'
-  + `|/docs/library/blocks/(?:${SURFACE_LIBRARY_BLOCKS.join('|')})$)`);
-
-/**
- * Surface product pages keep the Surface design they were migrated with: flags
- * body.surface-product and loads its page-scoped stylesheet. A page gets it when it lives in
- * one of the SURFACE_PRODUCT_FOLDERS, has a hero-product block, or has
- * "template: surface-product" in its metadata.
- * @param {Element} main The main element
- */
-async function loadSurfaceProductStyles(main) {
-  const byTemplate = document.body.classList.contains('surface-product');
-  const byFolder = SURFACE_PRODUCT_FOLDERS.test(window.location.pathname);
-  if (!byTemplate && !byFolder && !main.querySelector(':scope > div > .hero-product')) return;
-  document.body.classList.add('surface-product');
-  await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
-}
-
 const SURFACE_LIGHT_STYLES = ['light', 'dune', 'light-grey'];
 
 /** The first "light" or "dark" in a theme value ("dark, light" is dark), else ''. */
@@ -274,7 +230,7 @@ const SURFACE_DEFAULT_STYLES = ['light', 'dune', 'centered'];
 /**
  * The sections whose Section Metadata sets a style or a theme, read before decoration: Edge
  * Delivery serves those as classes / a data-theme attribute on the section, while the local
- * preview still has the section-metadata table.
+ * preview and the editor still have the section-metadata table.
  * @param {Element} main The main element (undecorated)
  * @returns {Set<Element>} the styled sections
  */
@@ -313,6 +269,55 @@ function applySurfaceTheme(main, styled) {
 }
 
 /**
+ * Decorates the main element. On a Surface product page, the page's own main (not a fragment,
+ * which is decorated off-page) also gets the Surface section default and themes here, so they
+ * apply again whenever the editor re-renders and re-decorates the page.
+ * @param {Element} main The main element
+ */
+// eslint-disable-next-line import/prefer-default-export
+export function decorateMain(main) {
+  const surfacePage = main.isConnected && document.body.classList.contains('surface-product');
+  const styledSections = surfacePage ? findStyledSections(main) : null;
+  decorateIcons(main);
+  buildAutoBlocks(main);
+  decorateSections(main);
+  decorateSectionMetadata(main);
+  if (surfacePage) applySurfaceTheme(main, styledSections);
+  decorateFootnotes(main);
+  decorateBlocks(main);
+  decorateButtons(main);
+}
+
+/** Surface blocks: their library pages (docs/library/blocks/<block>) show the Surface design */
+const SURFACE_LIBRARY_BLOCKS = [
+  'accordion-faq', 'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
+  'carousel-scroll', 'hero-product', 'quote-spotlight', 'scroll-video', 'table-compare', 'tabs-media',
+];
+
+/**
+ * Pages that always get the Surface design, with no metadata needed: everything in the
+ * /en-us/surface/devices/ and /en-us/hol/ folders, and the Surface blocks' library pages. The
+ * optional /content prefix is the local preview's path for the same pages.
+ */
+const SURFACE_PRODUCT_FOLDERS = new RegExp('^(?:/content)?(?:/en-us/(?:surface/devices|hol)/'
+  + `|/docs/library/blocks/(?:${SURFACE_LIBRARY_BLOCKS.join('|')})$)`);
+
+/**
+ * Surface product pages keep the Surface design they were migrated with: flags
+ * body.surface-product and loads its page-scoped stylesheet. A page gets it when it lives in
+ * one of the SURFACE_PRODUCT_FOLDERS, has a hero-product block, or has
+ * "template: surface-product" in its metadata.
+ * @param {Element} main The main element
+ */
+async function loadSurfaceProductStyles(main) {
+  const byTemplate = document.body.classList.contains('surface-product');
+  const byFolder = SURFACE_PRODUCT_FOLDERS.test(window.location.pathname);
+  if (!byTemplate && !byFolder && !main.querySelector(':scope > div > .hero-product')) return;
+  document.body.classList.add('surface-product');
+  await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
@@ -326,10 +331,8 @@ async function loadEager(doc) {
     // fetch the Surface product sheet alongside the first section's blocks, and only
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
-    const styledSections = findStyledSections(main);
     decorateMain(main);
     if (document.body.classList.contains('surface-product')) {
-      applySurfaceTheme(main, styledSections);
       // section headings and copy animate in as they scroll into view (set up before the
       // first paint, so nothing shows and then hides)
       decorateInview(main);
