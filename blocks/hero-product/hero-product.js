@@ -194,18 +194,31 @@ function buildContent(block) {
 }
 
 /**
- * Promo row: a row holding nothing but one link (a single-line cell may come with or without
- * its <p>). The row and its cell are kept as they are (not rebuilt) so an in-context editor
- * edits them in place without a layout shift.
+ * Promo row: a single-cell row holding nothing but one link (a single-line cell may come with
+ * or without its <p>), or, above the headings row, a single-cell row of text with inline
+ * links (e.g. a bold offer line, its terms and a "See terms" link). The row and its cell are
+ * kept as they are (not rebuilt) so an in-context editor edits them in place without a layout
+ * shift.
+ * @returns {{ row: Element, rich: boolean }|null} the promo row; rich when it's more than a link
  */
 function findPromoRow(block) {
-  return [...block.children].find((row) => {
-    if (row.querySelector('picture, h1, h2, h3, h4, h5, h6')) return false;
+  const rows = [...block.children];
+  const headingRow = rows.findIndex((row) => row.querySelector('h1, h2, h3, h4, h5, h6'));
+  const promoCell = (row) => {
+    if (row.querySelector('picture, img, video, h1, h2, h3, h4, h5, h6')) return null;
+    const links = [...row.querySelectorAll('a')];
+    if (links.some(isVideoLink)) return null;
     const cells = [...row.children].filter((cell) => cell.textContent.trim());
-    const links = row.querySelectorAll('a');
-    return cells.length === 1 && links.length === 1 && !isVideoLink(links[0])
-      && cells[0].textContent.trim() === links[0].textContent.trim();
+    return cells.length === 1 ? { cells, links } : null;
+  };
+  const linkOnly = rows.find((row) => {
+    const found = promoCell(row);
+    return found && found.links.length === 1
+      && found.cells[0].textContent.trim() === found.links[0].textContent.trim();
   });
+  if (linkOnly) return { row: linkOnly, rich: false };
+  const rich = rows.slice(0, Math.max(headingRow, 0)).find((row) => promoCell(row));
+  return rich ? { row: rich, rich: true } : null;
 }
 
 /**
@@ -228,11 +241,16 @@ function animateText(block, content, promo) {
 }
 
 export default function decorate(block) {
-  const promo = findPromoRow(block);
+  const found = findPromoRow(block);
+  const promo = found?.row;
   promo?.remove();
   const media = buildMedia(block);
   const content = buildContent(block);
-  if (promo) decoratePromo(promo);
+  if (promo) {
+    decoratePromo(promo);
+    // text with inline links: the cell is the pill, its links stay underlined text links
+    if (found.rich) promo.classList.add('hero-product-promo-rich');
+  }
   // the toggle sits above the content layer: inside the media layer (z-index -1) it can't be
   // clicked, as the content covers it
   const toggle = media.querySelector('.hero-product-toggle');

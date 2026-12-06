@@ -149,6 +149,58 @@ main > .section.hero-product-container {
   color: #fff;
 }
 
+/* rich promo (an offer line, its terms and inline links, e.g. Surface Laptop Ultra's
+   "100% Ultra. 0% financing."): the cell is the pill and the copy flows as text, the bold
+   lead-in on its own line and the links underlined */
+.hero-product .hero-product-promo-rich > div {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  max-width: min(440px, 100% - 120px);
+  padding: 6px 16px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 9999px;
+  background-color: rgb(2 7 39 / 10%);
+  color: #fff;
+  backdrop-filter: blur(40px);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.hero-product .hero-product-promo-rich p {
+  display: block;
+  width: auto;
+}
+
+.hero-product .hero-product-promo-rich strong {
+  display: block;
+  font-weight: 700;
+}
+
+/* the lead-in already ends its line */
+.hero-product .hero-product-promo-rich strong + br {
+  display: none;
+}
+
+.hero-product .hero-product-promo-rich a:any-link {
+  display: inline;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: auto;
+}
+
+.hero-product .hero-product-promo-rich a:hover {
+  background: none;
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
 /* headings: sans product name + mono display line */
 .hero-product .hero-product-heading h1 {
   margin: 0 0 8px;
@@ -449,6 +501,25 @@ main .hero-product .hero-product-cta a:hover {
 
 :where(.section.light) .hero-product.sans .hero-product-promo a:hover {
   background-color: var(--brand-color);
+}
+
+/* rich promo in the `sans` look: the same borderless frosted pill around the copy, its links
+   stay underlined text links */
+:where(.section.light) .hero-product.sans .hero-product-promo-rich > div {
+  max-width: 100%;
+  padding: 16px;
+  border: 0;
+  background-color: rgb(56 60 86 / 40%);
+  text-wrap: balance;
+}
+
+:where(.section.light) .hero-product.sans .hero-product-promo-rich a:any-link,
+:where(.section.light) .hero-product.sans .hero-product-promo-rich a:hover {
+  max-width: none;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  text-align: inherit;
 }
 
 /* dark sections: the play / pause toggle of the Surface Laptop Ultra hero — a solid dark circle
