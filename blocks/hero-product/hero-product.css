@@ -409,14 +409,18 @@ main .hero-product .hero-product-cta a:hover {
   }
 }
 
+/* The `sans` look below applies in light sections only. In a dark section (style dark or
+   dark-grey, or a dark theme) a `sans` hero keeps the default look, as on Surface Laptop Ultra:
+   50% scrim, mono display line, outlined promo pill. */
+
 /* `sans` hero (e.g. Surface Laptop): a lighter scrim over the video, 20% black like the source
    (Surface Laptop Ultra's hero keeps the default 50%) */
-.hero-product.sans .hero-product-media::after {
+:where(.section.light) .hero-product.sans .hero-product-media::after {
   background-color: rgb(0 0 0 / 20%);
 }
 
 /* `sans` option (e.g. Surface Laptop): the display line is set in Segoe Sans, not the mono face */
-.hero-product.sans .hero-product-heading h2 {
+:where(.section.light) .hero-product.sans .hero-product-heading h2 {
   font-family: var(--body-font-family);
   font-size: 48px;
   letter-spacing: 0.01em;
@@ -424,7 +428,7 @@ main .hero-product .hero-product-cta a:hover {
 }
 
 @media (width >= 1024px) {
-  .hero-product.sans .hero-product-heading h2 {
+  :where(.section.light) .hero-product.sans .hero-product-heading h2 {
     font-size: 96px;
     letter-spacing: -0.01em;
   }
@@ -433,7 +437,7 @@ main .hero-product .hero-product-cta a:hover {
 /* `sans` hero (e.g. Surface Laptop): source message bar — a borderless frosted pill that sizes
    to its text and uses the full width before it wraps (as on the source, the video toggle sits
    over its end on narrow screens) */
-.hero-product.sans .hero-product-promo a:any-link {
+:where(.section.light) .hero-product.sans .hero-product-promo a:any-link {
   max-width: 100%;
   padding: 16px;
   border: 0;
@@ -443,11 +447,40 @@ main .hero-product .hero-product-cta a:hover {
   text-wrap: balance;
 }
 
-.hero-product.sans .hero-product-promo a:hover {
+:where(.section.light) .hero-product.sans .hero-product-promo a:hover {
   background-color: var(--brand-color);
 }
 
-.hero-product.sans .hero-product-promo sup {
+/* dark sections: the play / pause toggle of the Surface Laptop Ultra hero — a solid dark circle
+   with thin rounded pause bars and a rounded play triangle (overrides the frosted default above) */
+/* stylelint-disable-next-line no-descending-specificity */
+:where(.section:not(.light)) .hero-product .hero-product-toggle {
+  background-color: rgb(34 34 34);
+  backdrop-filter: none;
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:where(.section:not(.light)) .hero-product .hero-product-toggle:hover {
+  background-color: rgb(34 34 34 / 90%);
+}
+
+:where(.section:not(.light)) .hero-product .hero-product-toggle::before {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"%3E%3Cpath d="M9.14 4.54c.17.1.17.34 0 .44L2.75 8.66a.25.25 0 0 1-.37-.21V1.07c0-.2.2-.31.37-.22l6.4 3.7Z"/%3E%3C/svg%3E') center / contain no-repeat;
+}
+
+:where(.section:not(.light)) .hero-product .hero-product-toggle[data-state='playing']::before {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 12"%3E%3Cpath d="M.5 0c.28 0 .5.22.5.5v11a.5.5 0 0 1-1 0V.5C0 .22.22 0 .5 0m6 0c.28 0 .5.22.5.5v11a.5.5 0 0 1-1 0V.5c0-.28.22-.5.5-.5"/%3E%3C/svg%3E');
+}
+
+:where(.section.light) .hero-product.sans .hero-product-promo sup {
   position: relative;
   top: -6px;
   font-size: 12px;
