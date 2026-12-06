@@ -1,5 +1,7 @@
-/* full-bleed: drop the section content width and gutters */
-main > .section.hero-product-container {
+/* full-bleed: drop the section content width and gutters. A hero section never takes section
+   padding, whatever its style (e.g. the light, dune, centered default or a centered / cta
+   style), so the media always sits flush; the :is() lifts this above those section styles. */
+main > .section.hero-product-container:is(.section.hero-product-container) {
   padding: 0;
 }
 
