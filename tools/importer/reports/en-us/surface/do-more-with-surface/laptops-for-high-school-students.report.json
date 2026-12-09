@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-high-school-students",
+  "path": "en-us/surface/do-more-with-surface/laptops-for-high-school-students",
+  "timestamp": "2026-11-27T19:37:21.276Z",
+  "title": "Best 2-in-1 Laptops for Students | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

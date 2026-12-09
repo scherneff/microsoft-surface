@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/get-the-most-out-of-ai-tablets",
+  "path": "en-us/surface/do-more-with-surface/get-the-most-out-of-ai-tablets",
+  "timestamp": "2026-11-27T19:49:23.410Z",
+  "title": "How AI Tablets Make Daily Tasks Easier | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

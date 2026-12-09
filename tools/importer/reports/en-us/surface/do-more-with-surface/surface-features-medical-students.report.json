@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-features-medical-students",
+  "path": "en-us/surface/do-more-with-surface/surface-features-medical-students",
+  "timestamp": "2026-11-27T19:38:39.916Z",
+  "title": "The Best Surface Pro 2-in-1 Features for Medical Students | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

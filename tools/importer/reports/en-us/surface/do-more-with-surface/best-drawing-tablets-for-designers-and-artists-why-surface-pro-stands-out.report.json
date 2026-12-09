@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-drawing-tablets-for-designers-and-artists-why-surface-pro-stands-out",
+  "path": "en-us/surface/do-more-with-surface/best-drawing-tablets-for-designers-and-artists-why-surface-pro-stands-out",
+  "timestamp": "2026-11-27T19:49:42.052Z",
+  "title": "Surface Pro: The Best Drawing Tablet | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

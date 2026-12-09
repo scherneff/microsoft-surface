@@ -1,0 +1,231 @@
+/*
+ * newsletter-banner: MSFT:FWD newsletter promo (MWF interactivehero, "material-color-dark" card).
+ * Values measured on www.microsoft.com/en-us/surface/do-more-with-surface/* :
+ *   <1084px  stacked: artwork (natural 3840x672) on top, dark card below, centred copy
+ *   >=1084px overlay: dark 3840:1056 artwork band vertically centred behind the copy,
+ *            copy card 60% wide on the left, MSFT:FWD logo on the right
+ */
+.newsletter-banner {
+  display: flex;
+  flex-direction: column;
+  margin: 24px 0 19px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: rgb(30 28 29);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.newsletter-banner .newsletter-banner-media {
+  order: -1;
+  line-height: 0;
+}
+
+.newsletter-banner .newsletter-banner-media picture {
+  display: block;
+}
+
+.newsletter-banner .newsletter-banner-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.newsletter-banner .newsletter-banner-content {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px 12px 16px;
+}
+
+.newsletter-banner .newsletter-banner-title {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.newsletter-banner .newsletter-banner-content p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.newsletter-banner .newsletter-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.newsletter-banner .newsletter-banner-content .newsletter-banner-actions p {
+  display: flex;
+  margin: 0;
+}
+
+/* MWF .btn.btn-primary (its 24px right margin is kept, as on the source) */
+main .newsletter-banner a.newsletter-banner-cta:any-link {
+  display: block;
+  margin: 0 24px 0 0;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: var(--link-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+main .newsletter-banner a.newsletter-banner-cta:hover {
+  box-shadow: 0 2px 4px 0 rgb(0 0 0 / 13%), 0 0 1px 0 rgb(0 0 0 / 11%);
+  color: #fff;
+  text-decoration: none;
+}
+
+main .newsletter-banner a.newsletter-banner-cta:focus-visible {
+  outline: 3px dotted #fff;
+  outline-offset: -6px;
+}
+
+@media (width >= 768px) {
+  .newsletter-banner .newsletter-banner-content {
+    padding: 48px;
+  }
+}
+
+@media (width >= 1084px) {
+  .newsletter-banner {
+    position: relative;
+    display: block;
+    margin-bottom: 24px;
+    overflow: visible;
+    border-radius: 0;
+    background-color: transparent;
+    text-align: start;
+  }
+
+  /* the dark artwork band: 3840x1056 on the source, centred on the copy card */
+  .newsletter-banner .newsletter-banner-media {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 3840 / 1056;
+    overflow: hidden;
+    transform: translateY(-50%);
+    border-radius: 12px;
+    background-color: rgb(30 28 29);
+  }
+
+  /* place the authored (centred) logo artwork where the desktop artwork shows its logo:
+     logo 57.24%-97.81% across and 51.3% down the band */
+  .newsletter-banner .newsletter-banner-media img {
+    position: absolute;
+    top: 51.3%;
+    left: 35.11%;
+    width: 84.63%;
+    transform: translateY(-50%);
+  }
+
+  .newsletter-banner .newsletter-banner-content {
+    position: relative;
+    z-index: 1;
+    width: 60%;
+    margin-left: 13px;
+  }
+
+  .newsletter-banner .newsletter-banner-title {
+    font-size: 21px;
+  }
+
+  .newsletter-banner .newsletter-banner-actions {
+    justify-content: flex-start;
+  }
+
+  .newsletter-banner.no-media {
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: rgb(30 28 29);
+  }
+}
+
+@media (width >= 1400px) {
+  .newsletter-banner .newsletter-banner-title {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+}
+
+/* sign-up modal (MWF .modal-content-black); lives in the top layer once open */
+:root.newsletter-banner-modal-open {
+  overflow: hidden;
+}
+
+.newsletter-banner .newsletter-banner-dialog {
+  box-sizing: border-box;
+  width: min(100% - 24px, 640px);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden auto;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: rgb(34 34 34);
+  color: #fff;
+  text-align: start;
+}
+
+.newsletter-banner .newsletter-banner-dialog::backdrop {
+  background-color: rgb(0 0 0 / 80%);
+}
+
+.newsletter-banner .newsletter-banner-close {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 16px 16px 16px auto;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.newsletter-banner .newsletter-banner-close:focus-visible {
+  outline: 2px dotted #fff;
+  outline-offset: 0;
+}
+
+.newsletter-banner .newsletter-banner-dialog-body {
+  padding: 3px 16px 64px;
+}
+
+/* the source iframe is inline in a 706px-tall wrapper (6px descender space) */
+.newsletter-banner .newsletter-banner-frame {
+  display: block;
+  width: 100%;
+  height: 700px;
+  margin-bottom: 6px;
+  border: 0;
+  background-color: transparent;
+}
+
+@media (width >= 1084px) {
+  .newsletter-banner .newsletter-banner-dialog {
+    width: 800px;
+  }
+
+  .newsletter-banner .newsletter-banner-dialog-body {
+    padding: 3px 64px 64px;
+  }
+}

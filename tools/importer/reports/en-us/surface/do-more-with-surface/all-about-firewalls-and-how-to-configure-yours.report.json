@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/all-about-firewalls-and-how-to-configure-yours",
+  "path": "en-us/surface/do-more-with-surface/all-about-firewalls-and-how-to-configure-yours",
+  "timestamp": "2026-11-27T19:56:17.232Z",
+  "title": "Firewalls: How to Configure Yours | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

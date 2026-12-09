@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-laptops-for-hybrid-work",
+  "path": "en-us/surface/do-more-with-surface/best-surface-laptops-for-hybrid-work",
+  "timestamp": "2026-11-27T19:50:21.388Z",
+  "title": "Best Surface Laptops for Hybrid Work | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

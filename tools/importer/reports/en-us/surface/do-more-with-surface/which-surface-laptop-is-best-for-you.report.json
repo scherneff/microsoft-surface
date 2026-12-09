@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+  "path": "en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+  "timestamp": "2026-11-27T19:42:04.661Z",
+  "title": "Which Surface Laptop Is Best for You? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "video-poster",
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "bing-footnotes",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

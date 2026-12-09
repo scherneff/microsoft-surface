@@ -1,0 +1,155 @@
+/*
+ * Windows site design (www.microsoft.com/en-us/windows/*). Loaded by scripts.js only on
+ * pages with page metadata Theme: windows, and scoped to body.windows, so the www, Surface,
+ * Bing and support pages are untouched. Values measured on
+ * /en-us/windows/shop-pcs/gaming-pcs (migration-work/windows-brand.json):
+ *   - Segoe Sans (styles/fonts-windows.css), body 16/24, letter-spacing -0.02em
+ *   - page #020202, text #fff, brand blue #0078d4 (hover #0585e7)
+ *   - display headings: weight 900, uppercase, tight tracking (-0.03em)
+ *   - Tailwind breakpoints md 768px, lg 1024px
+ */
+
+body.windows {
+  --win-font: 'Segoe Sans', 'Segoe UI', segoeui, 'Helvetica Neue', helvetica, arial, sans-serif;
+  --win-bg: #020202;
+  --win-text: #fff;
+  --win-text-muted: rgb(255 255 255 / 70%);
+  --win-brand: #0078d4;
+  --win-brand-hover: #0585e7;
+  --win-brand-active: #006cbe;
+  --win-ease: cubic-bezier(0.6, 0, 0, 1);
+  --win-h2: 32px;
+
+  /* tokens read by reused blocks (accordion-faq, bing-footnotes) */
+  --body-font-family: var(--win-font);
+  --heading-font-family: var(--win-font);
+  --text-color: var(--win-text);
+  --background-color: var(--win-bg);
+  --link-color: var(--win-text);
+  --link-hover-color: var(--win-text);
+  --ms-link: var(--win-text);
+
+  background-color: var(--win-bg);
+  color: var(--win-text);
+  font-family: var(--win-font);
+  letter-spacing: -0.02em;
+}
+
+@media (width >= 1024px) {
+  body.windows {
+    --win-h2: 48px;
+  }
+}
+
+body.windows main {
+  background-color: var(--win-bg);
+  color: var(--win-text);
+  font-family: var(--win-font);
+}
+
+/* ---------- sections ---------- */
+body.windows main > .section.dark {
+  background-color: var(--win-bg);
+  color: var(--win-text);
+}
+
+body.windows main > .section.centered {
+  text-align: center;
+}
+
+/* ---------- default content ---------- */
+body.windows main > .section > .default-content-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 24px;
+  padding-left: 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.windows main .default-content-wrapper h2 {
+  margin: 0;
+  font-family: var(--win-font);
+  font-size: var(--win-h2);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+body.windows main .default-content-wrapper p {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+body.windows main .default-content-wrapper a:any-link:not(.button) {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* text block ("The Windows difference"): 128px above, 32px between heading, copy and button */
+body.windows main > .section.centered > .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-top: 128px;
+}
+
+@media (width >= 768px) {
+  body.windows main > .section.centered > .default-content-wrapper {
+    width: min(681px, 64.2%);
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/* on the source the heading's single line may run wider than the 681px text column */
+@media (width >= 1024px) {
+  body.windows main > .section.centered > .default-content-wrapper > h2 {
+    width: max-content;
+    max-width: calc(100vw - 48px);
+  }
+}
+
+/* ---------- buttons (authored <strong><a>) ---------- */
+body.windows main .button-wrapper {
+  margin: 0;
+}
+
+body.windows main a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--win-brand);
+  color: #fff;
+  font-family: var(--win-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s var(--win-ease), background-color 0.3s var(--win-ease);
+}
+
+body.windows main a.button:any-link:hover {
+  background-color: var(--win-brand-hover);
+}
+
+body.windows main a.button:any-link:active {
+  background-color: var(--win-brand-active);
+}
+
+body.windows main a.button:any-link:focus-visible {
+  outline: 1px dashed #fff;
+  outline-offset: 2px;
+}

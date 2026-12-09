@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-fix-a-slow-laptop",
+  "path": "en-us/surface/do-more-with-surface/how-to-fix-a-slow-laptop",
+  "timestamp": "2026-11-27T19:52:55.756Z",
+  "title": "How to Fix a Slow Laptop | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,158 @@
+/*
+ * cards-profile — story contributors (MWF adaptable grid of media-top custom cards).
+ * Values measured on www.microsoft.com/en-us/surface/do-more-with-surface/* :
+ *   - grid items py-2 (8px), stacked with 16px between cards below 860px
+ *   - >= 1084: four 1/4 columns, 24px apart, centered (fewer cards stay the same width)
+ *   - card: 1px #d2d2d2 outline, 4px radius, p-2 (8px); content pt-4 px-4 (24px)
+ *   - name: MWF h6 in the eyebrow colour #0736c3, 17 / 18 (>= 1084) / 19px (>= 1400)
+ */
+.cards-profile {
+  padding: 8px 0;
+}
+
+.cards-profile > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-profile .cards-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 4px;
+  outline: 1px solid var(--ms-border, #d2d2d2);
+  text-align: center;
+}
+
+.cards-profile .cards-profile-image {
+  flex: 0 0 auto;
+  width: 100px;
+  height: 100px;
+  line-height: 0;
+}
+
+.cards-profile .cards-profile-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-profile .cards-profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cards-profile .cards-profile-body {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 24px 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ms-text, #000);
+}
+
+.cards-profile .cards-profile-card.no-media .cards-profile-body {
+  padding-top: 16px;
+}
+
+.cards-profile .cards-profile-name {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0736c3;
+}
+
+.cards-profile .cards-profile-body p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* MWF link group (my-n2, at least 40px tall around the 24px CTA lines) */
+.cards-profile .cards-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: flex-start center;
+  column-gap: 4px;
+  min-height: 40px;
+  margin: -8px 0;
+}
+
+.cards-profile .cards-profile-links p {
+  display: contents;
+}
+
+/* MWF .cta: 27px right padding holding the chevron glyph */
+.cards-profile a.cards-profile-link:any-link {
+  position: relative;
+  display: inline-block;
+  padding-right: 27px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--ms-link, #0067b8);
+  text-decoration: none;
+}
+
+/* MWF-FLUENT-ICONS chevron-right (16px box, 4px after the label), slides 4px on hover */
+.cards-profile a.cards-profile-link:any-link::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(100% - 23px);
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.75 3.25 10.25 8.25l-5.5 5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cards-profile a.cards-profile-link:any-link:hover,
+.cards-profile a.cards-profile-link:any-link:focus-visible {
+  text-decoration: underline;
+}
+
+.cards-profile a.cards-profile-link:any-link:hover::after,
+.cards-profile a.cards-profile-link:any-link:focus-visible::after {
+  transform: translateX(4px);
+}
+
+/* the source overflows the viewport between 860 and 1083px; two cards per row here */
+@media (width >= 860px) {
+  .cards-profile > ul {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .cards-profile .cards-profile-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+
+@media (width >= 1084px) {
+  .cards-profile .cards-profile-card {
+    flex-basis: calc((100% - 72px) / 4);
+  }
+
+  .cards-profile .cards-profile-name {
+    font-size: 18px;
+  }
+}
+
+@media (width >= 1400px) {
+  .cards-profile .cards-profile-name {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-7th-edition-vs-surface-laptop-5",
+  "path": "en-us/surface/do-more-with-surface/surface-laptop-7th-edition-vs-surface-laptop-5",
+  "timestamp": "2026-11-27T19:38:54.786Z",
+  "title": "Surface Laptop 7ᵗʰ Edition vs. Surface Laptop 5 | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

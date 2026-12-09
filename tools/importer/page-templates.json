@@ -247,6 +247,526 @@
           ]
         }
       ]
+    },
+    {
+      "name": "article",
+      "description": "Do more with Surface article: hero image or video, breadcrumb, date, H1, share rail, optional In-this-article box, rich-text body, optional FAQ accordion, footnotes, Mentioned-in-this-article product cards, Related topics / You may also like cards, back to top; long-form stories add an MSFT:FWD newsletter banner and contributor profile cards",
+      "representativeUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+      "urlPattern": "https://www.microsoft.com/en-us/surface/do-more-with-surface/*",
+      "urls": [
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/12-inch-vs-13-inch-tablet-which-is-best",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-reasons-to-upgrade-to-copilot-plus-pc",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/8-best-surface-features-for-teachers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/a-laptop-for-everyone-on-your-list",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-refurbished-surface-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-touchscreen-computers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-using-surface-pro-flex-keyboard-with-2-in-1-pc",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-2-in-1-laptops-for-2026",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-accessories-for-cozy-desk-setup",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-features-of-a-2-in-1-device",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptops-a-buying-guide",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptops-for-high-school-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptops-for-home-chefs",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-pc-features-for-vr-gaming",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-copilot-plus-pc-features-for-fashion",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-artists-designers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-for-podcasting",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-for-programmers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-laptop-features-writers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-pro-features-for-gardeners",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-tech-gift-ideas-for-dad",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/buying-a-new-laptop-try-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/choose-surface-for-filmmaking",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/choosing-the-best-mouse-for-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/copilot-plus-pcs-accessibility-features",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/copilot-plus-pcs-unleash-the-power-of-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/difference-between-surface-laptop-vs-surface-pro",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/differences-between-laptops-vs-notebooks",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/digital-nomads-choose-surface-pro",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/eight-signs-its-time-to-upgrade-your-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/environmentally-friendly-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/flickering-laptop-screen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/gift-the-best-surface-accessories",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-2-in-1-helps-your-dollar-go-further",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-surface-slim-pen-was-designed",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-an-eco-friendly-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-the-best-laptop-screen-size",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-the-right-processor",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-pick-the-perfect-microsoft-surface-to-gift",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptop-sound-not-working",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-architecture-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-computer-science-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-engineering-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-high-school-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-nursing-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/new-year-new-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/pc-tablets-vs-laptops-pros-and-cons",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/power-of-color-surface-laptop-5",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/score-best-deals-with-refurbished-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/seven-things-to-look-for-in-a-versatile-PC",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/six-must-have-laptop-features-for-self-care",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-features-college-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-features-gaming-school",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-features-medical-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-for-your-major",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-7th-edition-vs-surface-laptop-5",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-for-cybersecurity-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-for-your-budget",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-studio-for-creatives",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-11th-edition-vs-surface-pro-9",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-8-vs-surface-pro-9",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-a-comprehensive-guide",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-the-best-2-in-1-laptop-for-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-sony-wh1000xm6-le-audio",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-best-pc-features-for-digital-nomads",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-best-surface-features-for-musicians",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-best-time-to-buy-a-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/touchscreen-laptops-top-picks-for-work-and-entertainment",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/usbc-powerful-wired-connections",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-are-all-in-one-computers",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-quantum-computing-and-benefits",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-consider-when-choosing-an-all-in-one-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-do-if-your-laptop-mouse-isnt-working",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-do-if-your-pc-camera-isnt-working",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-to-look-for-in-a-new-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-a-2-in-1-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-in-the-box-surface-laptop-5",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-in-the-box-surface-pro-9",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-are-surface-copilot-plus-pcs-so-lightweight",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-microsoft-surface-is-the-best-windows-device-experience",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-surface-copilot-plus-pcs-fit-busy-lives",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-snapdragon",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/touchscreen-laptop-with-pen-support-a-more-natural-way-to-work",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/a-laptop-buying-guide-compare-key-specs",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/getting-the-most-from-surface-pen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptops-for-video-editing",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/build-a-mobile-office-with-your-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptop-battery-life-explained",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptop-setup-tips-for-new-students",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-keep-your-laptop-cool",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-set-up-child-account-on-your-windows-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-customize-the-windows-experience",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/ways-to-revamp-your-desktop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/tips-for-making-pc-faster",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-keep-your-laptop-and-phone-synced",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/7-ideas-for-giving-your-computer-a-new-look",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-nearby-sharing",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/ways-to-personalize-your-surface-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-leverage-ai-virtual-meetings",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-wi-fi-7",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-move-files-from-macbook-to-windows-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-are-npus",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-the-average-lifespan-of-a-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-maintain-your-devices-battery-life",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-clean-computer-screen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-5G-and-why-does-it-matter-for-your-device",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-clean-your-laptop-keyboard",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-maximize-your-pcs-storage",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-get-the-most-out-your-docking-station",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-split-screen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-recycle-a-windows-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-build-your-ideal-laptop-gaming-setup",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-operating-system",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-accessories-for-a-productive-school-year",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-customize-your-laptop-for-school",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/choosing-between-touch-and-type",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-attach-and-use-your-surface-keyboard",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-a-laptop-processor",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/tips-for-your-surface-pro-signature-keyboard",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/7-things-you-can-connect-to-your-laptop-USB-port",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-your-surface-colors-say-about-you",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/color-accuracy-in-surface-laptop-5",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/personal-budgeting-with-excel",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-reset-your-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-save-up-to-buy-a-laptop-replacement",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-create-financial-plan-for-small-business",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-you-can-do-with-a-4k-monitor",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-desktop-replacement-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-accessories-for-work-from-home-space",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-ways-to-use-a-surface-touchscreen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-ways-to-configure-your-dual-monitor-desk-setup",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-right-processor-surface-device",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/get-the-most-out-of-ai-tablets",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-large-screen-tablets-make-everyday-tasks-easier",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-tablet-computers-in-2026",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-drawing-tablets-for-designers-and-artists-why-surface-pro-stands-out",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-the-best-laptop-for-graphic-design",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-using-laptop-with-a-stylus",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-travel-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-study-hacks-and-organization-tools",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-laptops-for-hybrid-work",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-laptop-for-travel",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/creative-workflows-on-2-in-1-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-artists-use-tablets-and-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-laptop-battery-life-matters",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-a-great-laptop-for-photo-editing",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-a-laptop-can-boost-online-learning",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-connect-a-monitor-to-any-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/top-features-for-remote-learning-success",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/enhance-study-flow-with-dual-monitors",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/boost-productivity-with-surface-and-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/productive-holiday-travel-surface-pro",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/explore-surface-hub-3-collaboration",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/maximize-battery-life-copilot-plus-PC-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-scan-using-your-2-in-1-pc",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-take-better-notes-using-surface-pens",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/hobbies-you-can-do-on-a-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/improve-presentations-using-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-find-quick-data-insights-using-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-laptop-in-a-bright-environment",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-start-learning-code",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-fix-a-slow-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-take-advantage-of-ambient-computing",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/ergonomic-computing-tips",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-type-faster-on-your-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-record-a-podcast",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/add-focus-music-to-windows-11-focus-sessions",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-create-digital-art",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/pen-and-paper-in-a-digital-age",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/features-that-make-a-keyboard-comfortable-to-use",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/digital-calligraphy",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/why-get-a-2-in-1-laptop-with-5g",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/using-accessibility-tools-with-your-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/tips-on-overcoming-video-conference-fatigue",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/tips-for-getting-most-out-of-surface-pro",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/making-the-most-out-of-surface-pen",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-2-in-1-as-convertible-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-create-shared-photo-album-on-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-improve-your-productivity-with-apps",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-features-to-stay-connected-anywhere",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/choose-surface-laptop-video-editing",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/microsoft-pluton-the-heart-of-surface-security",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/working-remote-securely-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/understanding-defender-on-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/Role-of-cybersecurity-Surface-devices",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-phishing-attack",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-an-online-scam",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-spyware",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/5-windows-cybersecurity-features-that-keep-your-data-safer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/all-about-firewalls-and-how-to-configure-yours",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-unofficial-history-of-passwords",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/does-windows-11-need-antivirus-on-laptops",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/what-is-secure-boot",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-change-your-surface-device-password",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-update-drivers-on-your-surface-device",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/top-five-security-features",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/sports-movies-more-pc-viewing-tips",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/graphic-design-tips-for-laptop-users",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/expand-gaming-with-surface-dial",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/mix-music-with-surface-dial",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-screen-cast-to-tv",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/make-video-game-laptop",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/plan-road-trip-windows-maps",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-personalize-invitations-using-surface-pro-11th-edition",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/creative-ways-to-use-your-surface-studio-camera",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-become-a-content-creator",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/enhance-photos-with-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-create-with-ai",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/top-seven-reasons-to-go-paperless",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-tech-accessories-for-mothers-day",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-game-on-the-go",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/show-your-pet-some-love-with-your-windows-11-computer",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-your-laptop-for-music-production",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-slim-pen-2-everything-you-need-to-know",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-laptop-for-fashion-design",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-edit-music",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-of-2-in-1-gaming",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/creative-gift-wrapping-ideas",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/digital-painting-with-surface",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-watch-movies-with-friends-online",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/use-surface-excel-tracking-investments",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/devices-to-entertain-kids",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-2-in-1-pcs-for-reading",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pc-features-for-home-cooks",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-family-sharing-between-laptops-and-pcs",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-for-photography",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-lightweight-surface-for-traveling",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-unlocks-secrets-of-spanish-caves",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-pro-turns-crowds-into-creators-of-public-art",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/bringing-shark-science-and-art-together-with-surface-pro"
+      ],
+      "blocks": [
+        {
+          "name": "video-poster",
+          "instances": [
+            ".cascade-media-player"
+          ]
+        },
+        {
+          "name": "breadcrumb",
+          "instances": [
+            ".breadcrumb.aem-GridColumn",
+            "nav.cmp-breadcrumb"
+          ]
+        },
+        {
+          "name": "follow-share",
+          "instances": [
+            ".stickysocial"
+          ]
+        },
+        {
+          "name": "info-list",
+          "instances": [
+            ".infolist"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            ".accordion-component"
+          ]
+        },
+        {
+          "name": "newsletter-banner",
+          "instances": [
+            ".interactivehero"
+          ]
+        },
+        {
+          "name": "cards-profile",
+          "instances": [
+            ".adaptablegrid"
+          ]
+        },
+        {
+          "name": "bing-footnotes",
+          "instances": [
+            ".footnotes-component"
+          ]
+        },
+        {
+          "name": "cards-mentioned",
+          "instances": [
+            "#primaryArea .responsivegrid.container .content-card"
+          ]
+        },
+        {
+          "name": "material-cards",
+          "instances": [
+            "#primaryArea .responsivegrid.bg-gray-100 .content-card"
+          ]
+        },
+        {
+          "name": "social-follow",
+          "instances": [
+            ".back-to-top-button"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Article",
+          "selector": [
+            "#primaryArea .responsivegrid.container.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "video-poster",
+            "breadcrumb",
+            "follow-share",
+            "info-list",
+            "accordion-faq",
+            "bing-footnotes",
+            "cards-mentioned",
+            "newsletter-banner",
+            "cards-profile"
+          ],
+          "defaultContent": [
+            ".image.aem-GridColumn",
+            ".richtext",
+            ".heading"
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Related articles",
+          "selector": [
+            "#primaryArea .responsivegrid.bg-gray-100"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "material-cards",
+            "social-follow"
+          ],
+          "defaultContent": [
+            ".heading"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "article-listing",
+      "description": "Do more with Surface category listing (sub-nav category pages): category title, category tabs, every article card in the category, All articles button, Follow us / RSS row and back to top",
+      "representativeUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/choose-the-best",
+      "urls": [
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/choose-the-best",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/set-up",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/productive",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/secure",
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/play"
+      ],
+      "blocks": [
+        {
+          "name": "article-listing",
+          "instances": [
+            "section.custom-card-filter"
+          ]
+        },
+        {
+          "name": "social-follow",
+          "instances": [
+            ".socialfollow"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "name": "windows-shop-pcs",
+      "description": "Windows \"Shop PCs\" collection page (dark Windows design): split video hero, filter / sort bar, product card grid (initially visible cards only), text block, why-Windows video carousel (fragment), PC collection tiles, FAQ, disclaimers",
+      "representativeUrl": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+      "urls": [
+        "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs"
+      ],
+      "blocks": [
+        {
+          "name": "hero-split-video",
+          "instances": [
+            "#shop-pc-splitHero"
+          ]
+        },
+        {
+          "name": "filter-bar",
+          "instances": [
+            "#productlisting form[data-excat=\"filter-bar\"]"
+          ]
+        },
+        {
+          "name": "cards-shop-pc",
+          "instances": [
+            "#productlisting [data-excat=\"shop-grid\"]",
+            "#productlisting"
+          ]
+        },
+        {
+          "name": "carousel-video",
+          "instances": [
+            "#whywindowscarousel"
+          ]
+        },
+        {
+          "name": "cards-collection",
+          "instances": [
+            "#collections-bottom"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "#faq"
+          ]
+        },
+        {
+          "name": "bing-footnotes",
+          "instances": [
+            "#disclaimers"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Split hero",
+          "selector": [
+            "#shop-pc-splitHero"
+          ],
+          "style": "dark",
+          "blocks": [
+            "hero-split-video"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s2",
+          "name": "Product listing",
+          "selector": [
+            "#productlisting"
+          ],
+          "style": "dark",
+          "blocks": [
+            "filter-bar",
+            "cards-shop-pc"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s3",
+          "name": "The Windows difference",
+          "selector": [
+            "#text-block-component-group"
+          ],
+          "style": "dark, centered",
+          "blocks": [],
+          "defaultContent": [
+            "#text-block-component-group"
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "Why Windows video carousel (fragment)",
+          "selector": [
+            "#whywindowscarousel"
+          ],
+          "style": "dark",
+          "blocks": [
+            "carousel-video"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s5",
+          "name": "Shop PC collections",
+          "selector": [
+            "#collections-bottom"
+          ],
+          "style": "dark-navy",
+          "blocks": [
+            "cards-collection"
+          ],
+          "defaultContent": [
+            "#collections-bottom h2"
+          ]
+        },
+        {
+          "id": "s6",
+          "name": "FAQ",
+          "selector": [
+            "#faq"
+          ],
+          "style": "dark",
+          "blocks": [
+            "accordion-faq"
+          ],
+          "defaultContent": [
+            "#faq h2"
+          ]
+        },
+        {
+          "id": "s7",
+          "name": "Disclaimers",
+          "selector": [
+            "#disclaimers"
+          ],
+          "style": "dark",
+          "blocks": [
+            "bing-footnotes"
+          ],
+          "defaultContent": []
+        }
+      ]
     }
   ],
   "metadata": {

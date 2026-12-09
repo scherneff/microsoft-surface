@@ -1,0 +1,23 @@
+/*
+ * Brand tokens (www.microsoft.com / MWF), extracted from the "Do more with Surface" article
+ * pages (migration-work/brand.json). Same values as the www canon variables in styles.css
+ * (--ms-*). Surface product pages override these on body.surface-product.
+ */
+:root {
+  --body-font-family: "Segoe UI", segoeui, "Helvetica Neue", helvetica, arial, sans-serif;
+  --heading-font-family: var(--body-font-family);
+  --background-color: #fff;
+  --text-color: #000;
+  --link-color: #0067b8;
+  --link-hover-color: #004a7f;
+  --nav-height: 54px;
+  --section-padding: 48px;
+
+  /* MWF heading scale (h1/.h2 class on articles, h2, h3) — mobile values; see article.css */
+  --heading-font-size-xxl: 37px;
+  --heading-font-size-xl: 29px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+}

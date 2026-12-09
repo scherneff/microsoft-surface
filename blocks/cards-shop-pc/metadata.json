@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-shop-pc",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "medium",
+    "purpose": "product-listing",
+    "imagePattern": "product-image-panel",
+    "structure": "3-column grid of product cards (image, badge, name, rating, price, Buy, Key Highlights, Compare) with an in-grid promo card"
+  },
+  "contentPattern": "One row per card. Product row: cell 1 product picture; cell 2 optional <em> badge, H3 name, optional rating \"4.6 (22)\", price with footnote sup, bold Buy link, Compare link; optional cell 3 Key Highlights content (the block builds the Key Highlights button and an in-card disclosure panel with Close). A row with no Buy/Compare link and no price is a promo card (heading, copy, CTA, images) in the same grid. Optional 4th cell = filter values for the filter-bar block, one paragraph per filter (\"Brand: Acer\", \"Features: Windows Hello, Larger display\"); it is not shown on the card, it is stored as data-filters along with data-price, data-index (and data-promo on the promo card), and the block dispatches cards-shop-pc:ready when decorated.",
+  "options": [],
+  "memberVariantIds": [
+    "cards-shop-pc"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T20:30:15.474Z"
+  },
+  "reuseGuidance": "Use for shop-style product grids with Buy/Compare actions. Filtering and sorting come from a filter-bar block placed before it in the same section; no Load more. For simple compare cards without price/rating use cards-product."
+}

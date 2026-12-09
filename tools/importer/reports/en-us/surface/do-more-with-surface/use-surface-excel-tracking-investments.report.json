@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/use-surface-excel-tracking-investments",
+  "path": "en-us/surface/do-more-with-surface/use-surface-excel-tracking-investments",
+  "timestamp": "2026-11-27T20:00:03.360Z",
+  "title": "Use a Surface and Excel for Tracking Your Investments – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

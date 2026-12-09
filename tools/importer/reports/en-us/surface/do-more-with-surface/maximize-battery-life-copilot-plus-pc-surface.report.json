@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/maximize-battery-life-copilot-plus-PC-surface",
+  "path": "en-us/surface/do-more-with-surface/maximize-battery-life-copilot-plus-pc-surface",
+  "timestamp": "2026-11-27T19:51:59.395Z",
+  "title": "Maximize Battery Life of Your Copilot+ PC | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

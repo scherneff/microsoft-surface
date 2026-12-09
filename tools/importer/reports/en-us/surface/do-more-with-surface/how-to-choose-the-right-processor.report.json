@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-choose-the-right-processor",
+  "path": "en-us/surface/do-more-with-surface/how-to-choose-the-right-processor",
+  "timestamp": "2026-11-27T19:36:30.057Z",
+  "title": "How to Choose the Right Processor | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

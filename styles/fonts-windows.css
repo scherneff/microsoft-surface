@@ -1,0 +1,19 @@
+/* Windows site pages: Segoe Sans (variable font, the same file www.microsoft.com/en-us/windows
+   serves from /en-us/windows/static/fonts/), self-hosted in /fonts. Loaded by scripts.js
+   loadFonts() on body.windows pages only. */
+
+@font-face {
+  font-family: 'Segoe Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Segoe Sans'), url('../fonts/segoesans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Segoe Sans';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: optional;
+  src: local('Segoe Sans'), url('../fonts/segoesansitalic.woff2') format('woff2');
+}

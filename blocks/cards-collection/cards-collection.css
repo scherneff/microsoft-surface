@@ -1,0 +1,250 @@
+/*
+ * cards-collection ("Shop PC collections", Windows). Values measured on
+ * /en-us/windows/shop-pcs/gaming-pcs #collections-bottom at 1440/1024/768/390.
+ */
+
+/* ---------- section: the rounded navy panel (heading is section default content) ---------- */
+body.windows main > .section.dark-navy {
+  overflow: hidden;
+  padding: 48px 0 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  background-color: rgb(56 60 86 / 40%);
+  color: #fff;
+}
+
+body.windows main > .section.dark-navy > .default-content-wrapper {
+  padding-right: 0;
+  padding-left: 0;
+  text-align: center;
+}
+
+body.windows main > .section.dark-navy > .default-content-wrapper h2 {
+  margin: 0 0 32px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26.4px;
+  letter-spacing: -0.72px;
+  text-transform: none;
+}
+
+/* ---------- tile row: horizontal scroller, 224px tiles; fills the row when it fits ---------- */
+.cards-collection > ul {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding: 0 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-collection > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-collection > ul:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+.cards-collection .cards-collection-card {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 224px;
+  padding: 24px 8px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  background-color: rgb(56 60 86 / 40%);
+  color: #fff;
+  scroll-snap-align: center;
+  transition:
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cards-collection .cards-collection-card.is-linked:hover {
+  border-color: #fff;
+  background-color: transparent;
+}
+
+.cards-collection .cards-collection-card-image {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cards-collection .cards-collection-card-image picture {
+  display: contents;
+}
+
+.cards-collection .cards-collection-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60px;
+  aspect-ratio: 200 / 110;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cards-collection .cards-collection-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.36px;
+  text-align: center;
+}
+
+.cards-collection .cards-collection-card-body > * {
+  margin: 0;
+}
+
+.cards-collection .cards-collection-card-body > p:not(.cards-collection-card-title) {
+  color: rgb(255 255 255 / 70%);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.cards-collection .cards-collection-card-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.32px;
+}
+
+.cards-collection .cards-collection-card-title strong {
+  font-weight: inherit;
+}
+
+.cards-collection .cards-collection-card-link:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* stretched link: the title link's hit area covers the whole tile */
+.cards-collection .cards-collection-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cards-collection .cards-collection-card-link:focus-visible {
+  outline: none;
+}
+
+.cards-collection .cards-collection-card-link:focus-visible::after {
+  outline: 1px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* footnote references in the copy stay clickable above the stretched link */
+.cards-collection .cards-collection-card-body a:not(.cards-collection-card-link) {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cards-collection .cards-collection-card-body sup {
+  font-size: 12px;
+  line-height: 0;
+}
+
+/* authored <a><sup>1</sup></a>: underline the raised numeral, not the link baseline */
+.cards-collection .cards-collection-card-body a:not(.cards-collection-card-link):has(> sup) {
+  text-decoration: none;
+}
+
+.cards-collection .cards-collection-card-body a > sup {
+  text-decoration: underline;
+}
+
+/* ---------- previous / next controls (JS shows them only while the row overflows) ---------- */
+.cards-collection .cards-collection-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  margin: 24px auto 8px;
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background-color: rgb(56 60 86 / 60%);
+}
+
+.cards-collection .cards-collection-controls[hidden] {
+  display: none;
+}
+
+.cards-collection .cards-collection-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #020202;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cards-collection .cards-collection-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cards-collection .cards-collection-controls button:focus-visible {
+  outline: 1px dashed #020202;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.cards-collection .cards-collection-previous svg {
+  transform: rotate(180deg);
+}
+
+@media (width >= 768px) {
+  .cards-collection > ul {
+    padding: 0 16px;
+    scroll-padding: 0 16px;
+  }
+
+  .cards-collection .cards-collection-card {
+    flex: 1 1 100%;
+    width: auto;
+    min-width: 224px;
+    scroll-snap-align: start;
+  }
+
+  .cards-collection .cards-collection-card-image img {
+    max-height: 80px;
+  }
+
+  .cards-collection .cards-collection-controls {
+    margin-top: 32px;
+  }
+}

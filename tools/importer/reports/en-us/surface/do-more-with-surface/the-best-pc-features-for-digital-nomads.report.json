@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/the-best-pc-features-for-digital-nomads",
+  "path": "en-us/surface/do-more-with-surface/the-best-pc-features-for-digital-nomads",
+  "timestamp": "2026-11-27T19:40:06.220Z",
+  "title": "The Best PC Features for Digital Nomads | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -375,3 +375,148 @@
     margin-bottom: 12px;
   }
 }
+
+/* ---------- article "You may also like" / "Related topics" band (pagetype=article).
+   MWF content-card in the light-grey band (bg / padding-top / width: styles/article.css).
+   Measured on do-more-with-surface/laptops-for-nursing-students at 360 / 768 / 1000 /
+   1200 / 1440: heading block mt-5 mb-5 (cards 48px below the h2), row-cols-1
+   row-cols-md-3 (3-up from 860), card h4 19 / 21 / 24px, image border-radius-img 8px. */
+body.pagetype-article .material-cards {
+  margin-top: 0;
+}
+
+body.pagetype-article .material-cards .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+body.pagetype-article .material-cards .material-cards-intro {
+  padding-top: 0;
+  padding-bottom: 48px;
+}
+
+body.pagetype-article .material-cards .material-cards-cards {
+  padding-bottom: 48px;
+}
+
+body.pagetype-article .material-cards .area-heading-title,
+body.pagetype-article .material-cards .area-heading-body {
+  width: 100%;
+}
+
+body.pagetype-article .material-cards .area-heading-title :is(h2, h3),
+body.pagetype-article .material-cards .area-heading.title-only :is(h2, h3) {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.pagetype-article .material-cards .material-cards-col,
+body.pagetype-article .material-cards .material-cards-col:nth-child(3) {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-bottom: 48px;
+}
+
+body.pagetype-article .material-cards .material-cards-col:last-child {
+  margin-bottom: 0;
+}
+
+body.pagetype-article .material-cards .material-cards-media img {
+  border-radius: 8px;
+}
+
+body.pagetype-article .material-cards .card-body :is(h2, h3, h4) {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.pagetype-article .material-cards .card-body p {
+  margin: 0;
+}
+
+/* card CTA: MWF footer pt-3 + .link-group (-8px block margins) + .cta (16px margins) */
+body.pagetype-article .material-cards .card-footer p {
+  margin: 0;
+}
+
+body.pagetype-article .material-cards .card-footer p:first-child {
+  margin-top: -8px;
+}
+
+body.pagetype-article .material-cards .card-footer p:last-child {
+  margin-bottom: -8px;
+}
+
+body.pagetype-article .material-cards .card-footer a:any-link {
+  position: relative;
+  display: inline-block;
+  margin: 16px 0;
+  padding-right: 27px;
+  font-weight: 600;
+  color: var(--ms-link);
+  text-decoration: none;
+}
+
+body.pagetype-article .material-cards .card-footer p + p a:any-link {
+  margin-top: 0;
+}
+
+body.pagetype-article .material-cards .card-footer a:any-link:hover,
+body.pagetype-article .material-cards .card-footer a:any-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* the source chevron is an inline MWF-FLUENT-ICONS glyph right after the label (apex
+   ~12px inside the 27px padding); drawn here like the other CTAs */
+body.pagetype-article .material-cards .card-footer a:any-link::after {
+  content: "";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid currentcolor;
+  border-top: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+@media (width >= 860px) {
+  body.pagetype-article .material-cards .material-cards-col,
+  body.pagetype-article .material-cards .material-cards-col:nth-child(3) {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    margin-bottom: 0;
+  }
+}
+
+@media (width >= 1084px) {
+  body.pagetype-article .material-cards .area-heading-title :is(h2, h3),
+  body.pagetype-article .material-cards .area-heading.title-only :is(h2, h3) {
+    font-size: 24px;
+  }
+
+  body.pagetype-article .material-cards .card-body :is(h2, h3, h4) {
+    font-size: 21px;
+  }
+}
+
+@media (width >= 1400px) {
+  body.pagetype-article .material-cards .area-heading-title :is(h2, h3),
+  body.pagetype-article .material-cards .area-heading.title-only :is(h2, h3) {
+    font-size: 29px;
+  }
+
+  body.pagetype-article .material-cards .card-body :is(h2, h3, h4) {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+}

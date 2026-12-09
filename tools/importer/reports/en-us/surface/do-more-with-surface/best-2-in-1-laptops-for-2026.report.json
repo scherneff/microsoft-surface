@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-2-in-1-laptops-for-2026",
+  "path": "en-us/surface/do-more-with-surface/best-2-in-1-laptops-for-2026",
+  "timestamp": "2026-11-27T19:32:15.945Z",
+  "title": "Best 2-in-1 Laptops for 2026 | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "info-list",
+    "accordion-faq",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

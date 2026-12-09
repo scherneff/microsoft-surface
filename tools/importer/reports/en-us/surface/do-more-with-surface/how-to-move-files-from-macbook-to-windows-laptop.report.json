@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-move-files-from-macbook-to-windows-laptop",
+  "path": "en-us/surface/do-more-with-surface/how-to-move-files-from-macbook-to-windows-laptop",
+  "timestamp": "2026-11-27T19:45:12.912Z",
+  "title": "How to Move Files from MacBook to Windows Laptop | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

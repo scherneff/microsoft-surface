@@ -273,8 +273,12 @@
   padding-left: 23px;
 }
 
+.article-listing a.article-listing-page-link,
 .article-listing a.article-listing-page-next-link {
   color: #0067b8;
+}
+
+.article-listing a.article-listing-page-next-link {
   padding-right: 23px;
 }
 
@@ -315,6 +319,11 @@
 
 .article-listing .article-listing-page.is-disabled .article-listing-page-link {
   color: #757575;
+}
+
+.article-listing .article-listing-page.is-active .article-listing-page-link,
+.article-listing .article-listing-page.article-listing-page-ellipsis .article-listing-page-link {
+  color: #000;
 }
 
 .article-listing .article-listing-page-last-xs {
@@ -389,11 +398,6 @@
     max-width: 100%;
   }
 
-  /* live serves 11 per page at xs */
-  .article-listing .article-listing-item:nth-child(12) {
-    display: none;
-  }
-
   .article-listing .article-listing-card-body {
     padding-top: 4px;
   }
@@ -419,4 +423,47 @@
   .article-listing .article-listing-page-num.is-active {
     display: block;
   }
+}
+
+/* category listings: no search field, "All articles" pill button under the cards */
+.article-listing .article-listing-head.no-search {
+  justify-content: flex-start;
+}
+
+/* live category pages underline the card titles at rest (a:not(.btn)) */
+.article-listing .article-listing-head.no-search ~ .article-listing-cards .article-listing-card-link {
+  text-decoration: underline;
+}
+
+.article-listing .article-listing-all {
+  display: flex;
+  justify-content: center;
+}
+
+.article-listing .article-listing-all-link {
+  display: inline-block;
+  padding: 14px 24px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+  background-image:
+    linear-gradient(rgb(230 241 251), rgb(230 241 251)),
+    linear-gradient(88deg, rgb(2 156 207) -17.09%, rgb(1 103 184) 100.29%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  color: rgb(17 45 82);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.article-listing .article-listing-all-link:hover {
+  box-shadow: 0 4px 12px 0 rgb(80 160 230 / 30%);
+}
+
+.article-listing .article-listing-all-link:focus-visible {
+  outline: 3px dotted #112d52;
+  outline-offset: -6px;
+  box-shadow: none;
 }

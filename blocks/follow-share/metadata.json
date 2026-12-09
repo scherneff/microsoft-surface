@@ -1,0 +1,42 @@
+{
+  "variantName": "follow-share",
+  "baseBlock": "follow",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "social share rail",
+    "imagePattern": "icons",
+    "structure": "vertical sticky rail in the left gutter on wide screens, inline row on narrow screens"
+  },
+  "contentPattern": "One row: heading \"Share this page\" (visually hidden) + linked icons (link wrapping picture) for Facebook, X, Pinterest. Share hrefs are rebuilt from window.location; if no links are authored, text links for the three networks are created.",
+  "options": [],
+  "memberVariantIds": [
+    "follow-share"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "\"Share this page\" social share rails on articles"
+    ],
+    "notSuitableFor": [
+      "\"Follow Microsoft\" profile links (use follow)",
+      "rows needing a back-to-top control (use social-follow)"
+    ]
+  }
+}

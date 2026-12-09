@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-pc-features-for-vr-gaming",
+  "path": "en-us/surface/do-more-with-surface/best-pc-features-for-vr-gaming",
+  "timestamp": "2026-11-27T19:33:11.194Z",
+  "title": "The Best PC Features for VR Gaming | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

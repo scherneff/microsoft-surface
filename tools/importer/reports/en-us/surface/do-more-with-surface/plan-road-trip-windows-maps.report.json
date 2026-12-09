@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/plan-road-trip-windows-maps",
+  "path": "en-us/surface/do-more-with-surface/plan-road-trip-windows-maps",
+  "timestamp": "2026-11-27T19:57:53.531Z",
+  "title": "How to Plan a Road Trip Using Windows Maps | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

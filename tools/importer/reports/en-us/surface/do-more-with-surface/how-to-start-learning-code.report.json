@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-start-learning-code",
+  "path": "en-us/surface/do-more-with-surface/how-to-start-learning-code",
+  "timestamp": "2026-11-27T19:52:48.125Z",
+  "title": "How to Start Learning to Code | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

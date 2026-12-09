@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/secure",
+  "path": "en-us/surface/do-more-with-surface/secure",
+  "timestamp": "2026-11-27T19:30:47.730Z",
+  "title": "Stay secure – Microsoft Surface",
+  "template": "article-listing",
+  "blocks": [
+    "article-listing",
+    "social-follow"
+  ],
+  "importScript": "035757d2815c"
+}

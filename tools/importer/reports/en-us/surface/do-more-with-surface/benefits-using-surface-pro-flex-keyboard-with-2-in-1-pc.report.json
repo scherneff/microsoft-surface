@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/benefits-using-surface-pro-flex-keyboard-with-2-in-1-pc",
+  "path": "en-us/surface/do-more-with-surface/benefits-using-surface-pro-flex-keyboard-with-2-in-1-pc",
+  "timestamp": "2026-11-27T19:32:07.081Z",
+  "title": "Benefits of Using Surface Pro Flex Keyboard with Your 2-in-1 PC | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

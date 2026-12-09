@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/top-features-for-remote-learning-success",
+  "path": "en-us/surface/do-more-with-surface/top-features-for-remote-learning-success",
+  "timestamp": "2026-11-27T19:51:20.137Z",
+  "title": "Top Features for Remote Learning Success | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

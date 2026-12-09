@@ -1,0 +1,28 @@
+{
+  "variantName": "carousel-video",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "feature-carousel",
+    "imagePattern": "video-slides",
+    "structure": "peek carousel of video slides with title + copy below, prev/next + progress pill"
+  },
+  "contentPattern": "One row per slide: cell 1 poster picture + link to the .mp4; cell 2 H3 title + paragraph (footnote sups allowed) + optional CTA. Works when authored in a fragment and inlined by blocks/fragment or a /fragments/ auto-block.",
+  "options": [],
+  "memberVariantIds": [
+    "carousel-video"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T20:30:15.474Z"
+  },
+  "reuseGuidance": "Use for button-paged peek carousels of short videos. For scroll-driven story slides use carousel-scroll."
+}

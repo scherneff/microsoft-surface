@@ -1,0 +1,330 @@
+/*
+ * carousel-video: Windows "Why Windows" media carousel (WrapperMediaCarousel).
+ * Values measured on /en-us/windows/shop-pcs/gaming-pcs (#whywindowscarousel), source
+ * breakpoints md 768px / lg 1024px. The fragment's section has no section style, so the
+ * module spacing (full-viewport, vertically centred, 180px / 80px block padding) is on the block.
+ */
+.carousel-video {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100lvh;
+  padding-block: 180px;
+  overflow: hidden;
+  color: var(--win-text, #fff);
+  font-family: var(--win-font, inherit);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+@media (width >= 1024px) {
+  .carousel-video {
+    padding-block: 80px;
+  }
+}
+
+/* peek track: one slide in focus, the next one peeking in from the right */
+.carousel-video .carousel-video-slides {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.carousel-video .carousel-video-slides::-webkit-scrollbar {
+  display: none;
+}
+
+@media (width >= 1024px) {
+  .carousel-video .carousel-video-slides {
+    grid-auto-columns: max(345px, 71vw);
+    gap: 24px;
+    padding-inline: 13%;
+    scroll-padding-inline: 32px;
+  }
+}
+
+.carousel-video .carousel-video-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-block: 40px;
+  border-radius: 20px;
+  scroll-snap-align: center;
+}
+
+.carousel-video .carousel-video-slide-media {
+  position: relative;
+  aspect-ratio: 345 / 494;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+@media (width >= 768px) {
+  .carousel-video .carousel-video-slide-media {
+    aspect-ratio: 1063 / 500;
+  }
+}
+
+.carousel-video .carousel-video-slide-media picture,
+.carousel-video .carousel-video-slide-media img,
+.carousel-video .carousel-video-slide-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* inactive slides sit zoomed in and ease back to 1 when they become active */
+.carousel-video .carousel-video-slide-media picture,
+.carousel-video .carousel-video-slide-media video {
+  transition: transform 1.4s var(--win-ease, cubic-bezier(0.6, 0, 0, 1));
+}
+
+.carousel-video .carousel-video-slide-media video {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s var(--win-ease, cubic-bezier(0.6, 0, 0, 1));
+}
+
+.carousel-video .carousel-video-slide.is-playing video {
+  opacity: 1;
+}
+
+.carousel-video .carousel-video-slide:not(.is-active) .carousel-video-slide-media picture,
+.carousel-video .carousel-video-slide:not(.is-active) .carousel-video-slide-media video {
+  transform: scale(1.08);
+}
+
+/* slide copy: stacked on mobile, title left / copy right from lg */
+.carousel-video .carousel-video-slide-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (width >= 1024px) {
+  .carousel-video .carousel-video-slide-content {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 32px;
+    padding-inline: 32px;
+  }
+}
+
+.carousel-video .carousel-video-slide-content .carousel-video-slide-title {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38.4px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  white-space: pre-wrap;
+}
+
+.carousel-video .carousel-video-slide-body {
+  max-width: 300px;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+@media (width >= 768px) {
+  .carousel-video .carousel-video-slide-body {
+    padding-top: 7px;
+  }
+}
+
+.carousel-video .carousel-video-slide-body > * {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.carousel-video .carousel-video-slide-body > p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.carousel-video .carousel-video-slide-body a:any-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.carousel-video .carousel-video-slide-body sup {
+  position: relative;
+  top: -6px;
+  font-size: 12px;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+/* authored footnotes are a > sup (source: sup > a); underline the raised number, not the baseline */
+.carousel-video .carousel-video-slide-body a:any-link:has(> sup) {
+  text-decoration: none;
+}
+
+.carousel-video .carousel-video-slide-body a:any-link > sup {
+  text-decoration: underline;
+}
+
+/* per-video play / pause */
+.carousel-video .carousel-video-toggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 9999px;
+  background-color: rgb(56 60 86 / 60%);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(24px);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (width >= 1024px) {
+  .carousel-video .carousel-video-toggle {
+    top: 40px;
+    left: 40px;
+  }
+}
+
+.carousel-video .carousel-video-toggle:hover {
+  background-color: rgb(82 90 115 / 20%);
+}
+
+/* play icon while paused, pause icon while playing (source SVGs) */
+.carousel-video .carousel-video-toggle::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath d='M0 2A2 2 0 0 1 3 .27L15 7.2a2 2 0 0 1 0 3.46L3 17.6a2 2 0 0 1-3-1.73z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.carousel-video .carousel-video-toggle[data-state='playing']::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M4 0a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm9 0a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
+}
+
+/* nav pill: prev, progress, next */
+.carousel-video .carousel-video-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  margin: 60px auto 0;
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background-color: rgb(56 60 86 / 60%);
+}
+
+.carousel-video .carousel-video-prev,
+.carousel-video .carousel-video-next {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #fff;
+  color: var(--win-bg, #020202);
+  cursor: pointer;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-video .carousel-video-prev::before,
+.carousel-video .carousel-video-next::before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 10px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M10.71 4.78h-.01L5.89 9.6l-.71-.71 3.6-3.6H0v-1h8.82L5.22.7l.7-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.carousel-video .carousel-video-prev::before {
+  transform: rotate(180deg);
+}
+
+.carousel-video .carousel-video-prev:disabled,
+.carousel-video .carousel-video-next:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-video .carousel-video-toggle:focus-visible,
+.carousel-video .carousel-video-prev:focus-visible,
+.carousel-video .carousel-video-next:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* progress: the bar fills to (active + 1) / slide count */
+.carousel-video .carousel-video-progress {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 20%);
+}
+
+.carousel-video .carousel-video-progress-thumb {
+  position: absolute;
+  inset: 0;
+  background-color: #fff;
+  transform: scaleX(calc((var(--active-slide, 0) + 1) / var(--slide-count, 1)));
+  transform-origin: left;
+  transition: transform 0.15s var(--win-ease, cubic-bezier(0.6, 0, 0, 1));
+}
+
+.carousel-video .carousel-video-status {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-video .carousel-video-slides {
+    scroll-behavior: auto;
+  }
+
+  .carousel-video .carousel-video-slide-media picture,
+  .carousel-video .carousel-video-slide-media video,
+  .carousel-video .carousel-video-progress-thumb {
+    transition: none;
+  }
+}

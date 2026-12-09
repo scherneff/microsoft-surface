@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/best-surface-features-for-photography",
+  "path": "en-us/surface/do-more-with-surface/best-surface-features-for-photography",
+  "timestamp": "2026-11-27T20:00:40.768Z",
+  "title": "Best Surface Features for Photography – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

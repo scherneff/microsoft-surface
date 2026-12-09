@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/buying-a-new-laptop-try-surface",
+  "path": "en-us/surface/do-more-with-surface/buying-a-new-laptop-try-surface",
+  "timestamp": "2026-11-27T19:34:18.423Z",
+  "title": "Buying a Laptop Computer? Try Surface | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

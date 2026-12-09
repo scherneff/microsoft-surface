@@ -1,0 +1,449 @@
+/*
+ * Windows "Shop PCs" product listing. Values measured on
+ * www.microsoft.com/en-us/windows/shop-pcs/gaming-pcs (#productlisting):
+ * flex-wrap grid, 1-up / 2-up (>= 768px) / 3-up (>= 1280px), 16px column gap,
+ * 8px row gap (128px from 768px), container 1440px (1600px from 1600px).
+ */
+.cards-shop-pc {
+  --cards-shop-pc-surface: rgb(56 60 86 / 60%);
+  --cards-shop-pc-media: rgb(56 60 86 / 40%);
+  --cards-shop-pc-border: rgb(255 255 255 / 10%);
+  --cards-shop-pc-button-border: rgb(255 255 255 / 20%);
+  --cards-shop-pc-footnote: #9ad0fa;
+  --cards-shop-pc-radius: 20px;
+  --cards-shop-pc-ease: cubic-bezier(0.6, 0, 0, 1);
+}
+
+.cards-shop-pc > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 88px auto 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.cards-shop-pc .cards-shop-pc-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--cards-shop-pc-radius);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* ---------- product card: navy top surface + bottom surface ---------- */
+.cards-shop-pc .cards-shop-pc-product {
+  border: 1px solid var(--cards-shop-pc-border);
+  background-color: var(--cards-shop-pc-surface);
+}
+
+.cards-shop-pc .cards-shop-pc-card-image {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 276px;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: var(--cards-shop-pc-radius) var(--cards-shop-pc-radius) 0 0;
+  background-color: var(--cards-shop-pc-media);
+}
+
+.cards-shop-pc .cards-shop-pc-card-image picture {
+  display: contents;
+}
+
+.cards-shop-pc .cards-shop-pc-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 150ms;
+}
+
+.cards-shop-pc .cards-shop-pc-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--cards-shop-pc-border);
+  border-radius: 9999px;
+  background-color: var(--cards-shop-pc-media);
+  backdrop-filter: blur(16px);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: normal;
+}
+
+/* name, rating and price; centred with the actions in the space above the footer */
+.cards-shop-pc .cards-shop-pc-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 40px 8px 0;
+}
+
+.cards-shop-pc .cards-shop-pc-card-body > * {
+  margin: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-name {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.02em;
+}
+
+.cards-shop-pc .cards-shop-pc-price {
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+/* stars: a 5-star track filled to --rating */
+.cards-shop-pc .cards-shop-pc-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+.cards-shop-pc .cards-shop-pc-stars {
+  --star-fill: calc(var(--rating, 0) / 5 * 100%);
+
+  display: block;
+  flex: none;
+  width: 80px;
+  height: 16px;
+  background: linear-gradient(90deg, #fff var(--star-fill), rgb(255 255 255 / 50%) var(--star-fill));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 19'%3E%3Cpath d='m12.81 6.63 7.19.61-5.46 4.73L16.18 19 10 15.27 3.82 19l1.64-7.03L0 7.24l7.19-.61L10 0z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x;
+}
+
+/* Buy + Key Highlights: a stack as wide as its widest button */
+.cards-shop-pc .cards-shop-pc-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 8px;
+  margin-bottom: auto;
+  padding: 30px 0 32px;
+}
+
+.cards-shop-pc .cards-shop-pc-card-actions > p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+main .cards-shop-pc .cards-shop-pc-card a.button:any-link {
+  display: flex;
+  width: auto;
+  max-width: none;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-toggle,
+.cards-shop-pc .cards-shop-pc-highlights-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 32px;
+  overflow: hidden;
+  border: 1px solid var(--cards-shop-pc-button-border);
+  border-radius: var(--cards-shop-pc-radius);
+  background-color: var(--cards-shop-pc-media);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 300ms var(--cards-shop-pc-ease), background-color 300ms var(--cards-shop-pc-ease);
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-toggle:hover {
+  background-color: var(--cards-shop-pc-surface);
+}
+
+/* footer: Compare link with chevron */
+.cards-shop-pc .cards-shop-pc-card-footer {
+  display: flex;
+  flex: none;
+  border-top: 1px solid var(--cards-shop-pc-border);
+}
+
+.cards-shop-pc .cards-shop-pc-compare {
+  display: flex;
+  flex: 1;
+  margin: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-compare a:any-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 16px 24px;
+  border-radius: 0 0 var(--cards-shop-pc-radius) var(--cards-shop-pc-radius);
+  color: rgb(255 255 255 / 70%);
+  font-size: 15px;
+  line-height: 15px;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 300ms var(--cards-shop-pc-ease);
+}
+
+.cards-shop-pc .cards-shop-pc-compare a:any-link::after {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 8px;
+  margin-top: 2px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='9' viewBox='0 0 5 9'%3E%3Cpath d='m3.8 4 .23.3-.23.3-3 4L0 8l2.77-3.7L0 .6.8 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cards-shop-pc .cards-shop-pc-compare a:any-link:hover {
+  color: #fff;
+}
+
+[dir='rtl'] .cards-shop-pc .cards-shop-pc-compare a:any-link::after {
+  transform: scaleX(-1);
+}
+
+/* ---------- Key Highlights panel: frosted overlay above the footer ---------- */
+.cards-shop-pc .cards-shop-pc-highlights {
+  position: absolute;
+
+  /* offsets from the card's outer edge (8px sides, 56px above the bottom), less its 1px border */
+  inset: auto 7px 55px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  max-height: calc(100% - 64px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--cards-shop-pc-border);
+  border-radius: var(--cards-shop-pc-radius);
+  background-color: var(--cards-shop-pc-media);
+  backdrop-filter: blur(40px);
+  text-align: start;
+  transition: opacity 200ms var(--cards-shop-pc-ease), scale 200ms var(--cards-shop-pc-ease);
+}
+
+@starting-style {
+  .cards-shop-pc .cards-shop-pc-highlights {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+.cards-shop-pc .cards-shop-pc-highlights[hidden] {
+  display: none;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body {
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body > * {
+  margin: 0 0 16px;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body ul {
+  padding-inline-start: 24px;
+  list-style: disc;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body li {
+  margin: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-body .cards-shop-pc-highlights-heading {
+  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-close {
+  align-self: center;
+  margin-top: auto;
+  border-color: var(--cards-shop-pc-button-border);
+  background-color: var(--cards-shop-pc-surface);
+}
+
+.cards-shop-pc .cards-shop-pc-highlights-toggle:focus-visible,
+.cards-shop-pc .cards-shop-pc-highlights-close:focus-visible,
+.cards-shop-pc .cards-shop-pc-compare a:any-link:focus-visible {
+  outline: 1px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- promo card: full-bleed artwork behind centred copy ---------- */
+.cards-shop-pc .cards-shop-pc-promo {
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 600px;
+  padding: 32px 24px;
+  border: 1px solid rgb(2 2 2 / 10%);
+  outline: 1px solid rgb(221 233 244 / 10%);
+  outline-offset: -1px;
+  background-image: linear-gradient(to bottom right, #1e2939, #030712);
+}
+
+.cards-shop-pc .cards-shop-pc-promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, rgb(2 2 2 / 0%), rgb(2 2 2 / 40%));
+  pointer-events: none;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-media {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-media picture {
+  display: contents;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-content > * {
+  margin: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-content h1,
+.cards-shop-pc .cards-shop-pc-promo-content h2,
+.cards-shop-pc .cards-shop-pc-promo-content h3,
+.cards-shop-pc .cards-shop-pc-promo-content h4 {
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-content > p:not(.button-wrapper) {
+  max-width: 320px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.cards-shop-pc .cards-shop-pc-promo-content > .button-wrapper {
+  margin-top: 8px;
+}
+
+/* footnote references: raised, light-blue, underlined */
+.cards-shop-pc .cards-shop-pc-card a[href]:any-link:has(> sup) {
+  margin-inline-start: 4px;
+  color: var(--cards-shop-pc-footnote);
+  text-decoration: none;
+}
+
+.cards-shop-pc .cards-shop-pc-card sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 0.75em;
+  line-height: 0;
+  text-decoration: underline;
+  vertical-align: baseline;
+}
+
+.cards-shop-pc .cards-shop-pc-rating a[href]:any-link:has(> sup) {
+  margin-inline-start: 0;
+}
+
+.cards-shop-pc .cards-shop-pc-promo a[href]:any-link:has(> sup) {
+  margin-inline-start: 0;
+  color: inherit;
+}
+
+@media (width >= 768px) {
+  .cards-shop-pc > ul {
+    row-gap: 128px;
+    padding: 0 48px;
+  }
+
+  .cards-shop-pc .cards-shop-pc-card {
+    flex-basis: calc(50% - 8px);
+  }
+}
+
+@media (width >= 1280px) {
+  .cards-shop-pc .cards-shop-pc-card {
+    flex-basis: calc(100% / 3 - 32px / 3);
+  }
+}
+
+@media (width >= 1600px) {
+  .cards-shop-pc > ul {
+    max-width: 1600px;
+  }
+}
+
+/* items hidden by the filter-bar block */
+.cards-shop-pc .cards-shop-pc-card[hidden] {
+  display: none;
+}

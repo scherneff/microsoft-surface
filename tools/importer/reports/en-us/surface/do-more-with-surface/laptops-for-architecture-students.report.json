@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/laptops-for-architecture-students",
+  "path": "en-us/surface/do-more-with-surface/laptops-for-architecture-students",
+  "timestamp": "2026-11-27T19:36:55.773Z",
+  "title": "The Best Surface Laptops for Architecture Students | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

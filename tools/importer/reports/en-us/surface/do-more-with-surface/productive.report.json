@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/productive",
+  "path": "en-us/surface/do-more-with-surface/productive",
+  "timestamp": "2026-11-27T19:30:39.578Z",
+  "title": "Get Productive – Microsoft Surface",
+  "template": "article-listing",
+  "blocks": [
+    "article-listing",
+    "social-follow"
+  ],
+  "importScript": "035757d2815c"
+}

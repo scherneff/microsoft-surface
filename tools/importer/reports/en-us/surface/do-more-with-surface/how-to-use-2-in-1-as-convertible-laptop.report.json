@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-2-in-1-as-convertible-laptop",
+  "path": "en-us/surface/do-more-with-surface/how-to-use-2-in-1-as-convertible-laptop",
+  "timestamp": "2026-11-27T19:54:43.233Z",
+  "title": "How to Use Your 2-in-1 as a Convertible Laptop – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

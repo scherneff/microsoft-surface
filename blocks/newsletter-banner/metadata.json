@@ -1,0 +1,43 @@
+{
+  "variantName": "newsletter-banner",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/surface-pro-unlocks-secrets-of-spanish-caves"
+  },
+  "visualCharacteristics": {
+    "layout": "copy left (~60%), logo artwork right at >=768px; stacked (copy then artwork) on mobile",
+    "surface": "near-black (#1f1f1f) banner, 10px radius, ~240px tall at desktop, within the 840px article column",
+    "typography": "white text; heading ~24px semibold, body 16px",
+    "cta": "primary blue (#0067b8) rounded (8px) button \"Sign up now\"",
+    "modal": "CTA opens a <dialog> with a close button and a 700px-tall sandboxed iframe of the sign-up form"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: cell 1 picture (logo artwork); cell 2 heading + paragraph + CTA paragraph link whose href is the sign-up form URL (https://www.microsoft.com/en-us/surface/sign-up/<id>)",
+    "buttonCount": 1,
+    "imageCount": 1,
+    "usage": "MSFT:FWD newsletter promo in long-form story articles; CTA opens the sign-up form in a modal iframe, falls back to a plain link without JS"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "dark promo banner with heading, short copy, one CTA and side artwork",
+      "a CTA that should open an external/embedded form in a modal iframe"
+    ],
+    "notSuitableFor": [
+      "full-bleed heroes (use hero)",
+      "CTAs that open an authored /modals/ fragment (plain link; handled by the modal block)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en-us/surface/do-more-with-surface/surface-pro-unlocks-secrets-of-spanish-caves"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  }
+}

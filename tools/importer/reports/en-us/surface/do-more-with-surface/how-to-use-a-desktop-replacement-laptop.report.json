@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-use-a-desktop-replacement-laptop",
+  "path": "en-us/surface/do-more-with-surface/how-to-use-a-desktop-replacement-laptop",
+  "timestamp": "2026-11-27T19:48:47.951Z",
+  "title": "How to Use a Desktop Replacement Laptop – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

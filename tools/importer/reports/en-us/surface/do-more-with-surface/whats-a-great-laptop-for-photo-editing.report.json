@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/whats-a-great-laptop-for-photo-editing",
+  "path": "en-us/surface/do-more-with-surface/whats-a-great-laptop-for-photo-editing",
+  "timestamp": "2026-11-27T19:50:57.355Z",
+  "title": "What's a Great Laptop for Photo Editing? | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/how-to-save-up-to-buy-a-laptop-replacement",
+  "path": "en-us/surface/do-more-with-surface/how-to-save-up-to-buy-a-laptop-replacement",
+  "timestamp": "2026-11-27T19:48:21.693Z",
+  "title": "How to Save Up to Buy a Laptop Replacement - Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

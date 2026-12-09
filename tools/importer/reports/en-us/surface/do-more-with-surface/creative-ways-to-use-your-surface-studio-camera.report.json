@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/creative-ways-to-use-your-surface-studio-camera",
+  "path": "en-us/surface/do-more-with-surface/creative-ways-to-use-your-surface-studio-camera",
+  "timestamp": "2026-11-27T19:58:08.164Z",
+  "title": "Five Creative Ways to Use Your AI Powered Camera | Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

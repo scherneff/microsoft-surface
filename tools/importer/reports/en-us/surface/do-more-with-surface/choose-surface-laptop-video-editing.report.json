@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/choose-surface-laptop-video-editing",
+  "path": "en-us/surface/do-more-with-surface/choose-surface-laptop-video-editing",
+  "timestamp": "2026-11-27T19:55:15.435Z",
+  "title": "How to Choose a Surface Laptop for Video Editing – Microsoft Surface",
+  "template": "article",
+  "blocks": [
+    "breadcrumb",
+    "follow-share",
+    "bing-footnotes",
+    "cards-mentioned",
+    "cards-mentioned",
+    "cards-mentioned",
+    "material-cards",
+    "social-follow"
+  ],
+  "importScript": "8510ffc8d940"
+}

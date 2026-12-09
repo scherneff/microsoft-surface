@@ -1,0 +1,63 @@
+/*
+ * breadcrumb — values from www.microsoft.com .cmp-breadcrumb (MWF):
+ * block padding 12px 16px, margin-bottom 16px; items pulled back 16px so the first
+ * link sits flush with the column; "/" separator bold with 32px / 12px side padding;
+ * links 16px/24px semibold, underlined #0067b8; current page black, no underline.
+ * Items are blocks with an inline-block link, so on narrow screens a long last
+ * item wraps below its separator, as on the source.
+ */
+.breadcrumb {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 40px;
+  margin: -8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: block;
+  margin: 0 0 0 -16px;
+  padding: 0;
+}
+
+.breadcrumb li + li::before {
+  content: "/" / "";
+  padding: 0 12px 0 32px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.breadcrumb li > a,
+.breadcrumb li > span {
+  display: inline-block;
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+main .breadcrumb li > a:any-link {
+  color: #0067b8;
+  text-decoration: underline;
+}
+
+main .breadcrumb li > a:any-link:hover,
+main .breadcrumb li > a:any-link:focus-visible {
+  color: var(--link-hover-color);
+}
+
+main .breadcrumb li > [aria-current="page"],
+main .breadcrumb li > a[aria-current="page"]:any-link {
+  color: #000;
+  text-decoration: none;
+  pointer-events: none;
+}

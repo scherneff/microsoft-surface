@@ -1,0 +1,42 @@
+{
+  "variantName": "info-list",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-11-27T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.microsoft.com",
+    "originPage": "/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "comfortable",
+    "purpose": "key takeaways callout",
+    "imagePattern": "none",
+    "structure": "bordered rounded box with heading + bullet list"
+  },
+  "contentPattern": "One row, one cell: heading (\"In this article:\") + bullet list; links inside list items are kept.",
+  "options": [],
+  "memberVariantIds": [
+    "info-list"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/which-surface-laptop-is-best-for-you",
+        "screenshot": "migration-work/screenshot.png"
+      }
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-27T00:00:00.000Z"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "framed \"In this article\" / key-takeaways summaries mid-section"
+    ],
+    "notSuitableFor": [
+      "FAQ or expandable content (use accordion-faq)",
+      "footnotes (use bing-footnotes)"
+    ]
+  }
+}
