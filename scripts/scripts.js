@@ -312,7 +312,8 @@ const SURFACE_PRODUCT_FOLDERS = new RegExp('^(?:/content)?(?:/en-us/(?:surface/d
 async function loadSurfaceProductStyles(main) {
   const byTemplate = document.body.classList.contains('surface-product');
   const byFolder = SURFACE_PRODUCT_FOLDERS.test(window.location.pathname);
-  if (!byTemplate && !byFolder && !main.querySelector(':scope > div > .hero-product')) return;
+  const hero = main.querySelector(':scope > div > :is(.hero-product, .hero-product-new)');
+  if (!byTemplate && !byFolder && !hero) return;
   document.body.classList.add('surface-product');
   await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
 }
