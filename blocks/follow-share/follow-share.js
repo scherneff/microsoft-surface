@@ -43,8 +43,39 @@ function pageUrl() {
   return encodeURIComponent(`${origin}${pathname}${search}`);
 }
 
+/**
+ * Moves each icon that is not inside a link into its link. Editors such as Experience Workspace
+ * can deliver a linked image as an empty link next to the picture rather than wrapping it.
+ * Icons with no link nearby get a new link, matched to a network by their alt text.
+ */
+function attachLooseIcons(block) {
+  block.querySelectorAll('picture, img').forEach((icon) => {
+    if (icon.tagName === 'IMG' && icon.closest('picture')) return;
+    if (icon.closest('a')) return;
+    const holder = icon.closest('p') || icon.parentElement;
+    const candidates = [
+      holder.querySelector('a[href]'),
+      icon.previousElementSibling?.matches('a[href]') ? icon.previousElementSibling : null,
+      icon.nextElementSibling?.matches('a[href]') ? icon.nextElementSibling : null,
+      holder.previousElementSibling?.querySelector('a[href]:empty'),
+      holder.nextElementSibling?.querySelector('a[href]:empty'),
+    ];
+    let a = candidates.find((c) => c && !c.querySelector('picture, img'));
+    if (!a) {
+      const alt = (icon.querySelector?.('img') || icon).alt || '';
+      if (!NETWORKS.some((n) => n.hint.test(alt))) return;
+      a = document.createElement('a');
+      a.href = '#';
+      icon.before(a);
+    }
+    a.textContent = '';
+    a.append(icon);
+  });
+}
+
 export default function decorate(block) {
   if (block.querySelector(':scope > .follow-share-links')) return;
+  attachLooseIcons(block);
   const url = pageUrl();
 
   const heading = block.querySelector('h1, h2, h3, h4, h5, h6')
