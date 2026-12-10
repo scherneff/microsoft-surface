@@ -25,7 +25,12 @@ const hasMedia = (row) => !!row.querySelector('picture')
 /* the row's content as block-level elements: a single-line cell (bare text or link) gets a <p> */
 function rowElements(row) {
   return [...row.children].flatMap((cell) => {
-    const nodes = [...cell.childNodes].filter((n) => n.nodeType === Node.ELEMENT_NODE
+    // a cell that doesn't start with a paragraph or heading (e.g. the in-context editor's line
+    // boxes) is wrapped whole in one <p> by the block loader: read the lines inside it instead
+    const only = cell.children.length === 1 ? cell.firstElementChild : null;
+    const src = only && only.tagName === 'P' && only.querySelector(':scope > :is(div, p, h1, h2, h3, h4, h5, h6, ul, ol)')
+      ? only : cell;
+    const nodes = [...src.childNodes].filter((n) => n.nodeType === Node.ELEMENT_NODE
       || n.textContent.trim());
     if (!nodes.length) return [];
     if (nodes.every((n) => n.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.test(n.tagName))) {
@@ -34,7 +39,7 @@ function rowElements(row) {
     const p = document.createElement('p');
     // a wrapper the global button decoration added to the cell moves to the paragraph
     if (cell.classList.contains('button-container')) p.classList.add('button-container');
-    p.append(...cell.childNodes);
+    p.append(...src.childNodes);
     return [p];
   });
 }
@@ -57,8 +62,9 @@ const hasCtaLink = (row) => [...row.querySelectorAll('a[href]')]
 /*
  * The text row is free rich text: any number of headings, paragraphs and lists in any order.
  * Each element is marked as text, so none of it ever goes into the bottom pill (only rows 4-6
- * do); hero-product's layout puts everything up to the last H1/H2 in the heading group and the
- * rest in the description, in order (scripts/hero-product.js, buildFreeText).
+ * do); hero-product's layout places and styles each line by its level: H1 and H2 as the
+ * product name and display headline, everything else as the description, in order
+ * (scripts/hero-product.js, buildFreeText).
  */
 function textElements(row) {
   return rowElements(row).map((el) => {

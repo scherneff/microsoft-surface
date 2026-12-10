@@ -157,21 +157,23 @@ function buildBuyBar(buy) {
 
 /**
  * Free text (hero-product-new's text row, its elements marked data-hero-part="text"): any number
- * of headings, paragraphs and lists, none of which ever goes into the buy bar. Everything up to
- * the last H1/H2 is the heading group (product name, display line); the rest is the description,
- * one lead block holding every element in order. Without an H1/H2 the heading group is the
- * text's leading headings (the image-description layout). The buy bar only gets the elements
- * marked data-hero-part="buy".
+ * of headings, paragraphs and lists. Each line is placed and styled by its own level, wherever it
+ * is in the row: H1 and H2 lines form the heading group (product name, display line); every
+ * other line (H3-H6, paragraphs, lists) is the description, in order, in the description style.
+ * None of it ever goes into the buy bar, which only gets the elements marked
+ * data-hero-part="buy".
  */
 function buildFreeText(content, children) {
   const text = children.filter((el) => el.dataset.heroPart === 'text');
   const buy = children.filter((el) => el.dataset.heroPart === 'buy');
-  const isHeading = (el) => /^H[1-6]$/.test(el.tagName);
-  let split = -1;
-  text.forEach((el, i) => { if (/^H[12]$/.test(el.tagName)) split = i; });
-  if (split < 0) while (split + 1 < text.length && isHeading(text[split + 1])) split += 1;
-  const headingEls = text.slice(0, split + 1);
-  const leadEls = text.slice(split + 1);
+  // the in-context editor boxes each line (div.prosemirror-editor > div.ProseMirror > h2) and
+  // rebuilds the block from those boxes while editing: judge a box by the line(s) it holds, so
+  // the headline keeps its place and size as text is added
+  const lines = (el) => (/^(H[1-6]|P|UL|OL)$/.test(el.tagName) ? [el]
+    : [...el.querySelectorAll('h1, h2, h3, h4, h5, h6, p, ul, ol')]);
+  const isHeadline = (el) => lines(el).some((line) => /^H[12]$/.test(line.tagName));
+  const headingEls = text.filter(isHeadline);
+  const leadEls = text.filter((el) => !isHeadline(el));
   if (headingEls.length) {
     const heading = document.createElement('div');
     heading.className = 'hero-product-heading';

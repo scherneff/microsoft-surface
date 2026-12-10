@@ -14,14 +14,14 @@ Model: `standalone`
 | --- | --- |
 | 1. Media | A link to the desktop video, optionally a second link to the mobile video, and optionally a poster image |
 | 2. Top pill | One link, shown as a pill at the top of the hero (a footnote `*` can be superscript) |
-| 3. Text | Free rich text, any number of lines in any mix of headings, paragraphs and lists. Everything up to the last heading 1 or 2 is the headline group (e.g. product name as heading 1, display line as heading 2); everything after it is the description, in order, in the description style. None of it goes into the bottom pill |
+| 3. Text | Free rich text, any number of lines in any mix of headings, paragraphs and lists. Each line takes its style from its own level, wherever it is in the row: heading 1 is the product name, heading 2 the large display headline (both shown above the description), and every other line (headings 3-6, paragraphs, lists) is the description, in order, in the description style. None of it goes into the bottom pill |
 | 4. Pill title | The bottom pill's title, e.g. the product name (shown on desktop only, like hero-product) |
 | 5. Price | The price, e.g. `$1,199.99` |
 | 6. Call to action | The button link; **bold** for the primary (white) button |
 
 Rows are recognised by their content, so any row can be left out without shifting the others.
-With no product name (heading 1) and no call to action, the hero is a full-bleed "image description"
-like hero-product's.
+With no product name (heading 1) and no call to action, the hero uses hero-product's full-bleed
+"image description" layout; as everywhere in this block, a heading 3 there looks like description text.
 
 Video links can be `.mp4` / `.webm` / `.mov` files or Dynamic Media delivery URLs (see
 hero-product). With two links the second plays on mobile; with one delivery URL, mobile gets
