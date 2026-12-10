@@ -136,6 +136,61 @@ function decoratePromo(promo) {
   promo.classList.add('hero-product-promo');
 }
 
+/* the buy bar (pill): product name (desktop only), price and CTA */
+function buildBuyBar(buy) {
+  const bar = document.createElement('div');
+  bar.className = 'hero-product-buybar';
+  buy.forEach((el) => {
+    if (hasCta(el)) el.classList.add('hero-product-cta');
+    bar.append(el);
+  });
+  // a leading non-CTA item is the product name (desktop only), the next one the price;
+  // named here so the layout doesn't depend on position (the editor boxes each paragraph)
+  const [name, price] = bar.children;
+  const named = bar.querySelector('.hero-product-name, .hero-product-price');
+  if (!named && name && !name.classList.contains('hero-product-cta')) {
+    name.classList.add('hero-product-name');
+    if (price && !price.classList.contains('hero-product-cta')) price.classList.add('hero-product-price');
+  }
+  return bar;
+}
+
+/**
+ * Free text (hero-product-new's text row, its elements marked data-hero-part="text"): any number
+ * of headings, paragraphs and lists, none of which ever goes into the buy bar. Everything up to
+ * the last H1/H2 is the heading group (product name, display line); the rest is the description,
+ * one lead block holding every element in order. Without an H1/H2 the heading group is the
+ * text's leading headings (the image-description layout). The buy bar only gets the elements
+ * marked data-hero-part="buy".
+ */
+function buildFreeText(content, children) {
+  const text = children.filter((el) => el.dataset.heroPart === 'text');
+  const buy = children.filter((el) => el.dataset.heroPart === 'buy');
+  const isHeading = (el) => /^H[1-6]$/.test(el.tagName);
+  let split = -1;
+  text.forEach((el, i) => { if (/^H[12]$/.test(el.tagName)) split = i; });
+  if (split < 0) while (split + 1 < text.length && isHeading(text[split + 1])) split += 1;
+  const headingEls = text.slice(0, split + 1);
+  const leadEls = text.slice(split + 1);
+  if (headingEls.length) {
+    const heading = document.createElement('div');
+    heading.className = 'hero-product-heading';
+    heading.append(...headingEls);
+    content.append(heading);
+  }
+  if (!leadEls.length && !buy.length) return;
+  const body = document.createElement('div');
+  body.className = 'hero-product-body';
+  if (leadEls.length) {
+    const lead = document.createElement('div');
+    lead.className = 'hero-product-lead hero-product-text';
+    lead.append(...leadEls);
+    body.append(lead);
+  }
+  if (buy.length) body.append(buildBuyBar(buy));
+  content.append(body);
+}
+
 function buildContent(block) {
   const content = document.createElement('div');
   content.className = 'hero-product-content';
@@ -145,6 +200,11 @@ function buildContent(block) {
   content.append(...nodes);
 
   const children = [...content.children];
+  // hero-product-new marks its free text and buy-bar parts: lay those out as marked
+  if (children.some((el) => el.dataset.heroPart === 'text')) {
+    buildFreeText(content, children);
+    return content;
+  }
   const firstHeading = children.findIndex((el) => /^H[1-6]$/.test(el.tagName));
 
   // promo pill: a link-only paragraph before the first heading
@@ -181,23 +241,7 @@ function buildContent(block) {
       lead.classList.add('hero-product-lead');
       body.append(lead);
     }
-    if (buy.length) {
-      const bar = document.createElement('div');
-      bar.className = 'hero-product-buybar';
-      buy.forEach((el) => {
-        if (hasCta(el)) el.classList.add('hero-product-cta');
-        bar.append(el);
-      });
-      // a leading non-CTA item is the product name (desktop only), the next one the price;
-      // named here so the layout doesn't depend on position (the editor boxes each paragraph)
-      const [name, price] = bar.children;
-      const named = bar.querySelector('.hero-product-name, .hero-product-price');
-      if (!named && name && !name.classList.contains('hero-product-cta')) {
-        name.classList.add('hero-product-name');
-        if (price && !price.classList.contains('hero-product-cta')) price.classList.add('hero-product-price');
-      }
-      body.append(bar);
-    }
+    if (buy.length) body.append(buildBuyBar(buy));
     content.append(body);
   }
   return content;

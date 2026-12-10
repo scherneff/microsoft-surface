@@ -6,7 +6,8 @@ import { isVideoLink } from '../../scripts/video.js';
  * with its `sans` option) with one part per row:
  *   1 media        video link(s) (desktop, then mobile), optional poster picture
  *   2 promo        the top pill: a link, or text with inline links (e.g. offer + "See terms")
- *   3 text         free text: product name (H1), headline (H2), description (H3 or paragraph)
+ *   3 text         free rich text, any number of lines: e.g. product name (H1), headline (H2),
+ *                  then any mix of paragraphs, headings and lists as the description
  *   4 pill title   the bottom pill's title (desktop only, like hero-product)
  *   5 price        the price
  *   6 CTA          the call-to-action link
@@ -53,16 +54,16 @@ const isPrice = (row) => {
 const hasCtaLink = (row) => [...row.querySelectorAll('a[href]')]
   .some((a) => !a.closest('sup') && !isVideoLink(a));
 
-/* the description: a heading after the headline (authored as H3) reads as a paragraph */
+/*
+ * The text row is free rich text: any number of headings, paragraphs and lists in any order.
+ * Each element is marked as text, so none of it ever goes into the bottom pill (only rows 4-6
+ * do); hero-product's layout puts everything up to the last H1/H2 in the heading group and the
+ * rest in the description, in order (scripts/hero-product.js, buildFreeText).
+ */
 function textElements(row) {
-  const els = rowElements(row);
-  const headings = els.filter((el) => /^H[1-6]$/.test(el.tagName));
-  const headline = headings.find((h) => /^H[12]$/.test(h.tagName));
-  return els.map((el) => {
-    if (!headline || el.tagName !== 'H3' || els.indexOf(el) < els.indexOf(headline)) return el;
-    const p = document.createElement('p');
-    p.append(...el.childNodes);
-    return p;
+  return rowElements(row).map((el) => {
+    el.dataset.heroPart = 'text';
+    return el;
   });
 }
 

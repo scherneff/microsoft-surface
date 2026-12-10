@@ -14,7 +14,7 @@ Model: `standalone`
 | --- | --- |
 | 1. Media | A link to the desktop video, optionally a second link to the mobile video, and optionally a poster image |
 | 2. Top pill | One link, shown as a pill at the top of the hero (a footnote `*` can be superscript) |
-| 3. Text | Free text: the product name (heading 1), the headline (heading 2) and the description (heading 3 or a paragraph) |
+| 3. Text | Free rich text, any number of lines in any mix of headings, paragraphs and lists. Everything up to the last heading 1 or 2 is the headline group (e.g. product name as heading 1, display line as heading 2); everything after it is the description, in order, in the description style. None of it goes into the bottom pill |
 | 4. Pill title | The bottom pill's title, e.g. the product name (shown on desktop only, like hero-product) |
 | 5. Price | The price, e.g. `$1,199.99` |
 | 6. Call to action | The button link; **bold** for the primary (white) button |

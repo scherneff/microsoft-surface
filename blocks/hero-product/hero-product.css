@@ -240,6 +240,28 @@ main > .section.hero-product-container:is(.section.hero-product-container) {
   font-size: 0.75em;
 }
 
+/* free-text description (hero-product-new's text row): any number of paragraphs, headings and
+   lists, stacked with a small gap (a flex gap, so it holds when the editor boxes each line);
+   headings keep their level but take the description's type, like the one-paragraph lead */
+.hero-product .hero-product-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.hero-product .hero-product-text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+
+.hero-product .hero-product-text :is(ul, ol) {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
 .hero-product .hero-product-buybar {
   display: flex;
   align-items: center;
