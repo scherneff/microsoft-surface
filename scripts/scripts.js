@@ -232,12 +232,12 @@ export function decorateMain(main) {
 }
 
 /**
- * Surface product pages (a hero-product block) keep the dark Surface design they were
- * migrated with: flags body.surface-product and loads its page-scoped stylesheet.
+ * Surface product pages (a hero-product or hero-product-new block) keep the dark Surface design
+ * they were migrated with: flags body.surface-product and loads its page-scoped stylesheet.
  * @param {Element} main The main element
  */
 async function loadSurfaceProductStyles(main) {
-  if (!main.querySelector(':scope > div > .hero-product')) return;
+  if (!main.querySelector(':scope > div > :is(.hero-product, .hero-product-new)')) return;
   document.body.classList.add('surface-product');
   await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
 }
