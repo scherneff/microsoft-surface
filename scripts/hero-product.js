@@ -92,7 +92,18 @@ function buildMedia(block) {
   // second link on mobile; one delivery URL is smart-cropped there instead (scripts/video.js)
   const src = pickVideoUrl(urls, !isDesktop);
   // the `sans` hero plays once and holds its last frame; the toggle restarts it
-  const video = buildVideo(src, !block.classList.contains('sans'));
+  const sans = block.classList.contains('sans');
+  const video = buildVideo(src, !sans);
+  if (sans) {
+    // ...but only where its `sans` look applies (a light section); in a dark section it has the
+    // default look and loops like it. Checked when the video ends, since the in-context editor
+    // decorates the block away from its section.
+    video.addEventListener('ended', () => {
+      if (block.closest('.section.light')) return;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+  }
   // a Dynamic Media video without an authored poster uses the asset's thumbnail
   const dm = dynamicMediaVideo(src);
   if (dm && !picture) {

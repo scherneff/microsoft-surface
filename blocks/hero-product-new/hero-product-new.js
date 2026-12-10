@@ -147,14 +147,11 @@ export default function decorate(block) {
   // hero-product's styles key on its block, wrapper and section classes
   block.classList.add('hero-product');
   // the product hero always has hero-product's `sans` look and behaviour (Segoe Sans headline,
-  // frosted top pill, light scrim, video that plays once): there is no separate variant. In a
-  // dark section it has the default look instead (Surface Laptop Ultra: mono display line,
-  // outlined pill, 50% scrim, looping video) — the section style decides, as for hero-product.
+  // frosted top pill, light scrim, video that plays once): there is no separate variant. The
+  // section decides the rest in CSS and at play time, not here: in a dark section the `sans`
+  // styles don't apply (Surface Laptop Ultra look) and the video loops. (The in-context editor
+  // decorates the block detached from its section, so the section can't be read at this point.)
   // A hero with no product name and no CTA is the "image description" and keeps its own look.
-  const isProductHero = !!cell.querySelector('h1') || !!cta;
-  const inLightSection = !block.closest('.section') || !!block.closest('.section.light');
-  block.classList.toggle('sans', isProductHero && inLightSection);
-  block.parentElement?.classList.add('hero-product-wrapper');
-  block.closest('.section')?.classList.add('hero-product-container');
+  block.classList.toggle('sans', !!cell.querySelector('h1') || !!cta);
   decorateHeroProduct(block);
 }
