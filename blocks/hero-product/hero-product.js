@@ -240,6 +240,7 @@ function animateText(block, content, promo) {
   observe(block);
 }
 
+/* the hero's layout and behaviour are shared with hero-product-new (scripts/hero-product.js) */
 export default function decorate(block) {
   const found = findPromoRow(block);
   const promo = found?.row;

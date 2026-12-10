@@ -1,0 +1,5 @@
+/*
+ * hero-product-new uses hero-product's design unchanged: its script adds the hero-product block,
+ * wrapper and section classes, and these styles come from hero-product's stylesheet.
+ */
+@import url('../hero-product/hero-product.css');
