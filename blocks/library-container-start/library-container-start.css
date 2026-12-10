@@ -1,0 +1,4 @@
+/* block library marker for the Document Authoring Library panel, never shown on the page */
+.library-container-start {
+  display: none;
+}

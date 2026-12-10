@@ -115,6 +115,49 @@ main > .section.quote-spotlight-container {
   margin: 0;
 }
 
+/* the card's buttons (e.g. "Watch now"): outlined frosted pills, as on Surface Laptop Ultra */
+.quote-spotlight .quote-spotlight-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quote-spotlight .quote-spotlight-action:any-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 24px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quote-spotlight .quote-spotlight-action:hover {
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+.quote-spotlight .quote-spotlight-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* dark sections (style dark or dark-grey, or a dark theme): the Surface Laptop Ultra look — a
+   mono uppercase display title (light sections keep the sans title) */
+:where(.section:not(.light)) .quote-spotlight .quote-spotlight-heading > :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--display-font-family);
+  text-transform: uppercase;
+}
+
 /* product mini-card: thumbnail | name + price | Buy */
 .quote-spotlight .quote-spotlight-product {
   display: flex;
@@ -249,6 +292,16 @@ main > .section.quote-spotlight-container {
 
   .quote-spotlight .quote-spotlight-product-actions {
     align-self: center;
+  }
+
+  /* dark sections: the photo fades to black from the left behind the title and card */
+  :where(.section:not(.light)) .quote-spotlight .quote-spotlight-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, #000 25%, rgb(0 0 0 / 0%) 60%);
+    opacity: 0.7;
+    pointer-events: none;
   }
 }
 

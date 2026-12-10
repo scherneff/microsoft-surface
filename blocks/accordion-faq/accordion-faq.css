@@ -180,23 +180,39 @@
   line-height: 1.4;
 }
 
+/* 24px between paragraphs, written without sibling selectors so it also holds in the
+   Experience Workspace editor (each paragraph sits in its own editor wrapper there) */
 .accordion-faq .accordion-faq-item-body p {
-  margin: 0;
+  margin: 24px 0 0;
   line-height: 1.4;
 }
 
-.accordion-faq .accordion-faq-item-body p + p {
-  margin-top: 24px;
+.accordion-faq .accordion-faq-item-body p:first-child,
+.accordion-faq .accordion-faq-item-body .prosemirror-editor:first-child p {
+  margin-top: 0;
 }
 
+/* a list sits right under its lead-in paragraph; the -8px collapses with the next
+   paragraph's 24px top margin to keep 16px after the list */
 .accordion-faq .accordion-faq-item-body ul {
-  margin: 0 0 16px;
+  margin: 0 0 -8px;
   padding-left: 40px;
   line-height: 24px;
 }
 
-.accordion-faq .accordion-faq-item-body ul:last-child {
+.accordion-faq .accordion-faq-item-body ul:last-child,
+.accordion-faq .accordion-faq-item-body .prosemirror-editor:last-child ul {
   margin-bottom: 0;
+}
+
+/* editor: every paragraph and list is the only child of its own wrapper, so the spacing
+   above keys on the wrapper's position instead */
+.accordion-faq .accordion-faq-item-body .prosemirror-editor:not(:first-child) p {
+  margin-top: 24px;
+}
+
+.accordion-faq .accordion-faq-item-body .prosemirror-editor:not(:last-child) ul {
+  margin-bottom: -8px;
 }
 
 .accordion-faq .accordion-faq-item-body li {
@@ -226,6 +242,17 @@
   .accordion-faq .accordion-faq-item-label {
     font-size: 20px;
   }
+}
+
+/* Surface pages outside a light section (a dark section or a page-wide dark theme): the same
+   FAQ, light on dark */
+:where(body.surface-product) main .section:not(.light) .accordion-faq {
+  --light-text-color: #fff;
+  --keyline-color: #3b3b3b;
+}
+
+:where(body.surface-product) main .section:not(.light) .accordion-faq .accordion-faq-item-body {
+  color: #d2d2d2;
 }
 
 /* smooth open/close, like the source: the answer's grid row animates 0fr <-> 1fr */

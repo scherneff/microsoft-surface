@@ -37,13 +37,15 @@ function optimize(picture, widths) {
   return picture;
 }
 
-/** row type: background (pictures only), product (image + text or a link), heading, or quotation */
+/**
+ * row type: background (pictures only), product (image + text, with or without a link),
+ * heading, or quotation (text, and link-only paragraphs that become the card's buttons)
+ */
 function classify(row) {
   const pictures = row.querySelectorAll('picture');
   const text = hasText(row);
   if (pictures.length && !text) return 'background';
-  const links = [...row.querySelectorAll('a[href]')].filter((a) => !a.closest('sup'));
-  if (links.length || (pictures.length && text)) return 'product';
+  if (pictures.length && text) return 'product';
   const nodes = [...row.children].flatMap(cellNodes);
   if (nodes.length && nodes.every(isHeading)) return 'heading';
   return 'quotation';
@@ -69,13 +71,31 @@ function buildMedia(rows) {
   return media;
 }
 
+/** the card's buttons (e.g. "Watch now"): outlined pills, not the global button style */
+function buildActions(paragraphs) {
+  const actions = document.createElement('div');
+  actions.className = 'quote-spotlight-quote-actions';
+  paragraphs.forEach((p) => {
+    p.querySelectorAll('a').forEach((a) => {
+      a.classList.remove('button', 'primary', 'secondary');
+      a.classList.add('quote-spotlight-action');
+      actions.append(a);
+    });
+  });
+  return actions;
+}
+
 function buildQuote(rows) {
   const figure = document.createElement('figure');
   figure.className = 'quote-spotlight-quote';
   const blockquote = document.createElement('blockquote');
   const caption = document.createElement('figcaption');
+  const actionParagraphs = [];
 
   rows.forEach((row) => {
+    // link-only paragraphs are the card's buttons, never quote text or attribution
+    [...row.children].flatMap(cellNodes).filter((el) => !el.closest('blockquote') && isLinkOnly(el))
+      .forEach((el) => { actionParagraphs.push(el); el.remove(); });
     const cells = [...row.children];
     const authored = row.querySelector('blockquote');
     if (authored) {
@@ -108,6 +128,7 @@ function buildQuote(rows) {
   if (!hasText(blockquote)) return null;
   figure.append(blockquote);
   if (hasText(caption)) figure.append(caption);
+  if (actionParagraphs.length) figure.append(buildActions(actionParagraphs));
   return figure;
 }
 

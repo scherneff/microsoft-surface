@@ -1,7 +1,8 @@
 /*
  * Surface product pages (e.g. /en-us/surface/devices/surface-laptop-ultra): the dark Surface
  * design these pages were migrated with, before the auto-migrated www site replaced the
- * site-wide styles. Loaded by scripts.js only on pages with a hero-product block, and scoped
+ * site-wide styles. Loaded by scripts.js only on pages with a hero-product block or with
+ * "template: surface-product" in their metadata, and scoped
  * to `body.surface-product main`, so the www/bing/support pages, header and footer are untouched.
  * Rules keep the original site-wide specificity (`:where()` scope), which the blocks were built
  * against; only the tokens and the www default-content override are more specific.
@@ -369,6 +370,14 @@ body.surface-product main {
 
 :where(body.surface-product) main .section.light.light-grey {
   background-color: var(--light-grey-color, #f5f5f7);
+}
+
+/* dark background tint (dark sections only, ignored when the section or page is light):
+   cards that use the elevated dark grey step up one shade so they stay visible on it */
+:where(body.surface-product) main .section.dark-grey:not(.light) {
+  --elevated-color: #262626;
+
+  background-color: var(--dark-grey-color, #1a1a1a);
 }
 
 /* light sections and CTA sections use sans headlines */

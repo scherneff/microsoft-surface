@@ -11,6 +11,17 @@
   color: inherit;
 }
 
+/* Surface pages outside a light section (a dark or dark-grey section, or a page-wide dark
+   theme): the pinned label column and the row rules follow the dark background */
+:where(body.surface-product) main > .section:not(.light) .table-compare {
+  --table-compare-rule: rgb(255 255 255 / 20%);
+  --table-compare-surface: var(--dark-color, #000);
+}
+
+:where(body.surface-product) main > .section.dark-grey:not(.light) .table-compare {
+  --table-compare-surface: var(--dark-grey-color, #1a1a1a);
+}
+
 /* narrow screens: the table bleeds to the viewport edges and scrolls sideways,
    the label column stays pinned */
 .table-compare .table-compare-scroll {
@@ -37,6 +48,7 @@
     + var(--table-compare-columns, 3) * (var(--table-compare-column-min) + var(--table-compare-gap)));
   border-collapse: collapse;
   border-spacing: 0;
+  color: inherit;
   font-size: var(--body-font-size-m, 16px);
   line-height: 1.5;
   text-align: start;
@@ -302,13 +314,21 @@
   line-height: 28px;
 }
 
-.table-compare.specs dd p {
-  margin: 0;
-}
-
-.table-compare.specs dd p + p,
+/* 12px between paragraphs and before lists, written without sibling selectors so it also
+   holds in the Experience Workspace editor (each paragraph sits in its own wrapper there) */
+.table-compare.specs dd p,
 .table-compare.specs dd :is(ul, ol) {
   margin: 12px 0 0;
+}
+
+.table-compare.specs dd p:first-child,
+.table-compare.specs dd .prosemirror-editor:first-child p {
+  margin-top: 0;
+}
+
+/* editor: every paragraph is the only child of its own wrapper, so key on the wrapper */
+.table-compare.specs dd .prosemirror-editor:not(:first-child) p {
+  margin-top: 12px;
 }
 
 .table-compare.specs dd sup {

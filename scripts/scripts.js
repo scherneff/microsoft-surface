@@ -216,28 +216,103 @@ function decorateFootnotes(main) {
   });
 }
 
+const SURFACE_LIGHT_STYLES = ['light', 'dune', 'light-grey'];
+
+/** The first "light" or "dark" in a theme value ("dark, light" is dark), else ''. */
+function readSurfaceTheme(value) {
+  return String(value || '').toLowerCase().split(',').map((t) => t.trim())
+    .find((t) => t === 'light' || t === 'dark') || '';
+}
+
+/** The section style a Surface section gets when its Section Metadata sets no style or theme */
+const SURFACE_DEFAULT_STYLES = ['light', 'dune', 'centered'];
+
 /**
- * Decorates the main element.
+ * The sections whose Section Metadata sets a style or a theme, read before decoration: Edge
+ * Delivery serves those as classes / a data-theme attribute on the section, while the local
+ * preview and the editor still have the section-metadata table.
+ * @param {Element} main The main element (undecorated)
+ * @returns {Set<Element>} the styled sections
+ */
+function findStyledSections(main) {
+  return new Set([...main.querySelectorAll(':scope > div')].filter((section) => section.classList.length
+    || section.dataset.theme
+    || [...section.querySelectorAll(':scope > div.section-metadata')].some((table) => {
+      const meta = readBlockConfig(table);
+      return meta.style || meta.theme;
+    })));
+}
+
+/**
+ * Themes for Surface product pages. A page theme ("theme: light" or "theme: dark" in the page
+ * metadata) applies to every section, whatever the section's own metadata says. Without one,
+ * each section follows its Section Metadata: a "theme" row (light / dark), else its "style",
+ * and a section that sets neither gets SURFACE_DEFAULT_STYLES (light, dune, centered).
+ * Light-tinted sections (dune, light-grey) keep their tint under a light theme. Runs before
+ * the blocks are decorated, since some blocks lay out differently in light sections.
+ * @param {Element} main The main element (after section metadata is applied)
+ * @param {Set<Element>} styled The sections whose metadata sets a style or theme
+ */
+function applySurfaceTheme(main, styled) {
+  const pageTheme = readSurfaceTheme(getMetadata('theme'));
+  main.querySelectorAll(':scope > .section').forEach((section) => {
+    if (!styled.has(section)) section.classList.add(...SURFACE_DEFAULT_STYLES);
+    const theme = pageTheme || readSurfaceTheme(section.dataset.theme);
+    if (theme === 'light') {
+      section.classList.remove('dark');
+      section.classList.add('light');
+    } else if (theme === 'dark') {
+      section.classList.remove(...SURFACE_LIGHT_STYLES);
+      section.classList.add('dark');
+    }
+  });
+}
+
+/**
+ * Decorates the main element. On a Surface product page, the page's own main (not a fragment,
+ * which is decorated off-page) also gets the Surface section default and themes here, so they
+ * apply again whenever the editor re-renders and re-decorates the page.
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  const surfacePage = main.isConnected && document.body.classList.contains('surface-product');
+  const styledSections = surfacePage ? findStyledSections(main) : null;
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSectionMetadata(main);
+  if (surfacePage) applySurfaceTheme(main, styledSections);
   decorateFootnotes(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
 
+/** Surface blocks: their library pages (docs/library/blocks/<block>) show the Surface design */
+const SURFACE_LIBRARY_BLOCKS = [
+  'accordion-faq', 'accordion-media', 'cards-bento', 'cards-feature', 'cards-product', 'cards-specs',
+  'carousel-scroll', 'hero-product', 'quote-spotlight', 'scroll-video', 'table-compare', 'tabs-media',
+];
+
 /**
- * Surface product pages (a hero-product or hero-product-new block) keep the dark Surface design
- * they were migrated with: flags body.surface-product and loads its page-scoped stylesheet.
+ * Pages that always get the Surface design, with no metadata needed: everything in the
+ * /en-us/surface/devices/ and /en-us/hol/ folders, and the Surface blocks' library pages. The
+ * optional /content prefix is the local preview's path for the same pages.
+ */
+const SURFACE_PRODUCT_FOLDERS = new RegExp('^(?:/content)?(?:/en-us/(?:surface/devices|hol)/'
+  + `|/docs/library/blocks/(?:${SURFACE_LIBRARY_BLOCKS.join('|')})$)`);
+
+/**
+ * Surface product pages keep the Surface design they were migrated with: flags
+ * body.surface-product and loads its page-scoped stylesheet. A page gets it when it lives in
+ * one of the SURFACE_PRODUCT_FOLDERS, has a hero-product block, or has
+ * "template: surface-product" in its metadata.
  * @param {Element} main The main element
  */
 async function loadSurfaceProductStyles(main) {
-  if (!main.querySelector(':scope > div > :is(.hero-product, .hero-product-new)')) return;
+  const byTemplate = document.body.classList.contains('surface-product');
+  const byFolder = SURFACE_PRODUCT_FOLDERS.test(window.location.pathname);
+  if (!byTemplate && !byFolder && !main.querySelector(':scope > div > .hero-product')) return;
   document.body.classList.add('surface-product');
   await loadCSS(`${window.hlx.codeBasePath}/styles/surface-product.css`);
 }
@@ -257,9 +332,11 @@ async function loadEager(doc) {
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
     decorateMain(main);
-    // section headings and copy animate in as they scroll into view (set up before the first
-    // paint, so nothing shows and then hides)
-    if (document.body.classList.contains('surface-product')) decorateInview(main);
+    if (document.body.classList.contains('surface-product')) {
+      // section headings and copy animate in as they scroll into view (set up before the
+      // first paint, so nothing shows and then hides)
+      decorateInview(main);
+    }
     const firstSection = loadSection(main.querySelector('.section'), waitForFirstImage);
     await surfaceProductStyles;
     document.body.classList.add('appear');
