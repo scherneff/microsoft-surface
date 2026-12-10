@@ -2,10 +2,10 @@ import decorateHeroProduct from '../../scripts/hero-product.js';
 import { isVideoLink } from '../../scripts/video.js';
 
 /*
- * hero-product-new: the Surface product hero (same layout, design and behaviour as hero-product)
- * with one part per row:
+ * hero-product-new: the Surface product hero (the layout, design and behaviour of hero-product
+ * with its `sans` option) with one part per row:
  *   1 media        video link(s) (desktop, then mobile), optional poster picture
- *   2 promo        the top pill link
+ *   2 promo        the top pill: a link, or text with inline links (e.g. offer + "See terms")
  *   3 text         free text: product name (H1), headline (H2), description (H3 or paragraph)
  *   4 pill title   the bottom pill's title (desktop only, like hero-product)
  *   5 price        the price
@@ -101,8 +101,9 @@ export default function decorate(block) {
   const after = textIndex < 0 ? [] : rows.slice(textIndex + 1);
 
   const media = before.filter(hasMedia);
-  // the promo row is kept as it is, so an in-context editor edits it in place
-  const promo = before.find((row) => !hasMedia(row) && isLinkRow(row));
+  // the promo row (a link, or text with inline links) is kept as it is, so an in-context editor
+  // edits it in place; hero-product's code tells the two apart
+  const promo = before.find((row) => !hasMedia(row) && rowText(row));
 
   // bottom pill: the CTA is the row with a link; of the others the price is the one that reads as
   // a price, the title the other one (either may be omitted)
@@ -138,6 +139,14 @@ export default function decorate(block) {
 
   // hero-product's styles key on its block, wrapper and section classes
   block.classList.add('hero-product');
+  // the product hero always has hero-product's `sans` look and behaviour (Segoe Sans headline,
+  // frosted top pill, light scrim, video that plays once): there is no separate variant. In a
+  // dark section it has the default look instead (Surface Laptop Ultra: mono display line,
+  // outlined pill, 50% scrim, looping video) — the section style decides, as for hero-product.
+  // A hero with no product name and no CTA is the "image description" and keeps its own look.
+  const isProductHero = !!cell.querySelector('h1') || !!cta;
+  const inLightSection = !block.closest('.section') || !!block.closest('.section.light');
+  block.classList.toggle('sans', isProductHero && inLightSection);
   block.parentElement?.classList.add('hero-product-wrapper');
   block.closest('.section')?.classList.add('hero-product-container');
   decorateHeroProduct(block);

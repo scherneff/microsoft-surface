@@ -1,9 +1,10 @@
 # hero-product-new
 
 The Surface product **hero** with one part per row. It looks and behaves exactly like
-[hero-product](../hero-product/README.md) (same layout, design, animations, background video and
-play/pause button); only the authoring table differs. A page that starts with this block gets the
-Surface product design.
+[hero-product](../hero-product/README.md) with its `sans` option (Surface Laptop): Segoe Sans
+headline, borderless frosted top pill, light scrim, and a background video that plays once (the
+play/pause button restarts it). Only the authoring table differs, and there is no variant to pick.
+A page that starts with this block gets the Surface product design.
 
 ## Authoring (Document Authoring)
 
@@ -28,8 +29,11 @@ hero-product). With two links the second plays on mobile; with one delivery URL,
 
 ## Supported variations
 
-- `sans`: as hero-product's `sans` — Segoe Sans headline, borderless frosted top pill, lighter scrim,
-  and a background video that plays once (the play/pause button restarts it).
+None: the block always has the look above. (hero-product's `sans` option is built in.)
+
+The section style decides the look, as for hero-product: in a section styled `dark` the hero has the
+Surface Laptop Ultra look instead (mono display headline, outlined top pill, 50% scrim, solid dark
+play/pause button, looping video). The block library shows both, light and dark.
 
 ## How it works
 

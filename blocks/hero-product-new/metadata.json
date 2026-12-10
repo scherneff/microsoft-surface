@@ -9,15 +9,13 @@
     "imagePattern": "background-video",
     "structure": "video + top pill + headings/description + pill title + price + cta (one part per row)"
   },
-  "contentPattern": "Row 1: background video link(s) (desktop, then mobile) + optional poster image. Row 2: top pill link. Row 3: free text - H1 product name, H2 headline, H3 or paragraph description. Row 4: bottom pill title. Row 5: price. Row 6: CTA link (bold = primary). Same layout and design as hero-product.",
+  "contentPattern": "Row 1: background video link(s) (desktop, then mobile) + optional poster image. Row 2: top pill link. Row 3: free text - H1 product name, H2 headline, H3 or paragraph description. Row 4: bottom pill title. Row 5: price. Row 6: CTA link (bold = primary). Same layout and design as hero-product with its sans option (built in, no variants).",
   "usage": {
     "pagesUsing": [],
     "reuseCount": 0,
     "lastUsed": null
   },
-  "options": [
-    "sans"
-  ],
+  "options": [],
   "memberVariantIds": [
     "hero-product-new"
   ]
