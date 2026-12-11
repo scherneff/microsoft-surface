@@ -159,6 +159,27 @@ function buildToggle(block) {
  */
 let accordionCount = 0;
 
+/* an item's heading as its toggle: the heading keeps its element (and the editor's index
+   attributes); its text moves into a button with the + / x icon */
+function mountTitle(heading, buttonId, panelId) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'carousel-scroll-accordion-toggle';
+  button.id = buttonId;
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', panelId);
+  const title = document.createElement('span');
+  title.className = 'carousel-scroll-accordion-title';
+  title.append(...heading.childNodes);
+  const icon = document.createElement('span');
+  icon.className = 'carousel-scroll-accordion-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(title, icon);
+  heading.replaceChildren(button);
+  heading.classList.add('carousel-scroll-accordion-heading');
+  return button;
+}
+
 function decorateAccordion(block) {
   accordionCount += 1;
   const uid = `carousel-scroll-accordion-${accordionCount}`;
@@ -203,21 +224,7 @@ function decorateAccordion(block) {
       || contentCell.querySelector('p') || document.createElement('h3');
     const buttonId = `${uid}-${i}-button`;
     const panelId = `${uid}-${i}-panel`;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'carousel-scroll-accordion-toggle';
-    button.id = buttonId;
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-controls', panelId);
-    const title = document.createElement('span');
-    title.className = 'carousel-scroll-accordion-title';
-    title.append(...heading.childNodes);
-    const icon = document.createElement('span');
-    icon.className = 'carousel-scroll-accordion-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    button.append(title, icon);
-    heading.replaceChildren(button);
-    heading.classList.add('carousel-scroll-accordion-heading');
+    const button = mountTitle(heading, buttonId, panelId);
 
     const body = document.createElement('div');
     body.className = 'carousel-scroll-accordion-body';
@@ -241,7 +248,7 @@ function decorateAccordion(block) {
     item.append(heading, panel);
     list.append(item);
     return {
-      item, button, panel, slot, media, video,
+      item, button, buttonId, panelId, panel, slot, media, video,
     };
   });
 
@@ -296,9 +303,25 @@ function decorateAccordion(block) {
     syncToggle();
   };
 
-  items.forEach(({ button, video }, i) => {
-    button.addEventListener('click', () => setOpen(open === i ? -1 : i));
-    if (video) ['play', 'pause', 'ended'].forEach((ev) => video.addEventListener(ev, syncToggle));
+  const wireTitle = (entry, i) => {
+    entry.button.addEventListener('click', () => setOpen(open === i ? -1 : i));
+  };
+  items.forEach((entry, i) => {
+    wireTitle(entry, i);
+    if (entry.video) ['play', 'pause', 'ended'].forEach((ev) => entry.video.addEventListener(ev, syncToggle));
+  });
+
+  // Experience Workspace edits a heading by swapping it for its own copy, and on closing the
+  // editor puts back a plain heading (decorated on its own: no toggle). Turn it back into the
+  // item's title, so the row keeps its layout and still opens / closes the item.
+  items.forEach((entry, i) => {
+    new MutationObserver(() => {
+      const heading = [...entry.item.children].find((el) => /^H[1-6]$/.test(el.tagName));
+      if (!heading || heading.querySelector('.carousel-scroll-accordion-toggle')) return;
+      entry.button = mountTitle(heading, entry.buttonId, entry.panelId);
+      entry.button.setAttribute('aria-expanded', String(open === i));
+      wireTitle(entry, i);
+    }).observe(entry.item, { childList: true });
   });
   toggle.addEventListener('click', () => {
     const v = current();
