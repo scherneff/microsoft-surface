@@ -475,9 +475,28 @@ main > .section.light.carousel-scroll-container {
   border-bottom: 1px solid rgb(0 0 0 / 10%);
 }
 
-.carousel-scroll.accordion .carousel-scroll-accordion-heading {
+/* the item's title heading. The in-context editor swaps a heading it edits (opening an item
+   clicks it) for its own copy: no class, no toggle button, boxed in .prosemirror-editor. So the
+   item's heading, as authored or as the editor's copy, gets the title's type; the editor's copy
+   also takes the toggle's row size, so the item doesn't change while it's edited */
+.carousel-scroll.accordion .carousel-scroll-accordion-item > :is(h1, h2, h3, h4, h5, h6),
+.carousel-scroll.accordion .carousel-scroll-accordion-item > .prosemirror-editor :is(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font: inherit;
+  color: var(--light-text-color, #1a1a1a);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-item > .prosemirror-editor :is(h1, h2, h3, h4, h5, h6) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 89px;
+  padding: 0 36px 0 24px;
 }
 
 .carousel-scroll.accordion .carousel-scroll-accordion-toggle {
