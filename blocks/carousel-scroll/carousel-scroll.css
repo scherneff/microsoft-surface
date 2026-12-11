@@ -442,3 +442,253 @@ main > .section.light.carousel-scroll-container {
     transition: none;
   }
 }
+
+/*
+ * `accordion` option (Surface Laptop's newer design, measured from the source at 1463px):
+ * an accordion list (89px rows between thin rules, 20px titles with a + / x, 16px copy) beside a
+ * 16:9 rounded video card (536 : 635, 128px apart). Clicking a title opens it and plays its
+ * video; closing it leaves the card empty. Phones: one column, each video inside its open item,
+ * between the title and the copy. Only classes are used for the editable heading and copy.
+ */
+.carousel-scroll.accordion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  box-sizing: border-box;
+  max-width: 1300px;
+  margin: 40px auto 0;
+  padding: 0 12px;
+}
+
+.section.light .carousel-scroll.accordion {
+  margin: 40px auto 0;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+  list-style: none;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-item {
+  border-bottom: 1px solid rgb(0 0 0 / 10%);
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 89px;
+  margin: 0;
+  padding: 0 36px 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--light-text-color, #1a1a1a);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-align: start;
+  cursor: pointer;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-toggle:hover,
+.carousel-scroll.accordion .carousel-scroll-accordion-toggle:focus {
+  background: none;
+  color: var(--light-text-color, #1a1a1a);
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-toggle:focus-visible {
+  outline: 1px solid currentcolor;
+  outline-offset: -4px;
+}
+
+/* + that turns into an x when the item is open */
+.carousel-scroll.accordion .carousel-scroll-accordion-icon {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: rotate 0.3s ease;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-icon::before,
+.carousel-scroll.accordion .carousel-scroll-accordion-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 24px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background-color: currentcolor;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-icon::after {
+  rotate: 90deg;
+}
+
+.carousel-scroll.accordion .is-open .carousel-scroll-accordion-icon {
+  rotate: 45deg;
+}
+
+/* the panel opens to its content height */
+.carousel-scroll.accordion .carousel-scroll-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.carousel-scroll.accordion .is-open .carousel-scroll-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-body {
+  padding: 0 36px 40px 24px;
+  color: rgb(0 0 0 / 70%);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-scroll.accordion .carousel-scroll-accordion-body p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* video card (wide screens); its media layers cross-fade as items open */
+.carousel-scroll.accordion .carousel-scroll-accordion-card {
+  position: relative;
+  display: none;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-media :is(picture, img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-card .carousel-scroll-accordion-media {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-card .carousel-scroll-accordion-media.is-active {
+  opacity: 1;
+}
+
+/* phones: the open item's video between its title and copy */
+.carousel-scroll.accordion .carousel-scroll-accordion-slot {
+  position: relative;
+  margin: 0 24px 20px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-slot:empty {
+  display: none;
+}
+
+/* play / pause: a translucent circle in the video's top-right corner */
+.carousel-scroll.accordion .carousel-scroll-accordion-play {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgb(0 0 0 / 35%);
+  backdrop-filter: blur(12px);
+  color: rgb(255 255 255);
+  cursor: pointer;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-play[hidden] {
+  display: none;
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-play:hover {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-play::before {
+  content: '';
+  width: 12px;
+  height: 14px;
+  background-color: currentcolor;
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.carousel-scroll.accordion .carousel-scroll-accordion-play[data-state='playing']::before {
+  width: 10px;
+  background: linear-gradient(90deg, currentcolor 0 30%, transparent 30% 70%, currentcolor 70%);
+  clip-path: none;
+}
+
+@media (width >= 1024px) {
+  .carousel-scroll.accordion,
+  .section.light .carousel-scroll.accordion {
+    grid-template-columns: minmax(0, 536fr) minmax(0, 635fr);
+    align-items: start;
+    column-gap: clamp(48px, 9vw, 128px);
+
+    /* 536 + 128 + 635 = 1299px of content, plus the 28px side padding */
+    max-width: calc(1299px + 56px);
+    margin-top: 64px;
+    padding: 0 28px;
+  }
+
+  .carousel-scroll.accordion .carousel-scroll-accordion-card {
+    display: block;
+  }
+
+  .carousel-scroll.accordion .carousel-scroll-accordion-play {
+    top: 40px;
+    right: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-scroll.accordion .carousel-scroll-accordion-panel,
+  .carousel-scroll.accordion .carousel-scroll-accordion-icon,
+  .carousel-scroll.accordion .carousel-scroll-accordion-media {
+    transition: none;
+  }
+}

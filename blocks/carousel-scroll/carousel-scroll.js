@@ -150,7 +150,195 @@ function buildToggle(block) {
   return button;
 }
 
+/*
+ * `accordion` option (Surface Laptop's newer design): the slides as an accordion list beside one
+ * rounded video card. Clicking a title opens it (closing the others) and plays its video; its x
+ * closes it, leaving no video showing. On phones each video sits inside its open item, between
+ * the title and the description. Same authoring as the scroll story: one row per slide, a media
+ * cell (video link(s) / picture) and a content cell (heading + copy).
+ */
+let accordionCount = 0;
+
+function decorateAccordion(block) {
+  accordionCount += 1;
+  const uid = `carousel-scroll-accordion-${accordionCount}`;
+  const wideMQ = window.matchMedia('(min-width: 1024px)');
+
+  const list = document.createElement('ul');
+  list.className = 'carousel-scroll-accordion-list';
+  const card = document.createElement('div');
+  card.className = 'carousel-scroll-accordion-card';
+
+  const items = [...block.children].map((row, i) => {
+    const cells = [...row.children];
+    const mediaCell = cells.find((c) => c.querySelector('picture, a[href]') && !c.querySelector('h1, h2, h3, h4, h5, h6'))
+      || (cells.length > 1 ? cells[0] : null);
+    const contentCell = cells.find((c) => c !== mediaCell) || document.createElement('div');
+
+    const media = document.createElement('div');
+    media.className = 'carousel-scroll-accordion-media';
+    const picture = row.querySelector('picture');
+    if (picture) {
+      const img = picture.querySelector('img');
+      const sameOrigin = new URL(img.src, window.location.href).origin === window.location.origin;
+      if (sameOrigin) {
+        media.append(createOptimizedPicture(img.src, img.alt, false, [{ width: '1200' }]));
+        picture.remove();
+      } else {
+        img.loading = 'lazy';
+        media.append(picture);
+      }
+    }
+    let video = null;
+    const { links, urls } = videoLinks(row);
+    if (links.length) {
+      links.forEach(removeLink);
+      video = buildVideo(pickVideoUrl(urls, !desktopMQ.matches));
+      video.setAttribute('preload', 'metadata');
+      media.append(video);
+    }
+
+    // the title: the content's first heading (else its first line), as the item's toggle
+    const heading = contentCell.querySelector('h1, h2, h3, h4, h5, h6')
+      || contentCell.querySelector('p') || document.createElement('h3');
+    const buttonId = `${uid}-${i}-button`;
+    const panelId = `${uid}-${i}-panel`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'carousel-scroll-accordion-toggle';
+    button.id = buttonId;
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', panelId);
+    const title = document.createElement('span');
+    title.className = 'carousel-scroll-accordion-title';
+    title.append(...heading.childNodes);
+    const icon = document.createElement('span');
+    icon.className = 'carousel-scroll-accordion-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(title, icon);
+    heading.replaceChildren(button);
+    heading.classList.add('carousel-scroll-accordion-heading');
+
+    const body = document.createElement('div');
+    body.className = 'carousel-scroll-accordion-body';
+    body.append(...[...contentCell.childNodes].filter((n) => n !== heading));
+    // phones: the item's video goes in this slot, between the title and the description
+    const slot = document.createElement('div');
+    slot.className = 'carousel-scroll-accordion-slot';
+    const inner = document.createElement('div');
+    inner.className = 'carousel-scroll-accordion-inner';
+    inner.append(slot, body);
+    const panel = document.createElement('div');
+    panel.className = 'carousel-scroll-accordion-panel';
+    panel.id = panelId;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-labelledby', buttonId);
+    panel.inert = true;
+    panel.append(inner);
+
+    const item = document.createElement('li');
+    item.className = 'carousel-scroll-accordion-item';
+    item.append(heading, panel);
+    list.append(item);
+    return {
+      item, button, panel, slot, media, video,
+    };
+  });
+
+  // play / pause for the open item's video (the item's title toggles open / closed)
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'carousel-scroll-accordion-play';
+  card.append(toggle);
+
+  let open = -1;
+  let userPaused = false;
+  let inView = false;
+  const current = () => items[open]?.video || null;
+  const syncToggle = () => {
+    const v = current();
+    const playing = !!v && !v.paused && !v.ended;
+    toggle.dataset.state = playing ? 'playing' : 'paused';
+    toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    toggle.hidden = !v;
+  };
+  const playCurrent = () => {
+    const v = current();
+    if (v && inView && !userPaused && !reducedMotion.matches) v.play().catch(() => {});
+  };
+
+  // wide screens: every video (and the play / pause button) in the side card; phones: each
+  // video inside its own item, the button with the open one
+  const placeToggle = () => {
+    if (wideMQ.matches) card.append(toggle);
+    else if (items[open]) items[open].slot.append(toggle);
+  };
+  const setOpen = (index) => {
+    open = index;
+    items.forEach(({
+      item, button, panel, media, video,
+    }, i) => {
+      const active = i === index;
+      item.classList.toggle('is-open', active);
+      media.classList.toggle('is-active', active);
+      button.setAttribute('aria-expanded', String(active));
+      panel.inert = !active;
+      if (video && !active) video.pause();
+    });
+    block.classList.toggle('is-empty', index < 0);
+    placeToggle();
+    const v = current();
+    if (v) {
+      v.currentTime = 0;
+      userPaused = false;
+      playCurrent();
+    }
+    syncToggle();
+  };
+
+  items.forEach(({ button, video }, i) => {
+    button.addEventListener('click', () => setOpen(open === i ? -1 : i));
+    if (video) ['play', 'pause', 'ended'].forEach((ev) => video.addEventListener(ev, syncToggle));
+  });
+  toggle.addEventListener('click', () => {
+    const v = current();
+    if (!v) return;
+    if (v.paused || v.ended) {
+      userPaused = false;
+      v.play().catch(() => {});
+    } else {
+      userPaused = true;
+      v.pause();
+    }
+  });
+
+  // wide screens: every video in the side card; phones: each inside its own item
+  const placeMedia = () => {
+    items.forEach(({ media, slot }) => {
+      if (wideMQ.matches) card.append(media);
+      else slot.append(media);
+    });
+    placeToggle();
+  };
+  placeMedia();
+  wideMQ.addEventListener('change', placeMedia);
+
+  // videos play only while the block is on screen
+  new IntersectionObserver((entries) => {
+    inView = entries.some((e) => e.isIntersecting);
+    if (inView) playCurrent();
+    else current()?.pause();
+  }, { threshold: 0.25 }).observe(block);
+
+  block.replaceChildren(list, card);
+  setOpen(items.length ? 0 : -1);
+}
+
 export default function decorate(block) {
+  if (block.classList.contains('accordion')) {
+    decorateAccordion(block);
+    return;
+  }
   const rows = [...block.children];
   const slides = document.createElement('ol');
   slides.className = 'carousel-scroll-slides';

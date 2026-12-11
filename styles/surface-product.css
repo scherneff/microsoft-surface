@@ -520,7 +520,7 @@ body.surface-product main {
 
 /* a section ending with the scroll story has no bottom padding: the next section starts 60px
    below the story's card (see carousel-scroll.css) */
-:where(body.surface-product) main > .section.light:has(> .carousel-scroll-wrapper:last-child) {
+:where(body.surface-product) main > .section.light:has(> .carousel-scroll-wrapper:last-child > .carousel-scroll:not(.accordion)) {
   padding-bottom: 0;
 }
 
