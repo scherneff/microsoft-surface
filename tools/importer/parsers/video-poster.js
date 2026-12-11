@@ -10,7 +10,7 @@
  *
  * Block model (blocks/video-poster/video-poster.js): one row, two cells
  *   cell 1: <picture><img src=poster alt=title></picture>
- *   cell 2: <p><a href=MP4>title</a></p>
+ *   cell 2: <p><a href=MP4>MP4 URL</a></p> (the URL as text survives the import's link rewriting)
  * MP4 choice: quality HD, else HQ, else the first MP4, else any non-HLS source, else HLS.
  */
 
@@ -77,7 +77,10 @@ export default function parse(element, { document }) {
     const p = document.createElement('p');
     const a = document.createElement('a');
     a.href = absUrl(videoSrc, document);
-    a.textContent = title || a.href;
+    // the full video URL as the link text too: the import rewrites link addresses (a Scene7
+    // URL becomes a lowercased site path that no longer resolves) but keeps the text, which the
+    // block plays from; the title stays the poster's alt text (the player's accessible name)
+    a.textContent = a.href;
     p.append(a);
     videoCell = p;
   }

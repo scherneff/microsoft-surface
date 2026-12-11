@@ -95,7 +95,7 @@ var CustomImportScript = (() => {
       const p = document2.createElement("p");
       const a = document2.createElement("a");
       a.href = absUrl(videoSrc, document2);
-      a.textContent = title || a.href;
+      a.textContent = a.href;
       p.append(a);
       videoCell = p;
     }
