@@ -216,17 +216,20 @@ export default {
 
     main.appendChild(document.createElement('hr'));
     WebImporter.rules.createMetadata(main, document);
-    // the page's template: gives it the feature story design (body.surface-feature-story)
+    // the page's template (gives it the feature story design, body.surface-feature-story) and,
+    // like the other Surface pages, the "Discover Surface" nav
     const metadata = [...main.querySelectorAll('table')]
       .find((t) => t.querySelector('tr')?.textContent.trim().toLowerCase() === 'metadata');
     if (metadata) {
-      const row = document.createElement('tr');
-      ['Template', PAGE_TEMPLATE.name].forEach((text) => {
-        const cell = document.createElement('td');
-        cell.textContent = text;
-        row.append(cell);
+      [['Template', PAGE_TEMPLATE.name], ['nav', '/nav-surface']].forEach((pair) => {
+        const row = document.createElement('tr');
+        pair.forEach((text) => {
+          const cell = document.createElement('td');
+          cell.textContent = text;
+          row.append(cell);
+        });
+        (metadata.querySelector('tbody') || metadata).append(row);
       });
-      (metadata.querySelector('tbody') || metadata).append(row);
     }
     WebImporter.rules.transformBackgroundImages(main, document);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);

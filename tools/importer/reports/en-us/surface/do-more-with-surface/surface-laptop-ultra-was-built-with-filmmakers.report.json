@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
   "path": "en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
-  "timestamp": "2026-12-12T01:33:40.435Z",
+  "timestamp": "2026-12-12T02:28:06.328Z",
   "title": "Filmmakers helped design Surface Laptop Ultra",
   "template": "surface-feature-story",
   "blocks": [
@@ -19,5 +19,5 @@
     "story-authors",
     "story-footnotes"
   ],
-  "importScript": "15522f2b6f6e"
+  "importScript": "18ead357b27e"
 }

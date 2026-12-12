@@ -648,13 +648,15 @@ var CustomImportScript = (() => {
         return ((_a = t.querySelector("tr")) == null ? void 0 : _a.textContent.trim().toLowerCase()) === "metadata";
       });
       if (metadata) {
-        const row = document2.createElement("tr");
-        ["Template", PAGE_TEMPLATE.name].forEach((text) => {
-          const cell = document2.createElement("td");
-          cell.textContent = text;
-          row.append(cell);
+        [["Template", PAGE_TEMPLATE.name], ["nav", "/nav-surface"]].forEach((pair) => {
+          const row = document2.createElement("tr");
+          pair.forEach((text) => {
+            const cell = document2.createElement("td");
+            cell.textContent = text;
+            row.append(cell);
+          });
+          (metadata.querySelector("tbody") || metadata).append(row);
         });
-        (metadata.querySelector("tbody") || metadata).append(row);
       }
       WebImporter.rules.transformBackgroundImages(main, document2);
       WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
