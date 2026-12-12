@@ -1,0 +1,23 @@
+{
+  "variantName": "story-authors",
+  "baseBlock": "story-authors",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Contributors list: 2 author/photographer entries (name, bio, social/website links with chevrons) separated by rules",
+  "contentPattern": "Contributor profiles separated by rules",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Contributor profiles separated by rules",
+    "rows": [
+      {
+        "cells": [
+          "Name, bio paragraph, links (LinkedIn/Instagram/Website)"
+        ],
+        "note": "one row per contributor (2 here)"
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Contributors list at the end of a story.",
+  "reuseGuidance": "One row per contributor: name, bio paragraph, then link-only paragraphs for profiles."
+}

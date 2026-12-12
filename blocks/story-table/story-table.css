@@ -1,0 +1,105 @@
+/*
+ * story-table: the source's comparison table in its 664px column. The block's own margins
+ * collapse with the 40px margins of the text wrappers around it, giving the source's gaps:
+ * 48px under the heading (16px column gap + 32px table margin) and 94.4px down to the next
+ * rule (32px table margin + the 22.4px trailing line + 40px section padding).
+ */
+.story-table {
+  box-sizing: border-box;
+  max-width: calc(664px + 48px);
+  margin: 48px auto 94.4px;
+  padding: 0 24px;
+  color: var(--story-text-color, #000);
+  font-family: var(--story-font);
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* the source's scroll wrapper: on narrow screens the table keeps its min-content width and scrolls */
+.story-table .story-table-scroller {
+  overflow-x: auto;
+}
+
+.story-table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.story-table tr {
+  border-top: 1px solid rgb(229 229 229);
+  border-bottom: 1px solid rgb(229 229 229);
+}
+
+.story-table th,
+.story-table td {
+  padding: 24px 12px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.story-table th {
+  font-weight: 700;
+}
+
+.story-table th:first-child,
+.story-table td:first-child {
+  padding-left: 24px;
+}
+
+.story-table th:last-child,
+.story-table td:last-child {
+  padding-right: 24px;
+}
+
+.story-table th p,
+.story-table td p {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* model names: black with a thin underline; no hover change on the source */
+.story-table a:any-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 1px;
+}
+
+/* footnote numbers keep the text colour and no underline */
+.story-table sup a:any-link {
+  color: currentcolor;
+  text-decoration: none;
+}
+
+.story-table a:any-link:focus {
+  outline: none;
+}
+
+.story-table a:any-link:focus-visible {
+  outline: 2px solid var(--ms-link, #0067b8);
+  outline-offset: 2px;
+}
+
+/* footnote numbers */
+.story-table sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+@media (width >= 768px) {
+  .story-table {
+    max-width: 664px;
+    padding: 0;
+  }
+}

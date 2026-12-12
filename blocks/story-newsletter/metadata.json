@@ -1,0 +1,24 @@
+{
+  "variantName": "story-newsletter",
+  "baseBlock": "story-newsletter",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "MSFT:FWD newsletter promo: large centred heading, short paragraph, 'Sign up now' pill button that opens a sign-up modal",
+  "contentPattern": "Centred newsletter promo whose button opens the sign-up modal",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Centred newsletter promo whose button opens the sign-up modal",
+    "rows": [
+      {
+        "cells": [
+          "Heading",
+          "Paragraph",
+          "Button link (Sign up now)"
+        ]
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Mid-article MSFT:FWD newsletter promo.",
+  "reuseGuidance": "Heading, paragraph and one button link. Point the link at a /modals/ page to open the sign-up dialog."
+}

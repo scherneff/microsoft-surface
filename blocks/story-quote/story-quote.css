@@ -1,0 +1,64 @@
+/*
+ * Story pull quote (source: #pullQuote-filmmakers): the quotation centred in a 512px column
+ * between two short blue rules, 40px apart. The block's own 40px padding (not a margin) keeps
+ * the space from collapsing into the neighbouring blocks.
+ */
+.story-quote {
+  box-sizing: border-box;
+  padding: 40px 20px;
+  color: var(--story-text-color, #000);
+  font-family: var(--story-font);
+  font-weight: 350;
+  text-align: center;
+}
+
+.story-quote figure {
+  margin: 0;
+}
+
+.story-quote blockquote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  box-sizing: border-box;
+  max-width: 512px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.story-quote blockquote::before,
+.story-quote blockquote::after {
+  content: '';
+  display: block;
+  flex: none;
+  width: 80px;
+  height: 1px;
+  background-color: var(--story-button-bg, rgb(0 120 212));
+}
+
+.story-quote blockquote p {
+  align-self: stretch;
+  margin: 0;
+  color: inherit;
+  font-family: var(--story-font);
+  font-size: 24px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.story-quote figcaption {
+  max-width: 512px;
+  margin: 16px auto 0;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+@media (width >= 768px) {
+  .story-quote blockquote p {
+    font-size: 32px;
+  }
+}

@@ -1,0 +1,168 @@
+/*
+ * Surface feature story pages (template: surface-feature-story): their own design, kept apart
+ * from the other pages. Every rule is scoped to body.surface-feature-story; loaded by
+ * scripts/scripts.js (loadFeatureStoryStyles). The story-* blocks style themselves.
+ */
+
+/* Segoe Sans, as on the source (the only weights it loads: 350 upright and italic) */
+@font-face {
+  font-family: 'Segoe Sans';
+  font-style: normal;
+  font-weight: 350;
+  font-display: swap;
+  src: url('../fonts/segoesans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Segoe Sans';
+  font-style: italic;
+  font-weight: 350;
+  font-display: swap;
+  src: url('../fonts/segoesansitalic.woff2') format('woff2');
+}
+
+body.surface-feature-story {
+  --story-font: 'Segoe Sans', -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial, sans-serif;
+  --story-text-color: #000;
+  --story-rule-color: rgb(2 2 2 / 10%);
+  --story-column: 672px;
+  --story-button-bg: rgb(0 120 212);
+  --story-button-bg-hover: rgb(5 133 231);
+  --story-ease: cubic-bezier(0.8, 0, 0.2, 1);
+
+  background-color: #fff;
+}
+
+body.surface-feature-story main {
+  color: var(--story-text-color);
+  font-family: var(--story-font);
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* the story's text: a centred column between thin rules, like the source's rich-text groups */
+body.surface-feature-story main > .section > .default-content-wrapper {
+  box-sizing: border-box;
+  width: auto;
+  max-width: calc(var(--story-column) + 40px);
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+body.surface-feature-story main > .section > .default-content-wrapper::before {
+  content: '';
+  display: block;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--story-rule-color);
+}
+
+@media (width >= 1024px) {
+  body.surface-feature-story main > .section > .default-content-wrapper {
+    max-width: var(--story-column);
+    padding: 0;
+  }
+}
+
+body.surface-feature-story main .default-content-wrapper :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 24px;
+  color: inherit;
+  font-family: var(--story-font);
+  font-size: 32px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* an H4 introduces the next block (e.g. the comparison table): it opens its own group, set
+   apart from the text above it as on the source */
+body.surface-feature-story main .default-content-wrapper h4:not(:first-child) {
+  margin-top: 80px;
+}
+
+body.surface-feature-story main .default-content-wrapper :is(p, ul, ol) {
+  margin: 0 0 24px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+body.surface-feature-story main .default-content-wrapper :is(ul, ol) {
+  padding-left: 40px;
+}
+
+body.surface-feature-story main .default-content-wrapper li {
+  padding-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body.surface-feature-story main .default-content-wrapper li p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+body.surface-feature-story main .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+/* inline links: black, thin underline */
+body.surface-feature-story main .default-content-wrapper a:any-link:not(.button) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 1px;
+}
+
+body.surface-feature-story main .default-content-wrapper a:not(.button) u {
+  text-decoration: none;
+}
+
+/* "Explore Surface": a centred blue pill between the text groups, with a rule after it */
+body.surface-feature-story main .default-content-wrapper p.button-wrapper {
+  margin: 56px 0 0;
+  text-align: center;
+}
+
+body.surface-feature-story main .default-content-wrapper p.button-wrapper:not(:last-child) {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--story-rule-color);
+}
+
+body.surface-feature-story main a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--story-button-bg);
+  color: #fff;
+  font-family: var(--story-font);
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s var(--story-ease), background-color 0.3s var(--story-ease);
+}
+
+body.surface-feature-story main a.button:any-link:hover,
+body.surface-feature-story main a.button:any-link:focus-visible {
+  background-color: var(--story-button-bg-hover);
+  color: #fff;
+}
+
+body.surface-feature-story main a.button:any-link:focus-visible {
+  outline: 2px solid var(--story-text-color);
+  outline-offset: 2px;
+}

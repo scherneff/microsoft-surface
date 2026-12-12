@@ -1,0 +1,103 @@
+/* story contributors: profiles between thin rules, in the story's 672px column.
+   Source (#hub-article-authors): list padded 40px top/bottom and 20px (48px from 768px) at the
+   sides; each profile 40px top/bottom with a 1px rule below it and one above the first.
+   The text group above already ends 40px before this block, so it starts at its first rule.
+   Descendant selectors throughout: the in-context editor boxes the lists in its own wrapper. */
+.story-authors {
+  box-sizing: border-box;
+  max-width: calc(var(--story-column, 672px) + 40px);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--story-text-color, #000);
+  font-family: var(--story-font, inherit);
+  font-weight: 350;
+}
+
+@media (width >= 768px) {
+  .story-authors {
+    max-width: calc(var(--story-column, 672px) + 96px);
+    padding: 0 48px 40px;
+  }
+}
+
+.story-authors ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the profiles list: a rule above the first profile, one below each */
+.story-authors ul:not(.story-authors-links) {
+  border-top: 1px solid var(--story-rule-color, rgb(2 2 2 / 10%));
+}
+
+.story-authors li:not(.story-authors-links li) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--story-rule-color, rgb(2 2 2 / 10%));
+}
+
+.story-authors .story-authors-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* name and bio: 18px / 27px, weight 350 */
+.story-authors .story-authors-info p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 350;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* profile links: black text with a thin chevron after it */
+.story-authors .story-authors-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.story-authors .story-authors-links a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s var(--story-ease, cubic-bezier(0.8, 0, 0.2, 1)),
+    outline-color 0.3s var(--story-ease, cubic-bezier(0.8, 0, 0.2, 1));
+}
+
+.story-authors .story-authors-links a:any-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-authors .story-authors-links a:any-link:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: 4px;
+}
+
+/* the source's 9x13 chevron path, drawn in a 20x10 box */
+.story-authors .story-authors-links a::after {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 10px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13'%3E%3Cpath d='m8.64 5.9.36.35-.36.35-5.94 5.9-.35-.35-.35-.36 5.58-5.54L2 .7l.7-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-authors .story-authors-links a:any-link {
+    transition: none;
+  }
+}

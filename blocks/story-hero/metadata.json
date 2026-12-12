@@ -1,0 +1,28 @@
+{
+  "variantName": "story-hero",
+  "baseBlock": "story-hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Story hero: wide rounded photo with top/bottom gradient overlays, then the title (source H2) and italic standfirst below the image",
+  "contentPattern": "Rounded wide image with gradient overlay, title and standfirst below",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Rounded wide image with gradient overlay, title and standfirst below",
+    "source": "modelled on /block-collection/hero",
+    "rows": [
+      {
+        "cells": [
+          "Image (alt text)"
+        ]
+      },
+      {
+        "cells": [
+          "Title (H1), standfirst paragraph (italic)"
+        ]
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Opening of a feature story.",
+  "reuseGuidance": "Row 1: image. Row 2: title heading and an italic standfirst paragraph. Use story-media for images without text."
+}

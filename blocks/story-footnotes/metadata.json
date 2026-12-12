@@ -1,0 +1,29 @@
+{
+  "variantName": "story-footnotes",
+  "baseBlock": "story-footnotes",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "'Disclaimers / Footnotes' heading and numbered footnotes with row dividers",
+  "contentPattern": "Disclaimers/footnotes heading and numbered rows",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Disclaimers/footnotes heading and numbered rows",
+    "rows": [
+      {
+        "cells": [
+          "Heading 'Disclaimers / Footnotes'"
+        ]
+      },
+      {
+        "cells": [
+          "Number",
+          "Footnote text"
+        ],
+        "note": "repeat per footnote (2 here)"
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Disclaimers / Footnotes at the end of a story.",
+  "reuseGuidance": "Optional heading row, then one row per footnote: number | text."
+}

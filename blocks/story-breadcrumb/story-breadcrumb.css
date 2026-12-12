@@ -1,0 +1,58 @@
+/* Story breadcrumb: values measured on the source (#hub-article-breadcrumbs-*), same at 390 and 1440 */
+.story-breadcrumb nav {
+  box-sizing: border-box;
+  padding: 28px;
+}
+
+/* one line, cut with an ellipsis when it runs out of room, as on the source */
+.story-breadcrumb ol {
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  max-width: 1146px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  color: #666;
+  font-family: var(--story-font);
+  font-size: 18px;
+  font-weight: 350;
+  line-height: 27px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.story-breadcrumb li {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+/* the separator follows each crumb but the current one; decorative, so no alt text */
+.story-breadcrumb li:not(:last-child)::after {
+  content: '/' / '';
+  padding: 0 8px;
+}
+
+.story-breadcrumb a:any-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .story-breadcrumb a:any-link:hover {
+    color: var(--story-text-color, #000);
+  }
+}
+
+.story-breadcrumb a:any-link:focus-visible {
+  outline: 1px solid currentcolor;
+  outline-offset: -1px;
+}
+
+.story-breadcrumb [aria-current='page'] {
+  color: var(--story-text-color, #000);
+}

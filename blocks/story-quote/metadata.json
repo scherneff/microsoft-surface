@@ -1,0 +1,27 @@
+{
+  "variantName": "story-quote",
+  "baseBlock": "story-quote",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Pull quote centred between two short blue rules, no attribution",
+  "contentPattern": "Centred pull quote between blue rules",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Centred pull quote between blue rules",
+    "rows": [
+      {
+        "cells": [
+          "Quotation text (paragraph, not a heading)"
+        ]
+      },
+      {
+        "cells": [
+          "Attribution (optional)"
+        ]
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Pull quote inside article copy.",
+  "reuseGuidance": "Row 1: quotation as a paragraph. Optional row 2: attribution."
+}

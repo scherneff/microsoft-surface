@@ -1,0 +1,25 @@
+{
+  "variantName": "story-breadcrumb",
+  "baseBlock": "story-breadcrumb",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Breadcrumb trail: Do more with surface / Get productive / current article title",
+  "contentPattern": "Breadcrumb trail for feature stories",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Breadcrumb trail for feature stories",
+    "rows": [
+      {
+        "cells": [
+          "Link 1 (Do more with surface)",
+          "Link 2 (Get productive)",
+          "Current page title (plain text)"
+        ],
+        "note": "one row, one cell per crumb"
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Top of a feature story, above the hero.",
+  "reuseGuidance": "Use for any do-more-with-surface story breadcrumb; one row, one cell per crumb, last cell is the current page (plain text)."
+}

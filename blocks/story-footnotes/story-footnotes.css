@@ -1,0 +1,79 @@
+/* story footnotes: "Disclaimers / Footnotes" and numbered notes between thin rules.
+   Source (#hub-article-textBlock-footnotes): a 664px column, 24px side padding below 768px;
+   the heading 24px / 36px, 48px above the notes table (16px gap + 32px margin); each note a
+   table row with a 1px rgb(229 229 229) rule above and below, cells padded 24px (12px between
+   number and text), 16px / 22.4px text. The table ends 54.4px (32px margin + an empty line)
+   above the footer. story-authors above already ends 40px before the heading, so no top space.
+   Descendant selectors throughout: the in-context editor boxes headings and text in its own
+   wrapper. */
+.story-footnotes {
+  box-sizing: border-box;
+  max-width: 664px;
+  margin: 0 auto;
+
+  /* 54.4px to the footer, less the footer's own 24px top margin */
+  padding: 0 24px 30.4px;
+  color: var(--story-text-color, #000);
+  font-family: var(--story-font, inherit);
+  font-weight: 350;
+}
+
+@media (width >= 768px) {
+  .story-footnotes {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/* the footer's top margin grows to 48px from 860px */
+@media (width >= 860px) {
+  .story-footnotes {
+    padding-bottom: 6.4px;
+  }
+}
+
+.story-footnotes .story-footnotes-heading :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 48px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 350;
+  line-height: 36px;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* the notes: one shared number column (sized to the widest number), like the source table */
+.story-footnotes .story-footnotes-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgb(229 229 229);
+  list-style: none;
+}
+
+.story-footnotes .story-footnotes-list li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding: 24px;
+  border-bottom: 1px solid rgb(229 229 229);
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  scroll-margin-top: 80px;
+}
+
+.story-footnotes .story-footnotes-text {
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.story-footnotes .story-footnotes-text p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}

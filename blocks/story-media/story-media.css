@@ -1,0 +1,72 @@
+/* Story media: values measured on the source (#hero-module-image2 … #hero-module-image6);
+   breakpoints 768px / 1024px. 40px of padding above and below plus the text wrappers' 40px
+   margin give the source's 80px from the text to the photo and from the photo to the next rule. */
+.story-media {
+  box-sizing: content-box;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: var(--story-text-color, #000);
+  font-family: var(--story-font);
+}
+
+.story-media figure {
+  margin: 0;
+}
+
+.story-media .story-media-frame {
+  position: relative;
+  overflow: hidden;
+  height: 438px;
+  border-radius: 20px;
+}
+
+.story-media .story-media-frame picture,
+.story-media .story-media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.story-media .story-media-frame img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* two full-cover overlays, as on the source: one darkens the top edge, one the bottom */
+.story-media .story-media-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story-media .story-media-overlay-top {
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 20%) 100%);
+}
+
+.story-media .story-media-overlay-bottom {
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 20%) 100%);
+}
+
+/* optional caption: the source module's 20px column gap */
+.story-media figcaption {
+  max-width: var(--story-column, 672px);
+  margin: 20px auto 0;
+}
+
+@media (width >= 768px) {
+  .story-media {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .story-media .story-media-frame {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (width >= 1024px) {
+  .story-media {
+    max-width: 910px;
+  }
+}

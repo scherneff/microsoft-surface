@@ -1,0 +1,27 @@
+{
+  "variantName": "story-media",
+  "baseBlock": "story-media",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-width rounded story photo with gradient overlay (interview set) | Story photo (audio room) | Story photo (laptop gaming) | Story photo (engineer with tool) | Story photo (main room group)",
+  "contentPattern": "Rounded full-width story image with gradient overlay",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Rounded full-width story image with gradient overlay",
+    "rows": [
+      {
+        "cells": [
+          "Image (alt text)"
+        ]
+      },
+      {
+        "cells": [
+          "Caption (optional)"
+        ]
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Full-width rounded story photo between article paragraphs.",
+  "reuseGuidance": "Row 1: image. Optional row 2: caption."
+}

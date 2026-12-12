@@ -1,0 +1,36 @@
+{
+  "variantName": "story-table",
+  "baseBlock": "story-table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Comparison table: header row (Model / Who it's for / What it is / Key specs) and 6 device rows, model names linked, superscript footnote refs, row dividers",
+  "contentPattern": "Device comparison table with row dividers",
+  "options": [],
+  "memberVariantIds": [],
+  "blockContent": {
+    "description": "Device comparison table with row dividers",
+    "source": "modelled on /block-collection/table",
+    "rows": [
+      {
+        "cells": [
+          "Model",
+          "Who it's for",
+          "What it is",
+          "Key specs"
+        ],
+        "note": "header row"
+      },
+      {
+        "cells": [
+          "Linked model name",
+          "Audience",
+          "Description",
+          "Specs with <sup> footnote refs"
+        ],
+        "note": "repeat per device (6)"
+      }
+    ]
+  },
+  "sourceUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+  "usage": "Device comparison table in a story.",
+  "reuseGuidance": "First row is the header; one row per device. Numeric <sup> refs link to story-footnotes entries."
+}

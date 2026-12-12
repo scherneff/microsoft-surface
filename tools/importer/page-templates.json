@@ -1,6 +1,106 @@
 {
   "templates": [
     {
+      "name": "surface-feature-story",
+      "urls": [
+        "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers"
+      ],
+      "representativeUrl": "https://www.microsoft.com/en-us/surface/do-more-with-surface/surface-laptop-ultra-was-built-with-filmmakers",
+      "description": "Surface feature story (Do more with Surface) with its own design, kept separate from the standard article template: e.g. \"Surface Laptop Ultra was built with filmmakers\"",
+      "blocks": [
+        {
+          "name": "story-breadcrumb",
+          "instances": [
+            "main#primaryArea > section > #hub-article-breadcrumbs-filmmakers",
+            "main#primaryArea > section > [id^=\"hub-article-breadcrumbs\"]"
+          ]
+        },
+        {
+          "name": "story-hero",
+          "instances": [
+            "main#primaryArea > section > #hub-article-filmmakers-hero",
+            "main#primaryArea > section > [id^=\"hub-article-\"][id$=\"-hero\"]"
+          ]
+        },
+        {
+          "name": "story-newsletter",
+          "instances": [
+            "main#primaryArea > section > #guid-hub"
+          ]
+        },
+        {
+          "name": "story-quote",
+          "instances": [
+            "main#primaryArea > section > #pullQuote-filmmakers",
+            "main#primaryArea > section > [id^=\"pullQuote\"]"
+          ]
+        },
+        {
+          "name": "story-media",
+          "instances": [
+            "main#primaryArea > section > [id^=\"hero-module-image\"]"
+          ]
+        },
+        {
+          "name": "story-table",
+          "instances": [
+            "main#primaryArea > section > #hub-article-textBlock-table table"
+          ]
+        },
+        {
+          "name": "story-authors",
+          "instances": [
+            "main#primaryArea > section > #hub-article-authors"
+          ]
+        },
+        {
+          "name": "story-footnotes",
+          "instances": [
+            "main#primaryArea > section > #hub-article-textBlock-footnotes"
+          ]
+        }
+      ],
+      "urlPattern": "/en-us/surface/do-more-with-surface/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "article-body",
+          "selector": [
+            "main#primaryArea.hub-articles > section",
+            "main#primaryArea > section",
+            "body > div.surface-layout > div.bg-white-contrast"
+          ],
+          "style": null,
+          "blocks": [
+            "story-breadcrumb",
+            "story-hero",
+            "story-newsletter",
+            "story-quote",
+            "story-media",
+            "story-table",
+            "story-authors",
+            "story-footnotes"
+          ],
+          "defaultContent": [
+            "main#primaryArea > section > #rte-hero-text",
+            "main#primaryArea > section > #rte-second-text",
+            "main#primaryArea > section > #rte-third-text",
+            "main#primaryArea > section > #hub-article-textBlock-cta1",
+            "main#primaryArea > section > #rte-fourth-text",
+            "main#primaryArea > section > #rte-fifth-text",
+            "main#primaryArea > section > #rte-sixth-text",
+            "main#primaryArea > section > #hub-article-textBlock-cta2",
+            "main#primaryArea > section > #rte-seventh-text",
+            "main#primaryArea > section > #rte-eighth-text",
+            "main#primaryArea > section > #hub-article-textBlock-table h4",
+            "main#primaryArea > section > #rte-ninth-text",
+            "main#primaryArea > section > #rte-tenth-text",
+            "main#primaryArea > section > #hub-article-textBlock-cta3"
+          ]
+        }
+      ]
+    },
+    {
       "name": "surface-product",
       "urls": [
         "https://www.microsoft.com/en-us/surface/devices/surface-laptop"

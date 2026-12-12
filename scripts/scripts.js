@@ -319,6 +319,21 @@ async function loadSurfaceProductStyles(main) {
 }
 
 /**
+ * Surface feature stories ("Do more with Surface" stories with their own design, such as "Surface
+ * Laptop Ultra was built with filmmakers") keep that design apart from the other pages: flags
+ * body.surface-feature-story and loads its page-scoped stylesheet. A page gets it when it has
+ * "template: surface-feature-story" in its metadata or a story-hero block.
+ * @param {Element} main The main element
+ */
+async function loadFeatureStoryStyles(main) {
+  const byTemplate = document.body.classList.contains('surface-feature-story');
+  const hero = main.querySelector(':scope > div > .story-hero');
+  if (!byTemplate && !hero) return;
+  document.body.classList.add('surface-feature-story');
+  await loadCSS(`${window.hlx.codeBasePath}/styles/surface-feature-story.css`);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
@@ -332,6 +347,7 @@ async function loadEager(doc) {
     // fetch the Surface product sheet alongside the first section's blocks, and only
     // reveal the page once it is in (no unstyled flash)
     const surfaceProductStyles = loadSurfaceProductStyles(main);
+    const featureStoryStyles = loadFeatureStoryStyles(main);
     decorateMain(main);
     if (document.body.classList.contains('surface-product')) {
       // section headings and copy animate in as they scroll into view (set up before the
@@ -339,7 +355,7 @@ async function loadEager(doc) {
       decorateInview(main);
     }
     const firstSection = loadSection(main.querySelector('.section'), waitForFirstImage);
-    await surfaceProductStyles;
+    await Promise.all([surfaceProductStyles, featureStoryStyles]);
     document.body.classList.add('appear');
     await firstSection;
   }
