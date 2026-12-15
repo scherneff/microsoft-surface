@@ -24,8 +24,8 @@ With no product name (heading 1) and no call to action, the hero uses hero-produ
 "image description" layout; as everywhere in this block, a heading 3 there looks like description text.
 
 Video links can be `.mp4` / `.webm` / `.mov` files or Dynamic Media delivery URLs (see
-hero-product). With two links the second plays on mobile; with one delivery URL, mobile gets
-`?mode=smartcrop`.
+hero-product). With two links the second plays on mobile; with one link the same video plays
+everywhere.
 
 ## Supported variations
 

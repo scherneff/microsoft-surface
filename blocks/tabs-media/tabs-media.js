@@ -20,7 +20,7 @@ function buildVideo(src) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
+  // a file, or a Dynamic Media delivery URL (original MP4)
   addVideoSources(video, src);
   return video;
 }

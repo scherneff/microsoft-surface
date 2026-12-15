@@ -19,9 +19,9 @@ Video links can be:
 - an `.mp4` / `.webm` / `.mov` file, or
 - a **Dynamic Media** delivery URL, with or without `/play`, e.g.
   `https://delivery-p112310-e1104563.adobeaemcloud.com/adobe/assets/urn:aaid:aem:<id>/play`.
-  It plays as a muted, looping background video: the adaptive HLS stream where the browser
-  supports it, otherwise the asset's original MP4. Without an authored poster, the asset's
-  thumbnail is used. A `?token=` on the URL (protected assets) is passed on.
+  It plays as a muted, looping background video using the asset's original MP4. Without an
+  authored poster, the asset's thumbnail is used. A `?token=` on the URL (protected assets) is
+  passed on.
 
 ## Supported variations
 

@@ -22,12 +22,12 @@ function buildVideo(src) {
   video.setAttribute('playsinline', '');
   video.setAttribute('preload', 'none');
   video.setAttribute('aria-hidden', 'true');
-  // a file, or a Dynamic Media delivery URL (adaptive stream / original MP4)
+  // a file, or a Dynamic Media delivery URL (original MP4)
   addVideoSources(video, src);
   const dm = dynamicMediaVideo(src);
   if (dm) {
-    // like the hero: a Dynamic Media stream fetches its (small) manifest up front, so it is ready
-    // when its slide comes in, and shows the asset's thumbnail until it plays
+    // like the hero: fetch metadata up front so the video is ready when its slide comes in,
+    // and show the asset's thumbnail until it plays
     video.setAttribute('preload', 'metadata');
     video.poster = desktopMQ.matches ? dm.poster(1920, 1080) : dm.poster(1080, 1920);
   }
